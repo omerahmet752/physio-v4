@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?   // For credentials provider
+  role          Role      @default(PATIENT)
+  phone         String?
+  dateOfBirth   DateTime?
+  address       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  appointments    Appointment[]
+  therapist       Therapist?
+  medicalInfo     MedicalInfo?
+  reminders       AppointmentReminder[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model MedicalInfo {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conditions        String[] // Mevcut hastalıklar
+  medications       String[] // Kullanılan ilaçlar
+  allergies         String[] // Alerjiler
+  surgeries         String[] // Geçirilmiş ameliyatlar
+  emergencyContact  String?
+  emergencyPhone    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Therapist {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String[]
+  bio           String?   @db.Text
+  avatar        String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  schedules     TherapistSchedule[]
+  appointments  Appointment[]
+  timeOffs      TherapistTimeOff[]
+}
+
+model TherapistSchedule {
+  id           String   @id @default(cuid())
+  therapistId  String
+  therapist    Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  dayOfWeek    Int      // 0=Sunday, 1=Monday, ..., 6=Saturday
+  startTime    String   // HH:mm format
+  endTime      String   // HH:mm format
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([therapistId, dayOfWeek])
+}
+
+model TherapistTimeOff {
+  id           String    @id @default(cuid())
+  therapistId  String
+  therapist    Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  startDate    DateTime
+  endDate      DateTime
+  reason       String?
+  isRecurring  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  therapistId     String?
+  therapist       Therapist?        @relation(fields: [therapistId], references: [id], onDelete: SetNull)
+  appointmentType AppointmentType
+  date            DateTime          // Date at 00:00 UTC
+  startTime       String            // HH:mm format in Europe/Istanbul
+  endTime         String            // HH:mm format in Europe/Istanbul
+  status          AppointmentStatus @default(PENDING)
+  notes           String?           @db.Text
+  kvkkConsent     Boolean           @default(false)
+  source          AppointmentSource @default(ONLINE)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  cancelledReason String?
+  cancelledBy     String?           // userId or therapistId who cancelled
+  reminderSent    Boolean           @default(false)
+  reminderSentAt  DateTime?
+
+  reminders       AppointmentReminder[]
+}
+
+model AppointmentReminder {
+  id             String   @id @default(cuid())
+  appointmentId  String
+  appointment    Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type           ReminderType
+  scheduledFor   DateTime
+  sentAt         DateTime?
+  status         ReminderStatus @default(PENDING)
+  channel        ReminderChannel @default(EMAIL)
+  createdAt      DateTime @default(now())
+}
+
+model Holiday {
+  id          String   @id @default(cuid())
+  name        String
+  date        DateTime // Date at 00:00 UTC
+  isRecurring Boolean  @default(false) // e.g., every year
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BookingRateLimit {
+  id        String   @id @default(cuid())
+  ip        String
+  userId    String?
+  count     Int      @default(1)
+  windowStart DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([ip, userId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String   @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([read])
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  confirmed    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  unsubscribedAt DateTime?
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  key       String
+  count     Int      @default(1)
+  windowStart DateTime @default(now())
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([key])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  oldData   Json?
+  newData   Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+enum Role {
+  PATIENT
+  THERAPIST
+  ADMIN
+}
+
+enum AppointmentType {
+  DEGERLENDIRME
+  ORTOPEDIK
+  NOROLOJIK
+  SPOR
+  MANUEL
+  GERIATRIK
+  EVDE
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum AppointmentSource {
+  ONLINE
+  PHONE
+  WALK_IN
+  ADMIN
+}
+
+enum ReminderType {
+  CONFIRMATION
+  HOUR_24
+  HOUR_2
+  CANCELLATION
+  RESCHEDULE
+  FOLLOW_UP
+}
+
+enum ReminderStatus {
+  PENDING
+  SENT
+  FAILED
+  CANCELLED
+}
+
+enum ReminderChannel {
+  EMAIL
+  SMS
+  WHATSAPP
+  PUSH
+}

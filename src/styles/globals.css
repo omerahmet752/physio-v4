@@ -1,0 +1,515 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  PHYSIO V15 — SEMANTIC DESIGN TOKEN SYSTEM
+  Dark Forest Premium Design (default) with Light Mode for Admin/Forms
+  Cormorant Garamond / Manrope typography
+  Cinematic, editorial, high-end medical aesthetic
+
+  PRINCIPLES:
+  - DEFAULT = Dark Forest (#142E27) for visitor-facing site
+  - Light surfaces (admin, forms): headings=Deep Forest, body=Text, muted=Text Muted
+  - Dark surfaces: headings=Ivory, body=Ivory/90, accents=Champagne
+  - Champagne buttons: Deep Forest text (not white)
+  - Dark outline buttons: light text + light border
+  - Minimum 4.5:1 contrast for body, 3:1 for large text
+*/
+
+:root {
+  /* === COLOR SYSTEM === */
+  /* Forest Greens - Primary brand colors */
+  --color-forest: #23463C;
+  --color-forest-rgb: 35, 70, 60;
+  --color-forest-light: #2D5A4D;
+  --color-forest-light-rgb: 45, 90, 77;
+  --color-forest-dark: #142E27;
+  --color-forest-dark-rgb: 20, 46, 39;
+
+  --color-deep-forest: #142E27;
+  --color-deep-forest-rgb: 20, 46, 39;
+
+  --color-sage: #5A7A6A;             /* Darkened for 4.5:1 on ivory */
+  --color-sage-rgb: 90, 122, 106;
+  --color-sage-light: #B8CDC2;
+  --color-sage-light-rgb: 184, 205, 194;
+  --color-sage-dark: #4A6A5A;
+  --color-sage-dark-rgb: 74, 106, 90;
+
+  /* Neutral / Surface colors */
+  --color-ivory: #F5F2EB;
+  --color-ivory-rgb: 245, 242, 235;
+  --color-ivory-light: #FAF8F3;
+  --color-ivory-light-rgb: 250, 248, 243;
+  --color-ivory-dark: #E8E4DB;
+  --color-ivory-dark-rgb: 232, 228, 219;
+
+  --color-white: #FFFFFF;
+  --color-white-rgb: 255, 255, 255;
+
+  /* Accent - Champagne Gold */
+  --color-champagne: #C5A77D;
+  --color-champagne-rgb: 197, 167, 125;
+  --color-champagne-light: #D4BA96;
+  --color-champagne-light-rgb: 212, 186, 150;
+  --color-champagne-dark: #A88E63;
+  --color-champagne-dark-rgb: 168, 142, 99;
+
+  /* Text — SEMANTIC, not hardcoded */
+  --color-text: #202824;
+  --color-text-muted: #4A5A53;       /* 4.5:1 on ivory */
+  --color-text-subtle: #55665E;      /* 4.5:1 on ivory */
+  --color-text-inverse: #F5F2EB;
+  --color-text-on-forest: #F5F2EB;
+  --color-text-on-dark: #F5F2EB;
+
+  /* Text on CHAMPAGNE background (for buttons) */
+  --color-text-on-champagne: #142E27;
+
+  /* Borders - Ultra subtle */
+  --color-border: #E8E4DB;
+  --color-border-strong: #D4CFC5;
+  --color-border-subtle: #F0EDE6;
+  --color-border-hairline: #F2F0EA;
+
+  /* Semantic */
+  --color-success: #2D5A4D;
+  --color-success-foreground: #F5F2EB;
+  --color-warning: #C5A77D;
+  --color-warning-foreground: #142E27;
+  --color-danger: #B85C4A;
+  --color-danger-foreground: #F5F2EB;
+
+  /* Gradient tokens */
+  --color-gradient-forest-start: #23463C;
+  --color-gradient-forest-end: #142E27;
+  --color-gradient-champagne-start: #C5A77D;
+  --color-gradient-champagne-end: #D4BA96;
+  --color-gradient-hero-overlay-start: rgba(20, 46, 39, 0);
+  --color-gradient-hero-overlay-end: rgba(20, 46, 39, 0.85);
+
+  /* Header adaptive gradients — moved from inline styles */
+  --color-gradient-header-transparent: linear-gradient(180deg, rgba(20, 46, 39, 0.5) 0%, rgba(20, 46, 39, 0.25) 50%, transparent 100%);
+  --color-gradient-header-scrolled: linear-gradient(180deg, rgba(20, 46, 39, 1) 0%, rgba(20, 46, 39, 0.95) 50%, rgba(20, 46, 39, 0.7) 100%);
+
+  /* Hero gradients — moved from inline styles */
+  --color-gradient-hero-overlay: linear-gradient(180deg, rgba(20, 46, 39, 0.1) 0%, rgba(20, 46, 39, 0.25) 25%, rgba(20, 46, 39, 0.5) 50%, rgba(20, 46, 39, 0.82) 75%, rgba(20, 46, 39, 0.98) 100%);
+  --color-gradient-hero-vignette: radial-gradient(ellipse at center, transparent 55%, rgba(20, 46, 39, 0.3) 100%);
+  --color-gradient-hero-noise: url("data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%22");
+
+  /* === SEMANTIC COLOR ALIASES — DEFAULT = DARK FOREST (Visitor Site) === */
+  /* Dark surfaces (deep-forest, forest) — DEFAULT for visitor site */
+  --color-surface: var(--color-deep-forest);
+  --color-surface-muted: #1A3A30;
+  --color-surface-elevated: #1F3D30;
+
+  --color-heading: var(--color-ivory);             /* Headings on dark (DEFAULT) */
+  --color-body: rgba(245, 242, 235, 0.9);          /* Body on dark (DEFAULT) */
+  --color-muted: var(--color-sage-light);          /* Muted on dark (DEFAULT) */
+  --color-subtle: var(--color-sage);               /* Subtle on dark (DEFAULT) */
+  --color-border-default: rgba(255, 255, 255, 0.1);       /* Border on dark (DEFAULT) */
+  --color-border-strong-default: rgba(255, 255, 255, 0.15);
+
+  --color-accent: var(--color-champagne-light);    /* Accent on dark (DEFAULT) */
+  --color-accent-hover: var(--color-champagne);
+  --color-accent-foreground: var(--color-warning-foreground); /* Text ON champagne (dark) */
+
+  /* Light surfaces (ivory, white) — FOR ADMIN/FORMS ONLY */
+  --color-surface-light: var(--color-white);
+  --color-surface-light-muted: var(--color-ivory-light);
+  --color-surface-light-elevated: var(--color-white);
+
+  --color-heading-light: var(--color-deep-forest);      /* Headings on light */
+  --color-body-light: var(--color-text);                /* Body on light */
+  --color-muted-light: var(--color-text-muted);         /* Muted on light */
+  --color-subtle-light: var(--color-text-subtle);       /* Subtle on light */
+  --color-border-light: var(--color-border);            /* Border on light */
+
+  --color-accent-light: var(--color-champagne);         /* Accent on light */
+  --color-accent-hover-light: var(--color-champagne-dark);
+  --color-accent-foreground-light: var(--color-text-on-champagne); /* Text ON champagne */
+
+  /* === TYPOGRAPHY === */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Display / Hero type scale - Cormorant Garamond */
+  --text-display-xl: clamp(4rem, 3rem + 6vw, 7rem);      /* Hero headline */
+  --text-display-lg: clamp(3rem, 2.25rem + 4vw, 5rem);   /* Large display */
+  --text-display: clamp(2.5rem, 1.75rem + 3.5vw, 4rem);  /* Section display */
+  --text-display-sm: clamp(2rem, 1.5rem + 2.5vw, 3rem);  /* Small display */
+
+  /* Heading scale - Cormorant Garamond */
+  --text-h1: clamp(2.25rem, 1.75rem + 2.5vw, 3.5rem);    /* Page title */
+  --text-h2: clamp(1.75rem, 1.375rem + 1.875vw, 2.75rem); /* Section heading */
+  --text-h3: clamp(1.375rem, 1.125rem + 1.25vw, 2rem);    /* Subsection */
+  --text-h4: clamp(1.125rem, 1rem + 0.625vw, 1.375rem);   /* Card title */
+
+  /* Body scale - Manrope */
+  --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);    /* Large body */
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);   /* Body */
+  --text-sm: clamp(0.875rem, 0.85rem + 0.125vw, 1rem);    /* Small */
+  --text-xs: clamp(0.75rem, 0.725rem + 0.125vw, 0.875rem); /* Caption */
+  --text-caption: 0.75rem;                                   /* Fixed caption */
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.8;
+
+  /* Letter spacing */
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.1em;
+
+  /* === SPACING === */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-28: 7rem;     /* 112px */
+  --space-32: 8rem;     /* 128px */
+
+  /* Section spacing - REDUCED per V15 spec: 40-64px between sections */
+  --section-space-y: clamp(2.5rem, 2rem + 2vw, 4rem); /* Vertical section padding (40-64px) */
+  --section-gap: clamp(1rem, 0.75rem + 1.5vw, 2.5rem);      /* Gap between elements */
+  --content-max: 72rem;                                  /* 1152px max content width */
+  --content-narrow: 48rem;                               /* 768px narrow content */
+
+  /* === ELEVATION === */
+  --shadow-hairline: 0 1px 0 0 rgb(20 46 39 / 0.04);
+  --shadow-subtle: 0 1px 3px 0 rgb(20 46 39 / 0.06), 0 1px 2px -1px rgb(20 46 39 / 0.04);
+  --shadow-soft: 0 4px 12px -2px rgb(20 46 39 / 0.08), 0 2px 6px -2px rgb(20 46 39 / 0.05);
+  --shadow-medium: 0 12px 28px -4px rgb(20 46 39 / 0.1), 0 4px 12px -4px rgb(20 46 39 / 0.06);
+  --shadow-strong: 0 24px 48px -8px rgb(20 46 39 / 0.12), 0 8px 20px -8px rgb(20 46 39 / 0.08);
+  --shadow-inner: inset 0 2px 4px 0 rgb(20 46 39 / 0.05);
+
+  /* === BORDER RADIUS === */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* === TRANSITIONS === */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === Z-INDEX === */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+}
+
+/* Light mode — for admin panels, forms, settings */
+[data-theme='light'] {
+  /* Semantic overrides for light surfaces */
+  --color-surface: var(--color-surface-light);
+  --color-surface-muted: var(--color-surface-light-muted);
+  --color-surface-elevated: var(--color-surface-light-elevated);
+
+  --color-heading: var(--color-heading-light);
+  --color-body: var(--color-body-light);
+  --color-muted: var(--color-muted-light);
+  --color-subtle: var(--color-subtle-light);
+  --color-border-default: var(--color-border-light);
+  --color-border-strong-default: var(--color-border-strong);
+
+  --color-accent: var(--color-accent-light);
+  --color-accent-hover: var(--color-accent-hover-light);
+  --color-accent-foreground: var(--color-accent-foreground-light);
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-forest: #1A362C;
+    --color-forest-light: #23463C;
+    --color-forest-dark: #0D1F18;
+    --color-deep-forest: #0D1F18;
+    --color-sage: #5A7A6A;
+    --color-ivory: #FFFFFF;
+    --color-ivory-light: #FFFFFF;
+    --color-ivory-dark: #F0EDE6;
+    --color-white: #FFFFFF;
+    --color-champagne: #A88E63;
+    --color-text: #000000;
+    --color-text-muted: #333333;
+    --color-text-subtle: #555555;
+    --color-text-inverse: #FFFFFF;
+    --color-text-on-forest: #FFFFFF;
+    --color-border: #000000;
+    --color-border-strong: #000000;
+    --color-border-subtle: #CCCCCC;
+    --color-border-hairline: #DDDDDD;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === BASE STYLES === */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* DEFAULT = Dark Forest background for visitor site */
+body {
+  color: var(--color-body);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-text-on-champagne);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
+
+/* Refined heading styles with Cormorant Garamond */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+  letter-spacing: var(--tracking-tight);
+}
+
+h1 { font-size: var(--text-h1); letter-spacing: -0.02em; }
+h2 { font-size: var(--text-h2); letter-spacing: -0.015em; }
+h3 { font-size: var(--text-h3); letter-spacing: -0.01em; }
+h4 { font-size: var(--text-h4); font-weight: 500; letter-spacing: -0.005em; }
+h5 { font-size: var(--text-lg); font-weight: 500; }
+h6 { font-size: var(--text-base); font-weight: 500; }
+
+/* Display utility classes */
+.text-display-xl { font-size: var(--text-display-xl); font-family: var(--font-display); font-weight: 600; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-display-lg { font-size: var(--text-display-lg); font-family: var(--font-display); font-weight: 600; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-display { font-size: var(--text-display); font-family: var(--font-display); font-weight: 600; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-display-sm { font-size: var(--text-display-sm); font-family: var(--font-display); font-weight: 600; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+
+/* Body text */
+p { font-family: var(--font-body); line-height: var(--leading-normal); }
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-muted);
+}
+
+/* Semantic text color utilities — USE THESE INSTEAD OF hardcoded colors */
+.text-muted { color: var(--color-muted); }
+.text-subtle { color: var(--color-subtle); }
+.text-inverse { color: var(--color-text-inverse); }
+.text-on-forest { color: var(--color-text-on-forest); }
+.text-champagne { color: var(--color-champagne); }
+.text-heading { color: var(--color-heading); }
+.text-body { color: var(--color-body); }
+.text-ivory { color: var(--color-ivory); }
+.text-sage-light { color: var(--color-sage-light); }
+.text-deep-forest { color: var(--color-deep-forest); }
+.text-forest { color: var(--color-forest); }
+
+/* Light mode text utilities (for admin/forms) */
+.text-heading-light { color: var(--color-heading-light); }
+.text-body-light { color: var(--color-body-light); }
+.text-muted-light { color: var(--color-muted-light); }
+.text-subtle-light { color: var(--color-subtle-light); }
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover { color: var(--color-champagne); }
+
+/* Buttons base */
+button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: var(--tracking-normal);
+}
+
+/* Inputs */
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 3px rgb(35 70 60 / 0.15);
+}
+
+input::placeholder, textarea::placeholder { color: var(--color-text-subtle); }
+
+/* Horizontal rule */
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--color-border-hairline);
+  margin: var(--space-12) 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-sage); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-forest); }
+
+/* Utility classes */
+.container-custom {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--content-narrow);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.section-padding { padding-top: var(--section-space-y); padding-bottom: var(--section-space-y); }
+.section-padding-top { padding-top: var(--section-space-y); }
+.section-padding-bottom { padding-bottom: var(--section-space-y); }
+
+/* Divider line */
+.divider { width: 60px; height: 1px; background: var(--color-champagne); border: 0; }
+.divider-center { margin-left: auto; margin-right: auto; }
+
+/* Pulse animation for assistant bubble */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-champagne);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Prevent phone number wrapping */
+.nowrap { white-space: nowrap; }
+
+/* Progressive enhancement: content visible by default, animated when JS loads */
+.reveal-ready { opacity: 1; }
+.reveal-initial { opacity: 0; transform: translateY(20px); }
+.reveal-animate { opacity: 1; transform: translateY(0); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Reduced motion: disable decorative animations only, NOT content visibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-decorative {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Gradient text */
+.text-gradient-forest {
+  background: linear-gradient(135deg, var(--color-gradient-forest-start), var(--color-gradient-forest-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-champagne {
+  background: linear-gradient(135deg, var(--color-gradient-champagne-start), var(--color-gradient-champagne-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Surface variants — SEMANTIC */
+.surface-ivory { background: var(--color-ivory); }
+.surface-white { background: var(--color-white); }
+.surface-forest { background: var(--color-forest); }
+.surface-deep-forest { background: var(--color-deep-forest); }
+.surface-sage { background: var(--color-sage); }
+
+/* Text on colored surfaces — SEMANTIC */
+.on-forest { color: var(--color-text-on-forest); }
+.on-deep-forest { color: var(--color-heading); }
+.on-champagne { color: var(--color-text-on-champagne); }
+
+/* === ANIMATION HELPERS === */
+/* Progressive enhancement: content visible by default, animated when JS loads */
+.reveal-ready { opacity: 1; }
+.reveal-initial { opacity: 0; transform: translateY(20px); }
+.reveal-animate { opacity: 1; transform: translateY(0); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Reduced motion: disable decorative animations only, NOT content visibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-decorative {
+    animation: none !important;
+    transition: none !important;
+  }
+}

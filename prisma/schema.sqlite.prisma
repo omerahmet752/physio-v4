@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          String    @default("PATIENT") // PATIENT, THERAPIST, ADMIN
+  phone         String?
+  dateOfBirth   DateTime?
+  address       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  appointments    Appointment[]
+  therapist       Therapist?
+  medicalInfo     MedicalInfo?
+  reminders       AppointmentReminder[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model MedicalInfo {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conditions        String   // JSON array: ["hastalik1", "hastalik2"]
+  medications       String   // JSON array: ["ilac1", "ilac2"]
+  allergies         String   // JSON array: ["alerji1", "alerji2"]
+  surgeries         String   // JSON array: ["ameliyat1", "ameliyat2"]
+  emergencyContact  String?
+  emergencyPhone    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Therapist {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String   // JSON array: ["ORTOPEDIK", "SPOR"]
+  bio           String?
+  avatar        String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  schedules     TherapistSchedule[]
+  appointments  Appointment[]
+  timeOffs      TherapistTimeOff[]
+}
+
+model TherapistSchedule {
+  id           String   @id @default(cuid())
+  therapistId  String
+  therapist    Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  dayOfWeek    Int      // 0=Sunday, 1=Monday, ..., 6=Saturday
+  startTime    String   // HH:mm format
+  endTime      String   // HH:mm format
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([therapistId, dayOfWeek])
+}
+
+model TherapistTimeOff {
+  id           String    @id @default(cuid())
+  therapistId  String
+  therapist    Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  startDate    DateTime
+  endDate      DateTime
+  reason       String?
+  isRecurring  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Appointment {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  therapistId     String?
+  therapist       Therapist? @relation(fields: [therapistId], references: [id], onDelete: SetNull)
+  appointmentType String   // DEGERLENDIRME, ORTOPEDIK, NOROLOJIK, SPOR, MANUEL, GERIATRIK, EVDE
+  date            DateTime // Date at 00:00 UTC
+  startTime       String   // HH:mm format in Europe/Istanbul
+  endTime         String   // HH:mm format in Europe/Istanbul
+  status          String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW
+  notes           String?
+  kvkkConsent     Boolean  @default(false)
+  source          String   @default("ONLINE") // ONLINE, PHONE, WALK_IN, ADMIN
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  cancelledReason String?
+  cancelledBy     String?  // userId or therapistId who cancelled
+  reminderSent    Boolean  @default(false)
+  reminderSentAt  DateTime?
+
+  reminders       AppointmentReminder[]
+}
+
+model AppointmentReminder {
+  id             String   @id @default(cuid())
+  appointmentId  String
+  appointment    Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type           String   // CONFIRMATION, HOUR_24, HOUR_2, CANCELLATION, RESCHEDULE, FOLLOW_UP
+  scheduledFor   DateTime
+  sentAt         DateTime?
+  status         String   @default("PENDING") // PENDING, SENT, FAILED, CANCELLED
+  channel        String   @default("EMAIL") // EMAIL, SMS, WHATSAPP, PUSH
+  createdAt      DateTime @default(now())
+}
+
+model Holiday {
+  id          String   @id @default(cuid())
+  name        String
+  date        DateTime // Date at 00:00 UTC
+  isRecurring Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BookingRateLimit {
+  id           String   @id @default(cuid())
+  ip           String
+  userId       String?
+  count        Int      @default(1)
+  windowStart  DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([ip, userId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  oldData   String?  // JSON string
+  newData   String?  // JSON string
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+}

@@ -1,0 +1,3030 @@
+[
+  {
+    "viewport": "320px",
+    "pages": [
+      {
+        "page": "home",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "hero": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "h1Color": "rgb(255, 255, 255)",
+            "h1Class": "font-display font-semibold leading-[1.05] tracking-tight text-white mb-8"
+          },
+          "approach": {
+            "pt": "48px",
+            "pb": "48px",
+            "bg": "rgb(245, 242, 235)",
+            "height": 3459.890625
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "HakkındaFizyoterapistEmine Sevde ÇelenkFizyoterapist olarak ortopedik ve nöroloj"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Çalışma AlanlarıÇalışmaAlanlarım01İlk DeğerlendirmeKapsamlı fizyoterapi değerlen"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "SüreçFizyoterapiSürecim01İlk adımKapsamlı DeğerlendirmeÖykü alma (anamnez), fizi"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "BilgilendirmeSeçilmişYazılarTüm yazılarSpor Fizyoterapisi10 Ocak 2025Spor Yarala"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Sık SorulanlarSık SorulanSorularİlk randevuda ne olur? Ne getirmeliyim?Tedavi sü"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(20, 46, 39)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-deep-forest relative overflow-hidden",
+              "text": "İletişimİletişimeGeçinAdresTınaztepe Sk. No:24 D:1, Cevizli, 34854 Maltepe/İstan"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest",
+              "text": "Randevu Al"
+            }
+          ],
+          "hiddenElements": 12
+        }
+      },
+      {
+        "page": "contact",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-16 pb-8 lg:pt-28 lg:pb-12",
+              "text": "İletişimBize UlaşınSorularınız, randevu talepleriniz veya geri bildirimleriniz i"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Randevu ve Asistan Hattı+90 535 684 23 81AraPazartesi – Cuma09:00 – 18:00Cumarte"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "E-postamerhaba@eminesevdecelenk.com7/24 mesaj gönderebilirsiniz, iş günü içinde "
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "block surface-ivory border border-border rounded-2xl p-4 transition-colors hover:border-champagne/40 hover:bg-champagne/5",
+              "text": "WhatsApp'tan YazınAnında mesajlaşma için tıklayın, hızlıca dönüş alalım"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-forest hover:bg-champagne transition-colors rounded-xl group min-h-[44px]",
+              "text": "Haritada Aç"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "services",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HizmetlerFizyoterapiHizmetlerimizHer hastanın ihtiyacına özel hazırlanmış, bilim"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Ortopedik RehabilitasyonOrtopedik RehabilitasyonEklem, kas ve bağ yaralanmaların"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Nörolojik RehabilitasyonNörolojik Rehabilitasyonİnme, MS, Parkinson ve sinir yar"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Spor FizyoterapisiSpor FizyoterapisiSporcu yaralanmalarında rehabilitasyon, perf"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center gap-2 w-full sm:w-auto px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px] justify-center",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "conditions",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HastalıklarTedavi EdilenHastalıklarSık görülen muskuloskeletal ve nörolojik hast"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "Sık KarşılaşılanBel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığını"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Bel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığının fizyoterapik t"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Boyun AğrısıServikal bölge ağrıları, baş ağrısı ve omuz gerginliğinin tedavisi.B"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Diz AğrısıDiz eklemi ağrılarında menisküs, kireçlenme ve bağ yaralanmalarının re"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Omuz AğrısıOmuz dondurma, impingman ve rotator manşet yaralanmalarının tedavisi."
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center justify-center gap-2 px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px]",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "booking",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-20 pb-10 lg:pt-28 lg:pb-12",
+              "text": "RandevuDeğerlendirme RandevusuOluşturunSize uygun tarihi ve saati seçin, randevu"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "bg-surface border border-border rounded-2xl p-6 lg:p-10 shadow-soft",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            }
+          ],
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap bg-forest text-primary-foreground shadow-sm hover:shadow-md hover:bg-forest-light hover:-translate-y-0.5 active:bg-forest-dark active:shadow-xs active:translate-y-0 focus-visible:ring-forest/50 focus-visible:ring-offset-ivory px-5 py-2.5 text-base gap-2 min-h-[44px]",
+              "text": "Devam Et"
+            }
+          ],
+          "hiddenElements": 14
+        }
+      },
+      {
+        "page": "blog",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "BlogFizyoterapiYazılarıEmine Sevde Çelenk tarafından; rehabilitasyon, spor yaral"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "TümüSpor FizyoterapisiÖnlemeGenelSpor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanm"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+              "text": "Spor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanmalarında Fizyoterapi: Kriter Taba"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "aspect-video relative overflow-hidden bg-surface",
+              "text": "Spor Fizyoterapisi"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "spor-yaralanmaları"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "rehabilitasyon"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium",
+              "text": "Tümü"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      }
+    ]
+  },
+  {
+    "viewport": "390px",
+    "pages": [
+      {
+        "page": "home",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "hero": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "h1Color": "rgb(255, 255, 255)",
+            "h1Class": "font-display font-semibold leading-[1.05] tracking-tight text-white mb-8"
+          },
+          "approach": {
+            "pt": "49.65px",
+            "pb": "49.65px",
+            "bg": "rgb(245, 242, 235)",
+            "height": 3248.78125
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "HakkındaFizyoterapistEmine Sevde ÇelenkFizyoterapist olarak ortopedik ve nöroloj"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Çalışma AlanlarıÇalışmaAlanlarım01İlk DeğerlendirmeKapsamlı fizyoterapi değerlen"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "SüreçFizyoterapiSürecim01İlk adımKapsamlı DeğerlendirmeÖykü alma (anamnez), fizi"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "BilgilendirmeSeçilmişYazılarTüm yazılarSpor Fizyoterapisi10 Ocak 2025Spor Yarala"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Sık SorulanlarSık SorulanSorularİlk randevuda ne olur? Ne getirmeliyim?Tedavi sü"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(20, 46, 39)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-deep-forest relative overflow-hidden",
+              "text": "İletişimİletişimeGeçinAdresTınaztepe Sk. No:24 D:1, Cevizli, 34854 Maltepe/İstan"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest",
+              "text": "Randevu Al"
+            }
+          ],
+          "hiddenElements": 12
+        }
+      },
+      {
+        "page": "contact",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-16 pb-8 lg:pt-28 lg:pb-12",
+              "text": "İletişimBize UlaşınSorularınız, randevu talepleriniz veya geri bildirimleriniz i"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Randevu ve Asistan Hattı+90 535 684 23 81AraPazartesi – Cuma09:00 – 18:00Cumarte"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "E-postamerhaba@eminesevdecelenk.com7/24 mesaj gönderebilirsiniz, iş günü içinde "
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "block surface-ivory border border-border rounded-2xl p-4 transition-colors hover:border-champagne/40 hover:bg-champagne/5",
+              "text": "WhatsApp'tan YazınAnında mesajlaşma için tıklayın, hızlıca dönüş alalım"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-forest hover:bg-champagne transition-colors rounded-xl group min-h-[44px]",
+              "text": "Haritada Aç"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "services",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HizmetlerFizyoterapiHizmetlerimizHer hastanın ihtiyacına özel hazırlanmış, bilim"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Ortopedik RehabilitasyonOrtopedik RehabilitasyonEklem, kas ve bağ yaralanmaların"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Nörolojik RehabilitasyonNörolojik Rehabilitasyonİnme, MS, Parkinson ve sinir yar"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Spor FizyoterapisiSpor FizyoterapisiSporcu yaralanmalarında rehabilitasyon, perf"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center gap-2 w-full sm:w-auto px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px] justify-center",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "conditions",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HastalıklarTedavi EdilenHastalıklarSık görülen muskuloskeletal ve nörolojik hast"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "Sık KarşılaşılanBel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığını"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Bel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığının fizyoterapik t"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Boyun AğrısıServikal bölge ağrıları, baş ağrısı ve omuz gerginliğinin tedavisi.B"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Diz AğrısıDiz eklemi ağrılarında menisküs, kireçlenme ve bağ yaralanmalarının re"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Omuz AğrısıOmuz dondurma, impingman ve rotator manşet yaralanmalarının tedavisi."
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center justify-center gap-2 px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px]",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "booking",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-20 pb-10 lg:pt-28 lg:pb-12",
+              "text": "RandevuDeğerlendirme RandevusuOluşturunSize uygun tarihi ve saati seçin, randevu"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "bg-surface border border-border rounded-2xl p-6 lg:p-10 shadow-soft",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            }
+          ],
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap bg-forest text-primary-foreground shadow-sm hover:shadow-md hover:bg-forest-light hover:-translate-y-0.5 active:bg-forest-dark active:shadow-xs active:translate-y-0 focus-visible:ring-forest/50 focus-visible:ring-offset-ivory px-5 py-2.5 text-base gap-2 min-h-[44px]",
+              "text": "Devam Et"
+            }
+          ],
+          "hiddenElements": 14
+        }
+      },
+      {
+        "page": "blog",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "BlogFizyoterapiYazılarıEmine Sevde Çelenk tarafından; rehabilitasyon, spor yaral"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "TümüSpor FizyoterapisiÖnlemeGenelSpor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanm"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+              "text": "Spor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanmalarında Fizyoterapi: Kriter Taba"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "aspect-video relative overflow-hidden bg-surface",
+              "text": "Spor Fizyoterapisi"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "spor-yaralanmaları"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "rehabilitasyon"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium",
+              "text": "Tümü"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      }
+    ]
+  },
+  {
+    "viewport": "412px",
+    "pages": [
+      {
+        "page": "home",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "hero": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "h1Color": "rgb(255, 255, 255)",
+            "h1Class": "font-display font-semibold leading-[1.05] tracking-tight text-white mb-8"
+          },
+          "approach": {
+            "pt": "50.42px",
+            "pb": "50.42px",
+            "bg": "rgb(245, 242, 235)",
+            "height": 3247.515625
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "HakkındaFizyoterapistEmine Sevde ÇelenkFizyoterapist olarak ortopedik ve nöroloj"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Çalışma AlanlarıÇalışmaAlanlarım01İlk DeğerlendirmeKapsamlı fizyoterapi değerlen"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "SüreçFizyoterapiSürecim01İlk adımKapsamlı DeğerlendirmeÖykü alma (anamnez), fizi"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "BilgilendirmeSeçilmişYazılarTüm yazılarSpor Fizyoterapisi10 Ocak 2025Spor Yarala"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Sık SorulanlarSık SorulanSorularİlk randevuda ne olur? Ne getirmeliyim?Tedavi sü"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(20, 46, 39)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-deep-forest relative overflow-hidden",
+              "text": "İletişimİletişimeGeçinAdresTınaztepe Sk. No:24 D:1, Cevizli, 34854 Maltepe/İstan"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest",
+              "text": "Randevu Al"
+            }
+          ],
+          "hiddenElements": 12
+        }
+      },
+      {
+        "page": "contact",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-16 pb-8 lg:pt-28 lg:pb-12",
+              "text": "İletişimBize UlaşınSorularınız, randevu talepleriniz veya geri bildirimleriniz i"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Randevu ve Asistan Hattı+90 535 684 23 81AraPazartesi – Cuma09:00 – 18:00Cumarte"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "E-postamerhaba@eminesevdecelenk.com7/24 mesaj gönderebilirsiniz, iş günü içinde "
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "block surface-ivory border border-border rounded-2xl p-4 transition-colors hover:border-champagne/40 hover:bg-champagne/5",
+              "text": "WhatsApp'tan YazınAnında mesajlaşma için tıklayın, hızlıca dönüş alalım"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-forest hover:bg-champagne transition-colors rounded-xl group min-h-[44px]",
+              "text": "Haritada Aç"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "services",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HizmetlerFizyoterapiHizmetlerimizHer hastanın ihtiyacına özel hazırlanmış, bilim"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Ortopedik RehabilitasyonOrtopedik RehabilitasyonEklem, kas ve bağ yaralanmaların"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Nörolojik RehabilitasyonNörolojik Rehabilitasyonİnme, MS, Parkinson ve sinir yar"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Spor FizyoterapisiSpor FizyoterapisiSporcu yaralanmalarında rehabilitasyon, perf"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center gap-2 w-full sm:w-auto px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px] justify-center",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "conditions",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HastalıklarTedavi EdilenHastalıklarSık görülen muskuloskeletal ve nörolojik hast"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "Sık KarşılaşılanBel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığını"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Bel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığının fizyoterapik t"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Boyun AğrısıServikal bölge ağrıları, baş ağrısı ve omuz gerginliğinin tedavisi.B"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Diz AğrısıDiz eklemi ağrılarında menisküs, kireçlenme ve bağ yaralanmalarının re"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Omuz AğrısıOmuz dondurma, impingman ve rotator manşet yaralanmalarının tedavisi."
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center justify-center gap-2 px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px]",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      },
+      {
+        "page": "booking",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-20 pb-10 lg:pt-28 lg:pb-12",
+              "text": "RandevuDeğerlendirme RandevusuOluşturunSize uygun tarihi ve saati seçin, randevu"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "bg-surface border border-border rounded-2xl p-6 lg:p-10 shadow-soft",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            }
+          ],
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap bg-forest text-primary-foreground shadow-sm hover:shadow-md hover:bg-forest-light hover:-translate-y-0.5 active:bg-forest-dark active:shadow-xs active:translate-y-0 focus-visible:ring-forest/50 focus-visible:ring-offset-ivory px-5 py-2.5 text-base gap-2 min-h-[44px]",
+              "text": "Devam Et"
+            }
+          ],
+          "hiddenElements": 14
+        }
+      },
+      {
+        "page": "blog",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "20px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "BlogFizyoterapiYazılarıEmine Sevde Çelenk tarafından; rehabilitasyon, spor yaral"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "TümüSpor FizyoterapisiÖnlemeGenelSpor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanm"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+              "text": "Spor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanmalarında Fizyoterapi: Kriter Taba"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "aspect-video relative overflow-hidden bg-surface",
+              "text": "Spor Fizyoterapisi"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "spor-yaralanmaları"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "rehabilitasyon"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium",
+              "text": "Tümü"
+            }
+          ],
+          "hiddenElements": 11
+        }
+      }
+    ]
+  },
+  {
+    "viewport": "desktop",
+    "pages": [
+      {
+        "page": "home",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "hero": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "h1Color": "rgb(255, 255, 255)",
+            "h1Class": "font-display font-semibold leading-[1.05] tracking-tight text-white mb-8"
+          },
+          "approach": {
+            "pt": "86.4px",
+            "pb": "86.4px",
+            "bg": "rgb(245, 242, 235)",
+            "height": 2338.59375
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "HakkındaFizyoterapistEmine Sevde ÇelenkFizyoterapist olarak ortopedik ve nöroloj"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Çalışma AlanlarıÇalışmaAlanlarım01İlk DeğerlendirmeKapsamlı fizyoterapi değerlen"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory relative",
+              "text": "01SüreçFizyoterapiSürecim01İlk adımKapsamlı DeğerlendirmeÖykü alma (anamnez), fi"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-ivory",
+              "text": "BilgilendirmeSeçilmişYazılarTüm yazılarSpor Fizyoterapisi10 Ocak 2025Spor Yarala"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-white",
+              "text": "Sık SorulanlarSık SorulanSorularİlk randevuda ne olur? Ne getirmeliyim?Tedavi sü"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(20, 46, 39)",
+              "color": "rgb(32, 40, 36)",
+              "className": "section-padding surface-deep-forest relative overflow-hidden",
+              "text": "İletişimİletişimeGeçinAdresTınaztepe Sk. No:24 D:1, Cevizli, 34854 Maltepe/İstan"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest",
+              "text": "Randevu Al"
+            }
+          ],
+          "hiddenElements": 2
+        }
+      },
+      {
+        "page": "contact",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-16 pb-8 lg:pt-28 lg:pb-12",
+              "text": "İletişimBize UlaşınSorularınız, randevu talepleriniz veya geri bildirimleriniz i"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Klinik KonumuTınaztepe Sk. No:24 D:1Cevizli, MaltepeSeanslar fizyoterapist gözet"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "Randevu ve Asistan Hattı+90 535 684 23 81AraPazartesi – Cuma09:00 – 18:00Cumarte"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory border border-border rounded-2xl p-4",
+              "text": "E-postamerhaba@eminesevdecelenk.com7/24 mesaj gönderebilirsiniz, iş günü içinde "
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "block surface-ivory border border-border rounded-2xl p-4 transition-colors hover:border-champagne/40 hover:bg-champagne/5",
+              "text": "WhatsApp'tan YazınAnında mesajlaşma için tıklayın, hızlıca dönüş alalım"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(255, 255, 255)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-forest hover:bg-champagne transition-colors rounded-xl group min-h-[44px]",
+              "text": "Haritada Aç"
+            }
+          ],
+          "hiddenElements": 1
+        }
+      },
+      {
+        "page": "services",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HizmetlerFizyoterapiHizmetlerimizHer hastanın ihtiyacına özel hazırlanmış, bilim"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "İlk Değerlendirmeİlk DeğerlendirmeKapsamlı fizyoterapi değerlendirmesi ve kişise"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Ortopedik RehabilitasyonOrtopedik RehabilitasyonEklem, kas ve bağ yaralanmaların"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Nörolojik RehabilitasyonNörolojik Rehabilitasyonİnme, MS, Parkinson ve sinir yar"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group flex flex-col surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Spor FizyoterapisiSpor FizyoterapisiSporcu yaralanmalarında rehabilitasyon, perf"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center gap-2 w-full sm:w-auto px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px] justify-center",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 1
+        }
+      },
+      {
+        "page": "conditions",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "HastalıklarTedavi EdilenHastalıklarSık görülen muskuloskeletal ve nörolojik hast"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "Sık KarşılaşılanBel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığını"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Bel AğrısıBel bölgesinde ağrı, zorlanma ve hareket kısıtlılığının fizyoterapik t"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Boyun AğrısıServikal bölge ağrıları, baş ağrısı ve omuz gerginliğinin tedavisi.B"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Diz AğrısıDiz eklemi ağrılarında menisküs, kireçlenme ve bağ yaralanmalarının re"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl p-7 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              "text": "Omuz AğrısıOmuz dondurma, impingman ve rotator manşet yaralanmalarının tedavisi."
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "inline-flex items-center justify-center gap-2 px-7 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-light transition-colors min-h-[52px]",
+              "text": "Değerlendirme Randevusu Al"
+            }
+          ],
+          "hiddenElements": 1
+        }
+      },
+      {
+        "page": "booking",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-20 pb-10 lg:pt-28 lg:pb-12",
+              "text": "RandevuDeğerlendirme RandevusuOluşturunSize uygun tarihi ve saati seçin, randevu"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-12 lg:pb-16",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "bg-surface border border-border rounded-2xl p-6 lg:p-10 shadow-soft",
+              "text": "1Adım 1 / 3: Kişisel bilgiler (şu anki adım)Kişisel bilgiler2Adım 2 / 3: Tarih v"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed pl-4 pr-4 py-3 border-border focus:ring-primary/20 focus:border-primary",
+              "text": ""
+            }
+          ],
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap bg-forest text-primary-foreground shadow-sm hover:shadow-md hover:bg-forest-light hover:-translate-y-0.5 active:bg-forest-dark active:shadow-xs active:translate-y-0 focus-visible:ring-forest/50 focus-visible:ring-offset-ivory px-5 py-2.5 text-base gap-2 min-h-[44px]",
+              "text": "Devam Et"
+            }
+          ],
+          "hiddenElements": 1
+        }
+      },
+      {
+        "page": "blog",
+        "styles": {
+          "brand": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "24px",
+            "textShadow": "rgba(0, 0, 0, 0.6) 0px 1px 2px, rgba(0, 0, 0, 0.4) 0px 0px 4px, rgba(0, 0, 0, 0.3) 0px 2px 8px",
+            "className": "font-display font-semibold tracking-tight transition-colors duration-500 text-white text-xl lg:text-2xl"
+          },
+          "subtitle": {
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "10px",
+            "className": "block text-[0.625rem] uppercase tracking-[0.22em] font-medium mt-1 transition-colors duration-500 text-white"
+          },
+          "navLinks": [
+            {
+              "index": 0,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hizmetler"
+            },
+            {
+              "index": 1,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Hastalıklar"
+            },
+            {
+              "index": 2,
+              "color": "rgb(255, 255, 255)",
+              "className": "relative text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-white hover:text-champagne transition-colors duration-300 group",
+              "text": "Yaklaşım"
+            }
+          ],
+          "cta": {
+            "color": "rgb(20, 46, 39)",
+            "bg": "rgb(197, 167, 125)",
+            "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne"
+          },
+          "contactCards": [
+            {
+              "index": 0,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16",
+              "text": "BlogFizyoterapiYazılarıEmine Sevde Çelenk tarafından; rehabilitasyon, spor yaral"
+            },
+            {
+              "index": 1,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "surface-white pb-16 lg:pb-24",
+              "text": "TümüSpor FizyoterapisiÖnlemeGenelSpor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanm"
+            },
+            {
+              "index": 2,
+              "bg": "rgb(245, 242, 235)",
+              "color": "rgb(32, 40, 36)",
+              "className": "group surface-ivory border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+              "text": "Spor Fizyoterapisi10 Ocak 20254 dkSpor Yaralanmalarında Fizyoterapi: Kriter Taba"
+            },
+            {
+              "index": 3,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(32, 40, 36)",
+              "className": "aspect-video relative overflow-hidden bg-surface",
+              "text": "Spor Fizyoterapisi"
+            },
+            {
+              "index": 4,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "spor-yaralanmaları"
+            },
+            {
+              "index": 5,
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(74, 90, 83)",
+              "className": "flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface border border-border text-text-muted",
+              "text": "rehabilitasyon"
+            }
+          ],
+          "footer": {
+            "bg": "rgb(20, 46, 39)",
+            "linkColors": [
+              {
+                "color": "rgb(255, 255, 255)",
+                "text": "Emine Sevde ÇelenkFizyoterapi"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "+90 535 684 23 81"
+              },
+              {
+                "color": "rgb(197, 167, 125)",
+                "text": "merhaba@eminesevdecelenk.com"
+              },
+              {
+                "color": "rgba(255, 255, 255, 0.6)",
+                "text": ""
+              }
+            ]
+          },
+          "buttons": [
+            {
+              "color": "rgb(20, 46, 39)",
+              "bg": "rgb(197, 167, 125)",
+              "className": "inline-flex items-center justify-center px-7 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 border min-h-[44px] bg-champagne text-deep-forest hover:bg-transparent hover:border-champagne hover:text-champagne",
+              "text": "Randevu"
+            },
+            {
+              "color": "rgb(32, 40, 36)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "className": "lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]",
+              "text": ""
+            },
+            {
+              "color": "rgb(245, 242, 235)",
+              "bg": "rgb(35, 70, 60)",
+              "className": "px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium",
+              "text": "Tümü"
+            }
+          ],
+          "hiddenElements": 1
+        }
+      }
+    ]
+  }
+]

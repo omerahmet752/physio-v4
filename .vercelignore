@@ -1,0 +1,28 @@
+# Ignore test artifacts
+test-results
+playwright-report
+**/.playwright-artifacts-*
+
+# Ignore screenshots
+screenshots
+screenshots-*
+
+# Ignore lighthouse reports
+lighthouse-*.json
+
+# Ignore local env files
+.env.local
+.env.production
+
+# Ignore IDE folders
+.vscode
+.idea
+
+# Ignore node_modules (handled by Vercel)
+node_modules
+
+# Ignore prisma migrations (handled by Vercel)
+prisma/migrations
+
+# Ignore next.js build cache
+.next
