@@ -1,6 +1,6 @@
 'use client';
 
-import { StaticMap } from '@/components/ui/StaticMap';
+import { InteractiveMap } from '@/components/ui/InteractiveMap';
 
 interface MapWrapperProps {
   lat: number;
@@ -13,7 +13,7 @@ interface MapWrapperProps {
 
 export function MapWrapper({ lat, lng, zoom = 16, mapsUrl, clinicName, className }: MapWrapperProps) {
   return (
-    <StaticMap
+    <InteractiveMap
       lat={lat}
       lng={lng}
       zoom={zoom}
