@@ -15,6 +15,7 @@ export default defineConfig({
     baseURL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    video: 'on',
   },
   projects: [
     // Mobile viewports (9 total as specified)

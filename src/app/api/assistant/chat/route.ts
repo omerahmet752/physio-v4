@@ -64,7 +64,8 @@ const MAX_CONCURRENT_REQUESTS = 3;
 // Conversation context limits
 const MAX_CONTEXT_MESSAGES = 10; // Keep last 10 exchanges
 const MAX_TOOL_CALL_ROUNDS = 3;
-const REQUEST_TIMEOUT = 30_000; // 30 seconds
+const REQUEST_TIMEOUT = 60_000; // 60 seconds - NVIDIA API can be slow with tools
+const OVERALL_REQUEST_TIMEOUT = 120_000; // 2 minutes max for entire streaming response
 
 // Security constants
 const ALLOWED_NVIDIA_HOST = 'integrate.api.nvidia.com';
@@ -459,19 +460,112 @@ async function logAudit(
   }
 }
 
-async function fetchWithTimeout(url: string, options: RequestInit, timeoutMs: number): Promise<Response> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+// Retry configuration for NVIDIA API
+const NVIDIA_MAX_RETRIES = 3;
+const NVIDIA_BASE_RETRY_DELAY = 1000; // 1 second base delay
+const NVIDIA_MAX_RETRY_DELAY = 8000; // 8 seconds max delay
 
-  try {
-    const response = await fetch(url, {
-      ...options,
-      signal: controller.signal,
-    });
-    return response;
-  } finally {
-    clearTimeout(timeoutId);
+async function fetchWithTimeoutAndRetry(
+  url: string,
+  options: RequestInit,
+  timeoutMs: number,
+  retries: number = NVIDIA_MAX_RETRIES
+): Promise<Response> {
+  let lastError: Error | null = null;
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+      });
+
+      // Success - return response
+      clearTimeout(timeoutId);
+      return response;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      lastError = error as Error;
+
+      // Don't retry on abort (timeout)
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        throw new Error('Request timeout');
+      }
+
+      // If this was the last attempt, throw
+      if (attempt === retries) {
+        throw error;
+      }
+    }
+
+    // Check if we should retry based on response status (for 503, 502, 504)
+    // We need to make a separate check for response status
+    // Since we can't check status after fetch throws, we'll handle 503 in the calling code
   }
+
+  throw lastError || new Error('Max retries exceeded');
+}
+
+// Wrapper for NVIDIA API calls with 503 retry logic
+async function fetchNvidiaWithRetry(
+  url: string,
+  options: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  let lastResponse: Response | null = null;
+
+  for (let attempt = 0; attempt <= NVIDIA_MAX_RETRIES; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+      lastResponse = response;
+
+      // Retry on 503 (Service Unavailable), 502 (Bad Gateway), 504 (Gateway Timeout)
+      if (response.status === 503 || response.status === 502 || response.status === 504) {
+        if (attempt < NVIDIA_MAX_RETRIES) {
+          // Exponential backoff with jitter
+          const delay = Math.min(
+            NVIDIA_BASE_RETRY_DELAY * Math.pow(2, attempt) + Math.random() * 1000,
+            NVIDIA_MAX_RETRY_DELAY
+          );
+          console.warn(`NVIDIA API returned ${response.status}, retrying in ${Math.round(delay)}ms (attempt ${attempt + 1}/${NVIDIA_MAX_RETRIES})`);
+          await new Promise(resolve => setTimeout(resolve, delay));
+          continue;
+        }
+      }
+
+      // Success or non-retryable error
+      return response;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        throw new Error('Request timeout');
+      }
+      // Network error - retry if not last attempt
+      if (attempt < NVIDIA_MAX_RETRIES) {
+        const delay = Math.min(
+          NVIDIA_BASE_RETRY_DELAY * Math.pow(2, attempt) + Math.random() * 1000,
+          NVIDIA_MAX_RETRY_DELAY
+        );
+        console.warn(`NVIDIA API network error, retrying in ${Math.round(delay)}ms (attempt ${attempt + 1}/${NVIDIA_MAX_RETRIES}):`, error);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  return lastResponse!;
 }
 
 export async function POST(request: NextRequest) {
@@ -601,9 +695,16 @@ export async function POST(request: NextRequest) {
     const encoder = new TextEncoder();
     const stream = new ReadableStream({
       async start(controller) {
+        // Overall timeout for entire streaming response
+        const overallTimeout = setTimeout(() => {
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: 'İstek zaman aşımına uğradı. Lütfen tekrar deneyin.', done: true })}\n\n`));
+          controller.close();
+          releaseConcurrentLimit(sessionKey);
+        }, OVERALL_REQUEST_TIMEOUT);
+
         try {
           while (toolCallRounds < MAX_TOOL_CALL_ROUNDS) {
-            const response = await fetchWithTimeout(
+            const response = await fetchNvidiaWithRetry(
               `${nvidiaConfig.baseUrl}/chat/completions`,
               {
                 method: 'POST',
@@ -712,6 +813,7 @@ export async function POST(request: NextRequest) {
 
             // If no tool calls, we're done
             if (!hasToolCalls || finishReason !== 'tool_calls' || accumulatedToolCalls.length === 0) {
+              clearTimeout(overallTimeout);
               controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: '', done: true })}\n\n`));
               controller.close();
               releaseConcurrentLimit(sessionKey);
@@ -813,11 +915,13 @@ export async function POST(request: NextRequest) {
           }
 
           // Max tool call rounds reached
+          clearTimeout(overallTimeout);
           controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: 'Üzgünüm, işlem çok uzun sürdü. Lütfen tekrar deneyin veya insan desteği talep edin.', done: true })}\n\n`));
           controller.close();
           releaseConcurrentLimit(sessionKey);
 
         } catch (error) {
+          clearTimeout(overallTimeout);
           console.error('Assistant streaming error:', error);
           await logAudit('streaming_error', 'ai_assistant', null, {
             error: String(error),

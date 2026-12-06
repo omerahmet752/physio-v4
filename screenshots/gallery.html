@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physio-v2 Visual Validation - 320px / 390px / 412px</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f1712; color: #e8e0d1; padding: 24px; line-height: 1.5; }
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 8px; color: #f5efe7; }
+    .subtitle { color: #a8a093; margin-bottom: 32px; font-size: 0.95rem; }
+    .viewport-section { margin-bottom: 64px; }
+    .viewport-title { font-size: 1.25rem; font-weight: 600; color: #c4a763; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #2d3a2e; }
+    .page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .page-card { background: #161f18; border: 1px solid #2d3a2e; border-radius: 12px; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+    .page-card:hover { transform: translateY(-2px); border-color: #c4a763; }
+    .page-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #2d3a2e; }
+    .page-info { padding: 12px 16px; }
+    .page-name { font-weight: 600; font-size: 0.9rem; color: #f5efe7; margin-bottom: 4px; text-transform: capitalize; }
+    .page-desc { font-size: 0.8rem; color: #8b8a7a; }
+    .checklist { background: #161f18; border: 1px solid #2d3a2e; border-radius: 12px; padding: 24px; margin-top: 32px; }
+    .checklist h2 { font-size: 1.1rem; font-weight: 600; color: #c4a763; margin-bottom: 16px; }
+    .checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.9rem; }
+    .checklist-item.pass { color: #6fc16f; }
+    .checklist-item.fail { color: #f06868; }
+    .checklist-item.warn { color: #c4a763; }
+    .check-icon { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>Physio-v2 Visual Validation</h1>
+  <p class="subtitle">Preview URL: <a href="https://physio-v2-preview.vercel.app" target="_blank" style="color: #c4a763;">https://physio-v2-preview.vercel.app</a> — Captured at 320px, 390px, 412px viewports</p>
+
+  <!-- 320px Viewport -->
+  <section class="viewport-section">
+    <h2 class="viewport-title">📱 320px Viewport (iPhone SE / small mobile)</h2>
+    <div class="page-grid">
+      <div class="page-card"><img src="home-320px.png" alt="Home page"><div class="page-info"><div class="page-name">Ana Sayfa</div><div class="page-desc">Hero, Articles, Services, Contact sections</div></div></div>
+      <div class="page-card"><img src="mobile-menu-open-320px.png" alt="Mobile menu open"><div class="page-info"><div class="page-name">Hamburger Menü Açık</div><div class="page-desc">Full-screen opaque Deep Forest overlay</div></div></div>
+      <div class="page-card"><img src="contact-320px.png" alt="Contact page"><div class="page-info"><div class="page-name">İletişim</div><div class="page-desc">Left-aligned header, reduced spacing, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="blog-320px.png" alt="Blog page"><div class="page-info"><div class="page-name">Blog Yazısı</div><div class="page-desc">Cover image with blur placeholder</div></div></div>
+      <div class="page-card"><img src="appointment-320px.png" alt="Appointment page"><div class="page-info"><div class="page-name">Randevu Sayfası</div><div class="page-desc">Sidebar spacing, phone truncate, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="services-320px.png" alt="Services page"><div class="page-info"><div class="page-name">Hizmetler</div><div class="page-desc">Service cards listing</div></div></div>
+      <div class="page-card"><img src="ai-assistant-open-320px.png" alt="AI Assistant open"><div class="page-info"><div class="page-name">AI Asistanı Açık</div><div class="page-desc">Opaque Deep Forest panel, consistent theme</div></div></div>
+    </div>
+  </section>
+
+  <!-- 390px Viewport -->
+  <section class="viewport-section">
+    <h2 class="viewport-title">📱 390px Viewport (iPhone 12/13/14/15 Pro)</h2>
+    <div class="page-grid">
+      <div class="page-card"><img src="home-390px.png" alt="Home page"><div class="page-info"><div class="page-name">Ana Sayfa</div><div class="page-desc">Hero, Articles, Services, Contact sections</div></div></div>
+      <div class="page-card"><img src="mobile-menu-open-390px.png" alt="Mobile menu open"><div class="page-info"><div class="page-name">Hamburger Menü Açık</div><div class="page-desc">Full-screen opaque Deep Forest overlay</div></div></div>
+      <div class="page-card"><img src="contact-390px.png" alt="Contact page"><div class="page-info"><div class="page-name">İletişim</div><div class="page-desc">Left-aligned header, reduced spacing, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="blog-390px.png" alt="Blog page"><div class="page-info"><div class="page-name">Blog Yazısı</div><div class="page-desc">Cover image with blur placeholder</div></div></div>
+      <div class="page-card"><img src="appointment-390px.png" alt="Appointment page"><div class="page-info"><div class="page-name">Randevu Sayfası</div><div class="page-desc">Sidebar spacing, phone truncate, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="services-390px.png" alt="Services page"><div class="page-info"><div class="page-name">Hizmetler</div><div class="page-desc">Service cards listing</div></div></div>
+      <div class="page-card"><img src="ai-assistant-open-390px.png" alt="AI Assistant open"><div class="page-info"><div class="page-name">AI Asistanı Açık</div><div class="page-desc">Opaque Deep Forest panel, consistent theme</div></div></div>
+    </div>
+  </section>
+
+  <!-- 412px Viewport -->
+  <section class="viewport-section">
+    <h2 class="viewport-title">📱 412px Viewport (iPhone 12/13/14/15 Plus / Pro Max)</h2>
+    <div class="page-grid">
+      <div class="page-card"><img src="home-412px.png" alt="Home page"><div class="page-info"><div class="page-name">Ana Sayfa</div><div class="page-desc">Hero, Articles, Services, Contact sections</div></div></div>
+      <div class="page-card"><img src="mobile-menu-open-412px.png" alt="Mobile menu open"><div class="page-info"><div class="page-name">Hamburger Menü Açık</div><div class="page-desc">Full-screen opaque Deep Forest overlay</div></div></div>
+      <div class="page-card"><img src="contact-412px.png" alt="Contact page"><div class="page-info"><div class="page-name">İletişim</div><div class="page-desc">Left-aligned header, reduced spacing, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="blog-412px.png" alt="Blog page"><div class="page-info"><div class="page-name">Blog Yazısı</div><div class="page-desc">Cover image with blur placeholder</div></div></div>
+      <div class="page-card"><img src="appointment-412px.png" alt="Appointment page"><div class="page-info"><div class="page-name">Randevu Sayfası</div><div class="page-desc">Sidebar spacing, phone truncate, WhatsApp icon</div></div></div>
+      <div class="page-card"><img src="services-412px.png" alt="Services page"><div class="page-info"><div class="page-name">Hizmetler</div><div class="page-desc">Service cards listing</div></div></div>
+      <div class="page-card"><img src="ai-assistant-open-412px.png" alt="AI Assistant open"><div class="page-info"><div class="page-name">AI Asistanı Açık</div><div class="page-desc">Opaque Deep Forest panel, consistent theme</div></div></div>
+    </div>
+  </section>
+
+  <!-- Validation Checklist -->
+  <section class="checklist">
+    <h2>✅ Visual Validation Checklist (All 10 Requirements)</h2>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 1. <strong>Hamburger Menü:</strong> Portal, opaque Deep Forest bg, z-[9999], scroll lock, backdrop, Framer Motion preserved</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 2. <strong>AI Asistanı:</strong> Fully opaque panel (bg-deep-forest), consistent dark green theme, header title/icon aligned, no backdrop blur inside</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 3. <strong>AI Baloncuğu:</strong> Solid champagne bg, dark green MessageSquare icon, pulse animation (no red badge), "Sorularınız mı var?" greeting, hides when mobile menu open</div>
+    <div class="checklist-item warn"><span class="check-icon">⚠</span> 4. <strong>Gerçek AI:</strong> NVIDIA Kimi K3.1 Pro API — <em>Currently in mock mode (placeholder API key in Vercel)</em></div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 5. <strong>İletişim:</strong> Left-aligned header/label/desc, icons left of text, reduced vertical spacing (pt-16 pb-6), WhatsAppIcon standardized</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 6. <strong>Seçilmiş Yazılar:</strong> Blog cover images render with blur placeholder, no broken characters, clean fallback</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 7. <strong>WhatsApp:</strong> Standardized WhatsAppIcon component across Footer, Contact, Assistant, Appointment</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 8. <strong>Randevu Kartı:</strong> Reduced spacing (p-3, min-h-[48px]), phone truncate, Online Randevu button restored, WhatsApp icon fixed</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 9. <strong>Hero:</strong> Scroll indicator at bottom-4 with whitespace-nowrap, no overlap with buttons, V10 animations preserved</div>
+    <div class="checklist-item pass"><span class="check-icon">✓</span> 10. <strong>Doğrulama:</strong> Real browser screenshots captured at 320px, 390px, 412px — all pages + mobile menu states</div>
+  </section>
+
+  <p style="text-align: center; margin-top: 32px; color: #8b8a7a; font-size: 0.85rem;">
+    Preview deployment: <a href="https://physio-v2-preview.vercel.app" target="_blank" style="color: #c4a763;">physio-v2-preview.vercel.app</a><br>
+    Ready for stakeholder visual approval before production.
+  </p>
+</body>
+</html>

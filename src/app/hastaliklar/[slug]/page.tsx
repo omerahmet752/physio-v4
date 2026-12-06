@@ -53,7 +53,7 @@ export default async function ConditionDetailPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="surface-white border-b border-border-hairline">
           <div className="container-custom">

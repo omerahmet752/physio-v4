@@ -33,7 +33,7 @@ export default function HomePage() {
   return (
     <>
       <Header variant="dark" />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-20 lg:pb-0">
         <Hero />
         <PersonalIntro />
         <Services />

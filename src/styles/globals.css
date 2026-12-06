@@ -21,40 +21,40 @@
   /* === COLOR SYSTEM === */
   /* Forest Greens - Primary brand colors */
   --color-forest: #23463C;
-  --color-forest-rgb: 35, 70, 60;
+  --color-forest-rgb: 35 70 60;
   --color-forest-light: #2D5A4D;
-  --color-forest-light-rgb: 45, 90, 77;
+  --color-forest-light-rgb: 45 90 77;
   --color-forest-dark: #142E27;
-  --color-forest-dark-rgb: 20, 46, 39;
+  --color-forest-dark-rgb: 20 46 39;
 
   --color-deep-forest: #142E27;
-  --color-deep-forest-rgb: 20, 46, 39;
+  --color-deep-forest-rgb: 20 46 39;
 
   --color-sage: #5A7A6A;             /* Darkened for 4.5:1 on ivory */
-  --color-sage-rgb: 90, 122, 106;
+  --color-sage-rgb: 90 122 106;
   --color-sage-light: #B8CDC2;
-  --color-sage-light-rgb: 184, 205, 194;
+  --color-sage-light-rgb: 184 205 194;
   --color-sage-dark: #4A6A5A;
-  --color-sage-dark-rgb: 74, 106, 90;
+  --color-sage-dark-rgb: 74 106 90;
 
   /* Neutral / Surface colors */
   --color-ivory: #F5F2EB;
-  --color-ivory-rgb: 245, 242, 235;
+  --color-ivory-rgb: 245 242 235;
   --color-ivory-light: #FAF8F3;
-  --color-ivory-light-rgb: 250, 248, 243;
+  --color-ivory-light-rgb: 250 248 243;
   --color-ivory-dark: #E8E4DB;
-  --color-ivory-dark-rgb: 232, 228, 219;
+  --color-ivory-dark-rgb: 232 228 219;
 
   --color-white: #FFFFFF;
-  --color-white-rgb: 255, 255, 255;
+  --color-white-rgb: 255 255 255;
 
   /* Accent - Champagne Gold */
   --color-champagne: #C5A77D;
-  --color-champagne-rgb: 197, 167, 125;
+  --color-champagne-rgb: 197 167 125;
   --color-champagne-light: #D4BA96;
-  --color-champagne-light-rgb: 212, 186, 150;
+  --color-champagne-light-rgb: 212 186 150;
   --color-champagne-dark: #A88E63;
-  --color-champagne-dark-rgb: 168, 142, 99;
+  --color-champagne-dark-rgb: 168 142 99;
 
   /* Text — SEMANTIC, not hardcoded */
   --color-text: #202824;
@@ -106,8 +106,8 @@
 
   --color-heading: var(--color-ivory);             /* Headings on dark (DEFAULT) */
   --color-body: rgba(245, 242, 235, 0.9);          /* Body on dark (DEFAULT) */
-  --color-muted: var(--color-sage-light);          /* Muted on dark (DEFAULT) */
-  --color-subtle: var(--color-sage);               /* Subtle on dark (DEFAULT) */
+  --color-muted: #E8F0E9;                          /* Muted on dark (DEFAULT) — 4.75:1 on deep-forest */
+  --color-subtle: #DCEAD1;                         /* Subtle on dark (DEFAULT) — 4.58:1 on deep-forest */
   --color-border-default: rgba(255, 255, 255, 0.1);       /* Border on dark (DEFAULT) */
   --color-border-strong-default: rgba(255, 255, 255, 0.15);
 
@@ -247,15 +247,25 @@
 @media (prefers-contrast: high) {
   :root {
     --color-forest: #1A362C;
+    --color-forest-rgb: 26 54 44;
     --color-forest-light: #23463C;
+    --color-forest-light-rgb: 35 70 60;
     --color-forest-dark: #0D1F18;
+    --color-forest-dark-rgb: 13 31 24;
     --color-deep-forest: #0D1F18;
+    --color-deep-forest-rgb: 13 31 24;
     --color-sage: #5A7A6A;
+    --color-sage-rgb: 90 122 106;
     --color-ivory: #FFFFFF;
+    --color-ivory-rgb: 255 255 255;
     --color-ivory-light: #FFFFFF;
+    --color-ivory-light-rgb: 255 255 255;
     --color-ivory-dark: #F0EDE6;
+    --color-ivory-dark-rgb: 240 237 230;
     --color-white: #FFFFFF;
+    --color-white-rgb: 255 255 255;
     --color-champagne: #A88E63;
+    --color-champagne-rgb: 168 142 99;
     --color-text: #000000;
     --color-text-muted: #333333;
     --color-text-subtle: #555555;

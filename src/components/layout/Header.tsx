@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { clinic } from '@/lib/clinic';
 
@@ -29,17 +30,22 @@ export function Header({ variant = 'dark' }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
+    if (!isMounted) return;
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    // Dispatch custom event for other components (like AssistantBubble) to react
+    window.dispatchEvent(new CustomEvent('mobile-menu-change', { detail: { isOpen: mobileMenuOpen } }));
     return () => { document.body.style.overflow = ''; };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, isMounted]);
 
   const closeMenu = useCallback(() => {
     setMobileMenuOpen(false);
@@ -77,13 +83,13 @@ export function Header({ variant = 'dark' }: HeaderProps) {
     };
   }, [mobileMenuOpen, closeMenu]);
 
-  // Subtle scrim for readability - transparent glassmorphism, NO color shift
-  // Uses deep-forest color for the gradient, very subtle
+  // Use CSS custom properties for gradient scrims (defined in globals.css)
+  // Stronger gradients for proper contrast on all backgrounds
   const getScrimStyle = (isScrolled: boolean) => {
     if (!isScrolled) {
-      return 'linear-gradient(180deg, rgba(20, 46, 39, 0.06) 0%, rgba(20, 46, 39, 0.02) 50%, transparent 100%)';
+      return 'var(--color-gradient-header-transparent)';
     }
-    return 'linear-gradient(180deg, rgba(20, 46, 39, 0.08) 0%, rgba(20, 46, 39, 0.04) 50%, transparent 100%)';
+    return 'var(--color-gradient-header-scrolled)';
   };
 
   // Text color based on variant and scroll state
@@ -91,7 +97,7 @@ export function Header({ variant = 'dark' }: HeaderProps) {
   const navColor = variant === 'light' ? 'text-deep-forest hover:text-champagne' : 'text-white hover:text-champagne';
   const menuIconColor = variant === 'light' ? 'text-deep-forest' : 'text-white';
 
-  return (
+  const headerContent = (
     <>
       <header
         className={cn(
@@ -192,79 +198,87 @@ export function Header({ variant = 'dark' }: HeaderProps) {
         </nav>
       </header>
 
-      {/* Mobile menu — Deep forest background, ivory text */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobil navigasyon"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 30 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="lg:hidden fixed inset-0 z-40 bg-deep-forest"
-          >
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col justify-center px-6 pt-16">
-                <nav className="space-y-1" aria-label="Mobil menü bağlantıları">
-                  {navigation.map((item, i) => (
-                    <motion.div
-                      key={item.name}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06 + i * 0.05, duration: 0.35, ease: 'easeOut' }}
+      {/* Mobile menu — rendered via Portal to body for proper stacking context */}
+      {isMounted && mobileMenuOpen && createPortal(
+        <motion.div
+          ref={mobileMenuRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobil navigasyon"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="fixed inset-0 z-[9999] bg-deep-forest"
+          style={{ overscrollBehavior: 'contain' }}
+        >
+          {/* Backdrop layer to block interactions with page content */}
+          <div
+            className="absolute inset-0 bg-black/50"
+            aria-hidden="true"
+            onClick={closeMenu}
+          />
+          <div className="relative z-10 flex flex-col h-full">
+            <div className="flex-1 flex flex-col justify-center px-6 pt-16">
+              <nav className="space-y-1" aria-label="Mobil menü bağlantıları">
+                {navigation.map((item, i) => (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.06 + i * 0.05, duration: 0.35, ease: 'easeOut' }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="block py-4 font-display text-2xl lg:text-3xl text-ivory hover:text-champagne transition-colors"
                     >
-                      <Link
-                        href={item.href}
-                        onClick={closeMenu}
-                        className="block py-4 font-display text-2xl lg:text-3xl text-ivory hover:text-champagne transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </nav>
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
 
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.35, delay: 0.35, ease: 'easeOut' }}
-                  className="mt-8 pt-6 border-t border-white/10 space-y-3"
-                >
-                  {showContact && (
-                    <a
-                      href={clinic.contact.phoneLink}
-                      className="flex items-center gap-3 text-base text-white/80 hover:text-champagne transition-colors"
-                    >
-                      <Phone className="h-5 w-5" aria-hidden="true" />
-                      {clinic.contact.phone}
-                    </a>
-                  )}
-                  {showContact && (
-                    <p className="flex items-start gap-3 text-base text-ivory/60">
-                      <MapPin className="h-5 w-5 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      {clinic.location.full}
-                    </p>
-                  )}
-                </motion.div>
-              </div>
-
-              <div className="px-6 pb-8 pb-safe-area-inset-bottom">
-                <Link
-                  href="/randevu"
-                  onClick={closeMenu}
-                  className="flex items-center justify-center w-full py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border hover:border-champagne hover:text-champagne transition-all"
-                >
-                  Randevu Al
-                </Link>
-              </div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, delay: 0.35, ease: 'easeOut' }}
+                className="mt-8 pt-6 border-t border-white/10 space-y-3"
+              >
+                {showContact && (
+                  <a
+                    href={clinic.contact.phoneLink}
+                    className="flex items-center gap-3 text-base text-white/80 hover:text-champagne transition-colors"
+                  >
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                    {clinic.contact.phone}
+                  </a>
+                )}
+                {showContact && (
+                  <p className="flex items-start gap-3 text-base text-ivory/60">
+                    <MapPin className="h-5 w-5 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    {clinic.location.full}
+                  </p>
+                )}
+              </motion.div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="px-6 pb-8 pb-safe-area-inset-bottom">
+              <Link
+                href="/randevu"
+                onClick={closeMenu}
+                className="flex items-center justify-center w-full py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border hover:border-champagne hover:text-champagne transition-all"
+              >
+                Randevu Al
+              </Link>
+            </div>
+          </div>
+        </motion.div>,
+        document.body
+      )}
     </>
   );
+
+  return headerContent;
 }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Phone, MapPin, ArrowRight } from 'lucide-react';
 import { BookingForm } from '@/components/forms/BookingForm';
 import { clinic, isContactPublishable } from '@/lib/clinic';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 export const metadata: Metadata = {
   title: 'Online Randevu Al',
@@ -18,7 +19,7 @@ export default function AppointmentPage() {
   return (
     <>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Page header - editorial, matches homepage language */}
         <section className="surface-ivory pt-20 pb-10 lg:pt-28 lg:pb-12" aria-labelledby="booking-heading">
           <div className="container-custom">
@@ -50,7 +51,7 @@ export default function AppointmentPage() {
           <div className="container-custom">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start overflow-hidden">
               <div className="lg:col-span-8 min-w-0">
-                <div className="bg-surface border border-border rounded-2xl p-6 lg:p-10 shadow-soft">
+                <div className="bg-surface border border-border rounded-2xl p-4 lg:p-6 shadow-soft">
                   <BookingForm />
                 </div>
               </div>
@@ -67,17 +68,17 @@ export default function AppointmentPage() {
                   </p>
 
                   {showContact && (
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       <a
                         href={clinic.contact.phoneLink}
-                        className="flex items-center gap-3 p-4 bg-surface border border-border rounded-xl min-h-[56px] transition-colors hover:border-champagne/40 hover:bg-champagne/5"
+                        className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl min-h-[48px] transition-colors hover:border-champagne/40 hover:bg-champagne/5"
                       >
                         <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                           <Phone className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span>
+                        <span className="min-w-0">
                           <span className="block text-xs uppercase tracking-[0.14em] text-text-subtle">Telefon</span>
-                          <span className="block font-medium text-text">{clinic.contact.phone}</span>
+                          <span className="block font-medium text-text truncate">{clinic.contact.phone}</span>
                         </span>
                       </a>
 
@@ -85,14 +86,12 @@ export default function AppointmentPage() {
                         href={clinic.contact.whatsappLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-4 bg-surface border border-border rounded-xl min-h-[56px] transition-colors hover:border-champagne/40 hover:bg-champagne/5"
+                        className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl min-h-[48px] transition-colors hover:border-champagne/40 hover:bg-champagne/5"
                       >
                         <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.247-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.67-.297-.472-.324-.525-.398-.628-.073-.101-.174-.202-.272-.378-.098-.174-.098-.274-.073-.348.025-.074.149-.272.373-.756.298-.497.421-.52.67-.547.248-.027.497-.054.745-.054.248 0 .497.027.745.054.174.027.401.076.87.477.418.35 1.22 1.583 1.394 1.787.174.201.401.521.67.816.297.272.57.64.57 1.135 0 .434-.149.84-.52 1.166-.372.324-.89.547-1.595.547-.712 0-1.36-.124-1.872-.349-.571-.227-1.134-.562-1.463-.856-.329-.297-.57-.497-.792-.67-.222-.174-.547-.324-.89-.497-.372-.174-.718-.297-1.22-.297-.418 0-.89.149-1.265.348-.373.222-.745.445-1.117.445-.273 0-.571-.074-.816-.223-.248-.149-.472-.297-.67-.373-.198-.074-.421-.073-.745-.073-.324 0-.598.074-.871.222-.272.148-.547.422-.745.718-.198.297-.297.547-.372.77-.074.222-.074.372-.05.472.024.074.198.223.472.57.273.324.497.67.67.917.174.272.324.52.398.697.073.198.05.398-.024.52l-.817 1.413c-.099.174-.272.372-.446.546-.297.297-.767.766-1.516 1.393-.665.562-1.361 1.083-1.977 1.413-.547.298-1.14.497-1.761.625-.433.085-.89.124-1.342.124-.52 0-.966-.073-1.36-.248-.297-.149-.598-.373-.87-.646-.272-.248-.446-.521-.52-.793-.074-.247-.074-.497-.025-.67.05-.174.223-.348.497-.52.273-.198.619-.398 1.065-.625.421-.227.817-.472 1.265-.745.397-.272.89-.497 1.516-.77.546-.248 1.14-.373 1.843-.398.618-.025 1.237.05 1.733.248.572.222 1.093.547 1.49.945.398.373.719.866.817 1.46.099.598.074 1.223-.074 1.843-.149.547-.497 1.042-1.017 1.413-.52.373-1.19.624-2.006.916-.745.248-1.516.348-2.26.348-.398 0-.793-.05-.173-.174z" />
-                          </svg>
+                          <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span>
+                        <span className="min-w-0">
                           <span className="block text-xs uppercase tracking-[0.14em] text-text-subtle">WhatsApp</span>
                           <span className="block font-medium text-text">Mesaj gönderin</span>
                         </span>

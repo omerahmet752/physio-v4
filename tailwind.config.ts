@@ -93,8 +93,8 @@ const config: Config = {
         },
         'on-deep-forest': {
           DEFAULT: 'var(--color-ivory)',
-          muted: 'rgba(245, 242, 235, 0.8)',
-          subtle: 'rgba(245, 242, 235, 0.6)',
+          muted: '#E8F0E9',
+          subtle: '#DCEAD1',
         },
         'on-champagne': {
           DEFAULT: 'var(--color-text-on-champagne)',

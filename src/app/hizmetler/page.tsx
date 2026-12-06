@@ -16,7 +16,7 @@ export default function ServicesPage() {
   return (
     <>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Page header - editorial */}
         <section className="surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16" aria-labelledby="services-heading">
           <div className="container-custom">

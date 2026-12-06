@@ -205,14 +205,14 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Scroll indicator - cinematic, perfectly centered - MOVED DOWN to avoid button overlap */}
+        {/* Scroll indicator - cinematic, perfectly centered and independent */}
         <div
           ref={scrollIndicatorRef}
           data-scroll-indicator
-          className="absolute bottom-8 lg:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-white/70"
           aria-hidden="true"
         >
-          <span className="text-[0.55rem] uppercase tracking-[0.3em] font-medium text-champagne">Keşfet</span>
+          <span className="text-[0.55rem] uppercase tracking-[0.3em] font-medium text-champagne text-center whitespace-nowrap">Keşfet</span>
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
               data-scroll-path

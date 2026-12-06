@@ -67,7 +67,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-20 lg:pb-0">
         <article>
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="surface-white border-b border-border-hairline">
@@ -143,7 +143,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           {/* Featured Image */}
           {post.image && (
             <div className="container-custom -mt-12 mb-12 lg:-mt-16 lg:mb-16">
-              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden">
+              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden bg-forest">
                 <Image
                   src={post.image}
                   alt={post.title}
@@ -151,6 +151,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   className="object-cover aspect-video"
                   sizes="(max-width: 1023px) 100vw, 720px"
                   priority={false}
+                  placeholder="blur"
+                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/AB//2Q=="
                 />
               </div>
             </div>
@@ -312,6 +314,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                                         fill
                                         className="object-cover"
                                         sizes="64px"
+                                        placeholder="blur"
+                                        blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/AB//2Q=="
                                       />
                                     ) : (
                                       <div className="w-full h-full flex items-center justify-center text-primary/20" aria-hidden="true">
