@@ -103,39 +103,39 @@ export function Contact() {
       </div>
 
       <div className="container-custom relative overflow-x-hidden">
-        {/* Header */}
-        <div
-          data-contact-header
-          data-reveal
-          className="max-w-xl mb-10 lg:mb-12 text-center lg:text-left"
-        >
-          <div className="flex items-center justify-center lg:justify-start gap-4 mb-5">
-            <hr className="divider h-px bg-champagne" aria-hidden="true" />
-            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 max-w-full">
+          {/* Header - aligned with left column (address block) */}
+          <div
+            data-contact-header
+            data-reveal
+            className="lg:col-span-5 lg:col-start-1 mb-10 lg:mb-0 text-left relative"
+          >
+            {/* Decorative line - absolute, doesn't push content */}
+            <hr className="divider h-px bg-champagne absolute left-0 top-3 w-16" aria-hidden="true" />
+            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5">
               İletişim
             </span>
+            <h2
+              id="contact-heading"
+              className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02]"
+              style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
+            >
+              İletişime<br />
+              Geçin
+            </h2>
           </div>
-          <h2
-            id="contact-heading"
-            className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02]"
-            style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
-          >
-            İletişime<br />
-            Geçin
-          </h2>
-        </div>
 
-        <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 max-w-full">
           {/* Contact info - left */}
           <div
             data-contact-info
             data-reveal
-            className="lg:col-span-5 self-start"
+            className="lg:col-span-5 lg:col-start-1 self-start"
           >
             <div className="space-y-3 sm:space-y-4">
               {/* Address — ALWAYS visible; if not verified, show "coming soon" in-line */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-champagne">
+              <div className="flex flex-col items-start gap-2">
+                {/* Icon - above text like mobile, both left-aligned with header */}
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-champagne" aria-hidden="true">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>

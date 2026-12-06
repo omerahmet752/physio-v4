@@ -219,6 +219,14 @@ export function Header({ variant = 'dark' }: HeaderProps) {
             aria-hidden="true"
             onClick={closeMenu}
           />
+          {/* Close button - top right, above menu content */}
+          <button
+            onClick={closeMenu}
+            className="absolute top-4 right-4 z-20 p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px]"
+            aria-label="Menüyü kapat"
+          >
+            <X className="h-7 w-7" aria-hidden="true" />
+          </button>
           <div className="relative z-10 flex flex-col h-full">
             <div className="flex-1 flex flex-col justify-center px-6 pt-16">
               <nav className="space-y-1" aria-label="Mobil menü bağlantıları">

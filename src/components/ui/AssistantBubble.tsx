@@ -273,6 +273,26 @@ export function AssistantBubble() {
 
     const messageId = Date.now().toString();
 
+    // Client-side timeout: 20s for first token, then stream continues
+    const firstTokenTimeoutId = setTimeout(() => {
+      console.error('Assistant API first token timeout');
+      setMessages(prev => prev.filter(m => m.id !== messageId));
+      addAssistantMessages([
+        'Üzgünüm, yanıt alınırken zaman aşımı oluştu (20 sn). Lütfen tekrar deneyin veya aşağıdan bir yöntemle iletişime geçin.',
+        `• Randevu: /randevu sayfası`,
+        `• Telefon: ${clinic.contact.phone}`,
+        `• WhatsApp: ${clinic.contact.whatsappLink}`,
+      ], QUICK_REPLIES, { showHumanHandoff: true });
+      trackEvent('assistant_api_timeout', { phase: 'first_token' });
+      setIsStreaming(false);
+    }, 20000);
+
+    // Overall timeout as safety net (125s)
+    const overallTimeoutId = setTimeout(() => {
+      console.error('Assistant API overall timeout');
+      setIsStreaming(false);
+    }, 125000);
+
     try {
       const response = await fetch('/api/assistant/chat', {
         method: 'POST',
@@ -359,6 +379,8 @@ export function AssistantBubble() {
       ], QUICK_REPLIES, { showHumanHandoff: true });
       trackEvent('assistant_api_error', { error: String(error) });
     } finally {
+      clearTimeout(firstTokenTimeoutId);
+      clearTimeout(overallTimeoutId);
       setIsStreaming(false);
     }
   }, [conversationHistory, addAssistantMessages]);
@@ -602,7 +624,7 @@ export function AssistantBubble() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm bg-[#142E27] rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col"
+            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm bg-deep-forest/95 backdrop-blur-sm rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col"
             style={{ maxHeight: keyboardOpen ? '85vh' : '70vh', minHeight: '400px' }}
           >
             {/* Header - Deep forest theme */}

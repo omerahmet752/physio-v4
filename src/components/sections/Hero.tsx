@@ -127,6 +127,7 @@ export function Hero() {
             alt=""
             className="w-full h-full object-cover object-center"
             aria-hidden="true"
+            onError={(e) => { e.currentTarget.src = '/images/hero-therapy.jpg'; e.currentTarget.onerror = null; }}
           />
         </picture>
 

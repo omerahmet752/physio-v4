@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, Calendar, Clock, Tag, ArrowLeft } from 'lucide-react';
-import { getAllBlogPosts, getBlogPostBySlug, compileMDXSource } from '@/lib/mdx';
+import { getAllBlogPosts, getBlogPostBySlug, compileMDXSource, mdxComponents } from '@/lib/mdx';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { formatDate } from '@/lib/utils';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -167,21 +168,27 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   <div className="prose prose-lg prose-forest max-w-none text-text-muted [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-deep-forest [&_h3]:font-display [&_h3]:font-semibold [&_h3]:text-deep-forest [&_blockquote]:border-primary [&_blockquote]:bg-primary/5 [&_code]:bg-surface-muted [&_pre]:bg-deep-forest [&_pre]:text-text-inverse [&_table]:w-full [&_th]:font-semibold [&_th]:text-text [&_td]:text-text-muted">
                     <MDXRemote
                       source={post.content}
-                      options={{ parseFrontmatter: true }}
+                      options={{
+                        parseFrontmatter: true,
+                        mdxOptions: {
+                          remarkPlugins: [remarkGfm],
+                        },
+                      }}
                       components={{
+                        ...mdxComponents,
                         img: (props: any) => (
                           <figure className="my-8">
-                            <img className="rounded-xl w-full h-auto" {...props} />
+                            <img
+                              className="rounded-xl w-full h-auto"
+                              {...props}
+                              onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                                e.currentTarget.src = '/blog/placeholder.svg';
+                                e.currentTarget.onerror = null;
+                              }}
+                            />
                             {props.alt && <figcaption className="text-caption text-text-muted text-center mt-2">{props.alt}</figcaption>}
                           </figure>
                         ),
-                        code: (props: any) => (
-                          <code className="bg-surface-muted px-1.5 py-0.5 rounded text-primary text-sm" {...props} />
-                        ),
-                        pre: (props: any) => (
-                          <pre className="bg-deep-forest p-4 rounded-xl overflow-x-auto my-4 text-sm text-text-inverse" {...props} />
-                        ),
-                        hr: (props: any) => <hr className="my-8 border-border-hairline" {...props} />,
                       }}
                     />
                   </div>
