@@ -86,8 +86,8 @@ function RegisterForm() {
         <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="h-10 w-10 text-success" aria-hidden="true" />
         </div>
-        <h2 className="text-2xl font-bold text-text mb-3">Hesabınız Oluşturuldu!</h2>
-        <p className="text-text-muted mb-8">
+        <h2 className="text-2xl font-bold text-ivory mb-3">Hesabınız Oluşturuldu!</h2>
+        <p className="text-muted mb-8">
           Kayıt işleminiz başarıyla tamamlandı. Giriş sayfasına yönlendiriliyorsunuz...
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -99,7 +99,7 @@ function RegisterForm() {
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center justify-center px-6 py-3 border-2 border-border text-text font-semibold rounded-xl hover:border-primary hover:bg-primary/5 transition-colors min-h-[48px]"
+            className="inline-flex items-center justify-center px-6 py-3 border-2 border-white/20 text-ivory font-semibold rounded-xl hover:border-champagne hover:bg-white/10 hover:text-champagne transition-colors min-h-[48px]"
           >
             Ana Sayfaya Dön
           </Link>
@@ -135,7 +135,7 @@ function RegisterForm() {
         {...register('phone')}
         type="tel"
         label="Telefon Numarası"
-        placeholder="05XX XXX XX XX"
+        placeholder="05XX XXX XXX"
         autoComplete="tel"
         error={errors.phone?.message}
         required
@@ -156,7 +156,7 @@ function RegisterForm() {
         <button
           type="button"
           onClick={() => setShowPassword(!showPassword)}
-          className="absolute right-3 top-[38px] text-text-muted hover:text-text transition-colors"
+          className="absolute right-3 top-[38px] text-muted hover:text-ivory transition-colors"
           aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
         >
           {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -177,24 +177,24 @@ function RegisterForm() {
         <button
           type="button"
           onClick={() => setShowPassword(!showPassword)}
-          className="absolute right-3 top-[38px] text-text-muted hover:text-text transition-colors"
+          className="absolute right-3 top-[38px] text-muted hover:text-ivory transition-colors"
           aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
         >
           {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
         </button>
       </div>
 
-      <div className="p-4 rounded-xl border border-border bg-surface-muted">
+      <div className="p-4 rounded-xl border border-white/10 bg-sage-dark">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
             {...register('kvkk')}
             type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary flex-shrink-0"
+            className="mt-1 h-4 w-4 rounded border-white/20 text-primary focus:ring-primary flex-shrink-0"
             aria-describedby="kvkk-description"
           />
-          <span className="text-sm text-text-muted" id="kvkk-description">
-            <strong className="text-text">Kişisel Verilerin Korunması</strong> kapsamında, verilerimin işlenmesini ve
-            <a href="/kvkk" target="_blank" className="text-primary hover:underline"> KVKK Aydınlatma Metni</a>'ni okuyarak onaylıyorum.
+          <span className="text-sm text-muted" id="kvkk-description">
+            <strong className="text-ivory">Kişisel Verilerin Korunması</strong> kapsamında, verilerimin işlenmesini ve
+            <a href="/kvkk" target="_blank" className="text-champagne hover:underline"> KVKK Aydınlatma Metni</a>'ni okuyarak onaylıyorum.
           </span>
         </label>
         {errors.kvkk && (
@@ -206,9 +206,9 @@ function RegisterForm() {
         Hesap Oluştur
       </Button>
 
-      <p className="text-center text-sm text-text-muted">
+      <p className="text-center text-sm text-muted">
         Zaten hesabınız var mı?{' '}
-        <Link href="/giris" className="text-primary font-medium hover:underline">
+        <Link href="/giris" className="text-champagne font-medium hover:underline">
           Giriş yapın
         </Link>
       </p>
@@ -219,37 +219,37 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <>
-      <Header />
+      <Header variant="dark" />
       <main id="main" className="flex-1 flex items-center justify-center py-12 px-4 lg:py-20">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
             <Link href="/" className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-6" aria-label="Ana sayfa">
               <HeartPulse className="h-8 w-8" />
             </Link>
-            <h1 className="font-display font-semibold text-h2 text-deep-forest mb-3"
+            <h1 className="font-display font-semibold text-h2 text-ivory mb-3"
                 style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
               Hesap Oluşturun
             </h1>
-            <p className="text-text-muted">Randevularınızı yönetin, takipte olun</p>
+            <p className="text-muted">Randevularınızı yönetin, takipte olun</p>
           </div>
 
-          <div className="surface-ivory border border-border rounded-2xl p-6 lg:p-8">
+          <div className="bg-sage-dark border border-white/10 rounded-2xl p-6 lg:p-8">
             <RegisterForm />
           </div>
 
           {/* Benefits */}
           <div className="mt-8 grid grid-cols-3 gap-4 text-center">
-            <div className="p-4 rounded-xl bg-surface border border-border">
+            <div className="p-4 rounded-xl bg-sage-dark border border-white/10">
               <HeartPulse className="h-6 w-6 mx-auto text-primary mb-2" aria-hidden="true" />
-              <p className="text-xs font-medium text-text">Kişisel Takip</p>
+              <p className="text-xs font-medium text-ivory">Kişisel Takip</p>
             </div>
-            <div className="p-4 rounded-xl bg-surface border border-border">
+            <div className="p-4 rounded-xl bg-sage-dark border border-white/10">
               <Calendar className="h-6 w-6 mx-auto text-primary mb-2" aria-hidden="true" />
-              <p className="text-xs font-medium text-text">Randevu Geçmişi</p>
+              <p className="text-xs font-medium text-ivory">Randevu Geçmişi</p>
             </div>
-            <div className="p-4 rounded-xl bg-surface border border-border">
+            <div className="p-4 rounded-xl bg-sage-dark border border-white/10">
               <Phone className="h-6 w-6 mx-auto text-primary mb-2" aria-hidden="true" />
-              <p className="text-xs font-medium text-text">Hızlı İletişim</p>
+              <p className="text-xs font-medium text-ivory">Hızlı İletişim</p>
             </div>
           </div>
         </div>

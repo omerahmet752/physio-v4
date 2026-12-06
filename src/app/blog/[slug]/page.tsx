@@ -67,34 +67,34 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
+      <Header variant="dark" />
       <main id="main" className="flex-1 pb-20 lg:pb-0">
         <article>
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="surface-white border-b border-border-hairline">
+          <nav aria-label="Breadcrumb" className="surface-forest border-b border-white/5">
             <div className="container-custom">
-              <ol className="flex items-center gap-2 py-4 text-sm text-text-muted">
+              <ol className="flex items-center gap-2 py-4 text-sm text-muted">
                 <li>
-                  <Link href="/" className="hover:text-primary transition-colors">Ana Sayfa</Link>
+                  <Link href="/" className="hover:text-champagne transition-colors">Ana Sayfa</Link>
                 </li>
                 <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
                 <li>
-                  <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
+                  <Link href="/blog" className="hover:text-champagne transition-colors">Blog</Link>
                 </li>
                 <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-                <li className="text-text font-medium max-w-xs truncate" aria-current="page">{post.title}</li>
+                <li className="text-ivory font-medium max-w-xs truncate" aria-current="page">{post.title}</li>
               </ol>
             </div>
           </nav>
 
           {/* Hero - Editorial */}
-          <header className="surface-ivory pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="post-title">
+          <header className="surface-deep-forest pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="post-title">
             <div className="container-custom">
               <div className="max-w-3xl">
-                <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted mb-6">
+                <div className="flex flex-wrap items-center gap-3 text-sm text-muted mb-6">
                   <Link
                     href="/blog"
-                    className="flex items-center gap-1 px-3 py-1 rounded-full bg-surface border border-border hover:border-primary hover:text-primary transition-colors"
+                    className="flex items-center gap-1 px-3 py-1 rounded-full bg-sage-dark border border-white/10 hover:border-champagne/40 hover:text-champagne transition-colors"
                   >
                     <Tag className="h-3.5 w-3.5" aria-hidden="true" />
                     {post.category}
@@ -111,12 +111,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
                 <h1
                   id="post-title"
-                  className="font-display font-semibold text-display-sm lg:text-display text-deep-forest leading-[1.02] mb-6"
+                  className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] mb-6"
                   style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
                 >
                   {post.title}
                 </h1>
-                <p className="text-lg lg:text-xl text-text-muted leading-relaxed max-w-2xl mb-8">
+                <p className="text-lg lg:text-xl text-muted leading-relaxed max-w-2xl mb-8">
                   {post.description}
                 </p>
 
@@ -128,8 +128,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                       </svg>
                     </div>
                     <div>
-                      <p className="font-medium text-text">{post.author}</p>
-                      <p className="text-xs text-text-muted">Fizyoterapist</p>
+                      <p className="font-medium text-ivory">{post.author}</p>
+                      <p className="text-xs text-subtle">Fizyoterapist</p>
                     </div>
                   </div>
 
@@ -144,7 +144,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           {/* Featured Image */}
           {post.image && (
             <div className="container-custom -mt-12 mb-12 lg:-mt-16 lg:mb-16">
-              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden bg-forest">
+              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden surface-sage-dark border border-white/10">
                 <Image
                   src={post.image}
                   alt={post.title}
@@ -160,12 +160,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
           )}
 
           {/* Content */}
-          <div className="surface-white pb-16 lg:pb-24">
+          <div className="surface-forest pb-16 lg:pb-24">
             <div className="container-custom">
               <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
                 <div className="lg:col-span-8">
                   {/* MDX Content with prose styling */}
-                  <div className="prose prose-lg prose-forest max-w-none text-text-muted [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-deep-forest [&_h3]:font-display [&_h3]:font-semibold [&_h3]:text-deep-forest [&_blockquote]:border-primary [&_blockquote]:bg-primary/5 [&_code]:bg-surface-muted [&_pre]:bg-deep-forest [&_pre]:text-text-inverse [&_table]:w-full [&_th]:font-semibold [&_th]:text-text [&_td]:text-text-muted">
+                  <div className="prose prose-lg prose-invert max-w-none text-muted [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-ivory [&_h3]:font-display [&_h3]:font-semibold [&_h3]:text-ivory [&_blockquote]:border-champagne/40 [&_blockquote]:bg-champagne/5 [&_code]:bg-sage-dark [&_pre]:bg-deep-forest [&_pre]:text-ivory [&_table]:w-full [&_th]:font-semibold [&_th]:text-ivory [&_td]:text-muted">
                     <MDXRemote
                       source={post.content}
                       options={{
@@ -186,7 +186,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                                 e.currentTarget.onerror = null;
                               }}
                             />
-                            {props.alt && <figcaption className="text-caption text-text-muted text-center mt-2">{props.alt}</figcaption>}
+                            {props.alt && <figcaption className="text-caption text-subtle text-center mt-2">{props.alt}</figcaption>}
                           </figure>
                         ),
                       }}
@@ -195,28 +195,28 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
                   {/* Prev/Next Navigation */}
                   {(prevPost || nextPost) && (
-                    <nav className="mt-16 lg:mt-24 pt-8 border-t border-border-hairline" aria-label="Yazı navigasyonu">
+                    <nav className="mt-16 lg:mt-24 pt-8 border-t border-white/10" aria-label="Yazı navigasyonu">
                       <div className="grid sm:grid-cols-2 gap-4">
                         {prevPost && (
                           <Link
                             href={`/blog/${prevPost.slug}`}
-                            className="group flex items-center gap-3 p-4 rounded-xl border border-border bg-surface-muted hover:border-champagne/40 transition-colors"
+                            className="group flex items-center gap-3 p-4 rounded-xl border border-white/10 bg-sage-dark hover:border-champagne/40 transition-colors"
                           >
                             <ArrowLeft className="h-5 w-5 text-champagne group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
                             <div>
                               <p className="text-xs uppercase tracking-[0.14em] text-champagne font-semibold">Önceki yazı</p>
-                              <p className="font-medium text-text line-clamp-1">{prevPost.title}</p>
+                              <p className="font-medium text-ivory line-clamp-1">{prevPost.title}</p>
                             </div>
                           </Link>
                         )}
                         {nextPost && (
                           <Link
                             href={`/blog/${nextPost.slug}`}
-                            className="group flex items-center justify-end gap-3 p-4 rounded-xl border border-border bg-surface-muted hover:border-champagne/40 transition-colors"
+                            className="group flex items-center justify-end gap-3 p-4 rounded-xl border border-white/10 bg-sage-dark hover:border-champagne/40 transition-colors"
                           >
                             <div className="text-right">
                               <p className="text-xs uppercase tracking-[0.14em] text-champagne font-semibold">Sonraki yazı</p>
-                              <p className="font-medium text-text line-clamp-1">{nextPost.title}</p>
+                              <p className="font-medium text-ivory line-clamp-1">{nextPost.title}</p>
                             </div>
                             <ChevronRight className="h-5 w-5 text-champagne group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                           </Link>
@@ -254,7 +254,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                 <aside className="lg:col-span-4">
                   <div className="sticky top-24 space-y-6">
                     {/* Author Card */}
-                    <div className="surface-ivory border border-border rounded-2xl p-7">
+                    <div className="surface-sage-dark border border-white/10 rounded-2xl p-7">
                       <div className="flex items-center gap-4 mb-5">
                         <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary" aria-hidden="true">
                           <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -262,24 +262,24 @@ export default async function BlogDetailPage({ params }: PageProps) {
                           </svg>
                         </div>
                         <div>
-                          <p className="font-semibold text-text">{post.author}</p>
-                          <p className="text-sm text-text-muted">Fizyoterapist</p>
+                          <p className="font-semibold text-ivory">{post.author}</p>
+                          <p className="text-sm text-subtle">Fizyoterapist</p>
                         </div>
                       </div>
-                      <p className="text-sm text-text-muted mb-5">
+                      <p className="text-sm text-muted mb-5">
                         Fizyoterapi ve rehabilitasyon alanında yılların deneyimi. Hasta odaklı yaklaşımla fonksiyonel kazanıma odaklanır.
                       </p>
                       <Link
                         href="/randevu"
-                        className="inline-flex items-center justify-center w-full px-4 py-3 bg-primary text-primary-foreground font-medium rounded-xl hover:bg-primary-light transition-colors min-h-[48px]"
+                        className="inline-flex items-center justify-center w-full px-4 py-3 bg-champagne text-warning-foreground font-medium rounded-xl hover:bg-champagne-light transition-colors min-h-[48px]"
                       >
                         Randevu Al
                       </Link>
                     </div>
 
                     {/* Tags */}
-                    <div className="surface-ivory border border-border rounded-2xl p-7">
-                      <h3 className="font-display font-semibold text-h4 text-deep-forest mb-4"
+                    <div className="surface-sage-dark border border-white/10 rounded-2xl p-7">
+                      <h3 className="font-display font-semibold text-h4 text-ivory mb-4"
                           style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                         Etiketler
                       </h3>
@@ -288,7 +288,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                           <Link
                             key={tag}
                             href={`/blog?tag=${tag}`}
-                            className="px-3 py-1.5 rounded-full bg-surface border border-border text-sm text-text-muted hover:border-primary hover:text-primary transition-colors"
+                            className="px-3 py-1.5 rounded-full bg-sage-dark border border-white/10 text-sm text-muted hover:border-champagne/40 hover:text-champagne transition-colors"
                           >
                             {tag}
                           </Link>
@@ -298,8 +298,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
                     {/* Related Posts */}
                     {allPosts.length > 1 && (
-                      <div className="surface-ivory border border-border rounded-2xl p-7">
-                        <h3 className="font-display font-semibold text-h4 text-deep-forest mb-5"
+                      <div className="surface-sage-dark border border-white/10 rounded-2xl p-7">
+                        <h3 className="font-display font-semibold text-h4 text-ivory mb-5"
                             style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                           İlgili Yazılar
                         </h3>
@@ -311,9 +311,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
                               <li key={related.slug}>
                                 <Link
                                   href={`/blog/${related.slug}`}
-                                  className="group flex gap-3 hover:text-primary transition-colors"
+                                  className="group flex gap-3 hover:text-champagne transition-colors"
                                 >
-                                  <div className="w-16 h-16 rounded-lg bg-surface border border-border flex-shrink-0 overflow-hidden">
+                                  <div className="w-16 h-16 rounded-lg bg-deep-forest border border-white/10 flex-shrink-0 overflow-hidden">
                                     {related.image ? (
                                       <Image
                                         src={related.image}
@@ -333,8 +333,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                                     )}
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <p className="font-medium text-sm text-text group-hover:text-champagne line-clamp-2">{related.title}</p>
-                                    <p className="text-xs text-text-muted mt-0.5">{formatDate(related.date)} · {related.readingTime}</p>
+                                    <p className="font-medium text-sm text-ivory group-hover:text-champagne line-clamp-2">{related.title}</p>
+                                    <p className="text-xs text-subtle mt-0.5">{formatDate(related.date)} · {related.readingTime}</p>
                                   </div>
                                 </Link>
                               </li>
@@ -344,9 +344,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
                     )}
 
                     {/* KVKK notice */}
-                    <p className="text-xs text-text-muted text-center">
+                    <p className="text-xs text-subtle text-center">
                       Formu doldurarak{' '}
-                      <Link href="/kvkk" className="text-forest underline underline-offset-2 hover:text-champagne">
+                      <Link href="/kvkk" className="text-champagne underline underline-offset-2 hover:text-champagne-light">
                         KVKK Aydınlatma Metni
                       </Link>
                       {' '}ni okuduğunuzu ve verilerinizin işlenmesini onayladığınızı kabul etmiş olursunuz.

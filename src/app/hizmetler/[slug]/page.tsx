@@ -53,27 +53,27 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
+      <Header variant="dark" />
       <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="surface-white border-b border-border-hairline">
+        <nav aria-label="Breadcrumb" className="surface-deep-forest border-b border-white/10">
           <div className="container-custom">
-            <ol className="flex items-center gap-2 py-4 text-sm text-text-muted">
+            <ol className="flex items-center gap-2 py-4 text-sm text-muted">
               <li>
-                <Link href="/" className="hover:text-primary transition-colors">Ana Sayfa</Link>
+                <Link href="/" className="hover:text-champagne transition-colors">Ana Sayfa</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
               <li>
-                <Link href="/hizmetler" className="hover:text-primary transition-colors">Hizmetler</Link>
+                <Link href="/hizmetler" className="hover:text-champagne transition-colors">Hizmetler</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-              <li className="text-text font-medium" aria-current="page">{service.title}</li>
+              <li className="text-ivory font-medium" aria-current="page">{service.title}</li>
             </ol>
           </div>
         </nav>
 
         {/* Hero - Editorial with image */}
-        <section className="surface-ivory pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="service-title">
+        <section className="surface-deep-forest pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="service-title">
           <div className="container-custom">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               {/* Content side */}
@@ -86,17 +86,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </div>
                 <h1
                   id="service-title"
-                  className="font-display font-semibold text-display-sm lg:text-display text-deep-forest leading-[1.02] mb-6"
+                  className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] mb-6"
                   style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
                 >
                   {service.title}
                 </h1>
-                <p className="text-lg lg:text-xl text-text-muted leading-relaxed max-w-2xl mb-8">
+                <p className="text-lg lg:text-xl text-muted leading-relaxed max-w-2xl mb-8">
                   {service.shortDescription}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-border text-sm font-medium text-text">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest border border-white/10 text-sm font-medium text-ivory">
                     <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
                     {service.duration}
                   </span>
@@ -108,7 +108,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   {showContact && (
                     <a
                       href={clinic.contact.phoneLink}
-                      className="inline-flex items-center gap-2 px-6 py-3 text-text font-semibold hover:text-primary transition-colors min-h-[48px]"
+                      className="inline-flex items-center gap-2 px-6 py-3 text-ivory font-semibold hover:text-champagne transition-colors min-h-[48px]"
                     >
                       <Phone className="h-5 w-5" aria-hidden="true" />
                       Hemen Ara
@@ -138,17 +138,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </section>
 
         {/* Main Content */}
-        <section className="surface-white pb-16 lg:pb-24" aria-label="Hizmet detayı">
+        <section className="surface-forest pb-16 lg:pb-24" aria-label="Hizmet detayı">
           <div className="container-custom">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
               {/* Main content */}
               <div className="lg:col-span-8">
                 {/* Description */}
-                <article className="prose prose-lg max-w-none text-text-muted [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-text [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-2 [&_p]:leading-relaxed [&_h3]:mt-10 [&_h3]:mb-4 [&_ul]:mt-4" dangerouslySetInnerHTML={{ __html: service.fullDescription }} />
+                <article className="prose prose-lg prose-invert max-w-none text-muted [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ivory [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-2 [&_p]:leading-relaxed [&_h3]:mt-10 [&_h3]:mb-4 [&_ul]:mt-4 [&_strong]:text-ivory [&_a]:text-champagne [&_a:hover]:text-champagne-light" dangerouslySetInnerHTML={{ __html: service.fullDescription }} />
 
                 {/* Benefits */}
-                <div className="mt-14 p-8 rounded-2xl bg-surface border border-border">
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                <div className="mt-14 p-8 rounded-2xl bg-sage-dark border border-white/10">
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Bu Tedaviden Beklentileriniz
                   </h2>
@@ -156,7 +156,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     {service.benefits.map((benefit) => (
                       <li key={benefit} className="flex items-start gap-3">
                         <CheckCircle className="h-5 w-5 flex-shrink-0 text-champagne mt-0.5" aria-hidden="true" />
-                        <span className="text-text-muted leading-relaxed">{benefit}</span>
+                        <span className="text-muted leading-relaxed">{benefit}</span>
                       </li>
                     ))}
                   </ul>
@@ -164,15 +164,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
                 {/* Conditions treated */}
                 <div className="mt-14">
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Tedavi Edilen Durumlar
                   </h2>
                   <ul className="space-y-3" role="list">
                     {service.conditions.map((condition) => (
-                      <li key={condition} className="flex items-center gap-3 p-4 rounded-xl bg-surface-muted border border-border-hairline transition-colors hover:border-champagne/40">
+                      <li key={condition} className="flex items-center gap-3 p-4 rounded-xl bg-sage-dark border border-white/10 transition-colors hover:border-champagne/40">
                         <span className="flex-shrink-0 w-2 h-2 rounded-full bg-champagne" aria-hidden="true" />
-                        <span className="text-text-muted">{condition}</span>
+                        <span className="text-muted">{condition}</span>
                       </li>
                     ))}
                   </ul>
@@ -181,7 +181,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 {/* Related services */}
                 {relatedServices.length > 0 && (
                   <div className="mt-14">
-                    <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                    <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                         style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                       İlgili Hizmetler
                     </h2>
@@ -190,17 +190,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         <Link
                           key={related.slug}
                           href={`/hizmetler/${related.slug}`}
-                          className="group surface-ivory border border-border rounded-2xl p-6 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
+                          className="group surface-sage-dark border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
                         >
                           <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4" aria-hidden="true">
                             {related.icon}
                           </div>
-                          <h3 className="font-display font-semibold text-h4 text-deep-forest mb-2 leading-snug group-hover:text-champagne transition-colors"
+                          <h3 className="font-display font-semibold text-h4 text-ivory mb-2 leading-snug group-hover:text-champagne transition-colors"
                               style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                             {related.title}
                           </h3>
-                          <p className="text-sm text-text-muted leading-relaxed mb-4">{related.shortDescription}</p>
-                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-forest group-hover:text-champagne transition-colors">
+                          <p className="text-sm text-muted leading-relaxed mb-4">{related.shortDescription}</p>
+                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-sage-light group-hover:text-champagne transition-colors">
                             Detay
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                           </span>
@@ -215,8 +215,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <aside className="lg:col-span-4">
                 <div className="sticky top-24 space-y-6">
                   {/* Quick info card */}
-                  <div className="surface-ivory border border-border rounded-2xl p-7">
-                    <h3 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <div className="surface-sage-dark border border-white/10 rounded-2xl p-7">
+                    <h3 className="font-display font-semibold text-h3 text-ivory mb-6"
                         style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                       Hızlı Bilgi
                     </h3>
@@ -226,8 +226,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                           <Clock className="h-5 w-5" />
                         </span>
                         <div>
-                          <dt className="text-text-subtle mb-1">Seans Süresi</dt>
-                          <dd className="font-medium text-text">{service.duration}</dd>
+                          <dt className="text-subtle mb-1">Seans Süresi</dt>
+                          <dd className="font-medium text-ivory">{service.duration}</dd>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
@@ -235,8 +235,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                           <Calendar className="h-5 w-5" />
                         </span>
                         <div>
-                          <dt className="text-text-subtle mb-1">İlk Değerlendirme</dt>
-                          <dd className="font-medium text-text">{clinic.policy.initialAssessmentMinutes} dakika</dd>
+                          <dt className="text-subtle mb-1">İlk Değerlendirme</dt>
+                          <dd className="font-medium text-ivory">{clinic.policy.initialAssessmentMinutes} dakika</dd>
                         </div>
                       </div>
                       {showContact && (
@@ -245,8 +245,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                             <MapPin className="h-5 w-5" />
                           </span>
                           <div>
-                            <dt className="text-text-subtle mb-1">Konum</dt>
-                            <dd className="font-medium text-text">{clinic.location.district} / {clinic.location.city}</dd>
+                            <dt className="text-subtle mb-1">Konum</dt>
+                            <dd className="font-medium text-ivory">{clinic.location.district} / {clinic.location.city}</dd>
                           </div>
                         </div>
                       )}
@@ -257,7 +257,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         Randevu Al
                       </Button>
                     </Link>
-                    <p className="text-xs text-text-muted mt-4 text-center">
+                    <p className="text-xs text-subtle mt-4 text-center">
                       İlk değerlendirme sonrası planlanacaktır.
                     </p>
                   </div>
@@ -296,9 +296,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </div>
 
                   {/* KVKK notice */}
-                  <p className="text-xs text-text-muted text-center">
+                  <p className="text-xs text-subtle text-center">
                     Formu doldurarak{' '}
-                    <Link href="/kvkk" className="text-forest underline underline-offset-2 hover:text-champagne">
+                    <Link href="/kvkk" className="text-champagne underline underline-offset-2 hover:text-champagne-light">
                       KVKK Aydınlatma Metni
                     </Link>
                     {' '}ni okuduğunuzu ve verilerinizin işlenmesini onayladığınızı kabul etmiş olursunuz.

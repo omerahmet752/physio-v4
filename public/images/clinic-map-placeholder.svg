@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <!-- Background gradient matching brand -->
+  <defs>
+    <linearGradient id="mapBg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#142E27"/>
+      <stop offset="50%" stop-color="#1A3A30"/>
+      <stop offset="100%" stop-color="#23463C"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2D5A4D" stroke-width="0.5"/>
+    </pattern>
+    <radialGradient id="centerGlow" cx="600" cy="337.5" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D5A4D" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#142E27" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1200" height="675" fill="url(#mapBg)"/>
+
+  <!-- Subtle grid pattern -->
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.3"/>
+
+  <!-- Center glow -->
+  <ellipse cx="600" cy="337.5" rx="400" ry="250" fill="url(#centerGlow)"/>
+
+  <!-- Map-like streets (decorative) -->
+  <g stroke="#2D5A4D" stroke-width="1.5" opacity="0.4">
+    <!-- Main roads -->
+    <path d="M 100 337.5 Q 300 200 500 337.5 Q 700 475 900 337.5 Q 1100 200 1150 337.5" fill="none" stroke-linecap="round"/>
+    <path d="M 600 100 Q 750 250 600 400 Q 450 550 600 575" fill="none" stroke-linecap="round"/>
+    <path d="M 200 500 Q 400 400 600 500 Q 800 600 1000 500" fill="none" stroke-linecap="round"/>
+    <!-- Cross streets -->
+    <path d="M 300 150 Q 450 300 300 450" fill="none" stroke-linecap="round"/>
+    <path d="M 900 200 Q 750 350 900 500" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Building blocks (decorative) -->
+  <g fill="#2D5A4D" opacity="0.25">
+    <rect x="200" y="180" width="80" height="120" rx="4"/>
+    <rect x="300" y="160" width="60" height="100" rx="4"/>
+    <rect x="420" y="190" width="100" height="140" rx="4"/>
+    <rect x="700" y="170" width="90" height="110" rx="4"/>
+    <rect x="820" y="200" width="70" height="90" rx="4"/>
+    <rect x="180" y="400" width="110" height="130" rx="4"/>
+    <rect x="320" y="420" width="80" height="100" rx="4"/>
+    <rect x="650" y="430" width="120" height="110" rx="4"/>
+    <rect x="850" y="410" width="90" height="120" rx="4"/>
+    <rect x="980" y="380" width="70" height="80" rx="4"/>
+  </g>
+
+  <!-- Parks/green areas -->
+  <g fill="#4A6A5A" opacity="0.3">
+    <ellipse cx="150" cy="200" rx="60" ry="40"/>
+    <ellipse cx="1050" cy="250" rx="50" ry="70"/>
+    <ellipse cx="100" cy="500" rx="70" ry="50"/>
+    <ellipse cx="1100" cy="550" rx="80" ry="45"/>
+  </g>
+
+  <!-- Location marker (center) -->
+  <g transform="translate(600, 337.5)">
+    <!-- Pulse rings -->
+    <circle r="30" fill="#C5A77D" opacity="0.15">
+      <animate attributeName="r" values="15;35" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="30" fill="#C5A77D" opacity="0.1">
+      <animate attributeName="r" values="15;35" dur="2s" repeatCount="indefinite" begin="1s"/>
+      <animate attributeName="opacity" values="0.2;0" dur="2s" repeatCount="indefinite" begin="1s"/>
+    </circle>
+    <!-- Main marker -->
+    <circle r="14" fill="#C5A77D" stroke="#142E27" stroke-width="3"/>
+    <circle r="6" fill="#142E27"/>
+  </g>
+
+  <!-- Brand watermark -->
+  <text x="1180" y="655" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#C5A77D" opacity="0.15" text-anchor="end" style="font-variant: small-caps;">Physio</text>
+</svg>

@@ -17,6 +17,7 @@ export default function KVKKPage() {
       title="KVKK Aydınlatma Metni"
       description="6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca, kişisel verilerinizin işlenmesi hususunda sizi aydınlatmak amacıyla hazırlanmıştır."
       lastUpdated={lastUpdated}
+      variant="dark"
     >
       <section>
         <h2>1. Veri Sorumlusu</h2>

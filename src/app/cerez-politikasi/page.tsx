@@ -17,6 +17,7 @@ export default function CerezPolitikasiPage() {
       title="Çerez Politikası"
       description="Web sitemizde kullanılan çerezler ve benzer teknolojiler hakkında bilgi."
       lastUpdated={lastUpdated}
+      variant="dark"
     >
       <section>
         <h2>1. Çerez Nedir?</h2>

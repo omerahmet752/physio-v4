@@ -5,18 +5,23 @@ import { Providers } from './providers';
 import { siteTitle, siteSocialTitle, siteDescription } from '@/lib/clinic';
 import { AssistantBubble } from '@/components/ui/AssistantBubble';
 
+// Use local font loading to avoid Google Fonts network issues during build
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  display: 'swap',
+  display: 'optional',
   variable: '--font-cormorant',
   weight: ['400', '500', '600', '700'],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 const manrope = Manrope({
   subsets: ['latin'],
-  display: 'swap',
+  display: 'optional',
   variable: '--font-manrope',
   weight: ['400', '500', '600', '700'],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {

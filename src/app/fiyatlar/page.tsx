@@ -39,10 +39,10 @@ const options = [
 export default function PricingPage() {
   return (
     <>
-      <Header />
+      <Header variant="dark" />
       <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Page header - editorial */}
-        <section className="surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16" aria-labelledby="pricing-heading">
+        <section className="surface-deep-forest pt-32 pb-14 lg:pt-40 lg:pb-16" aria-labelledby="pricing-heading">
           <div className="container-custom">
             <div className="max-w-3xl">
               <div className="flex items-center gap-4 mb-5">
@@ -53,13 +53,13 @@ export default function PricingPage() {
               </div>
               <h1
                 id="pricing-heading"
-                className="font-display font-semibold text-display-sm lg:text-display text-deep-forest leading-[1.02] mb-6"
+                className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] mb-6"
                 style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
               >
                 Şeffaf<br />
                 Fiyatlandırma
               </h1>
-              <p className="text-lg lg:text-xl text-text-muted leading-relaxed max-w-2xl">
+              <p className="text-lg lg:text-xl text-muted leading-relaxed max-w-2xl">
                 Sigorta durumunuza ve tedavi planınıza göre en uygun seçeneği birlikte belirleriz.
                 Tüm ücretler randevu öncesinde net olarak paylaşılır.
               </p>
@@ -68,13 +68,13 @@ export default function PricingPage() {
         </section>
 
         {/* Pricing options */}
-        <section className="surface-white pb-16 lg:pb-24" aria-label="Ödeme seçenekleri">
+        <section className="surface-forest pb-16 lg:pb-24" aria-label="Ödeme seçenekleri">
           <div className="container-custom">
             <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
               {options.map((option) => (
                 <article
                   key={option.title}
-                  className="group flex flex-col surface-ivory border border-border rounded-2xl p-7 lg:p-8 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
+                  className="group flex flex-col surface-sage-dark border border-white/10 rounded-2xl p-7 lg:p-8 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
                 >
                   <span
                     className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${
@@ -85,16 +85,16 @@ export default function PricingPage() {
                     <option.icon className="h-6 w-6" />
                   </span>
 
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-4 leading-snug"
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-4 leading-snug"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     {option.title}
                   </h2>
 
-                  <p className="text-text-muted leading-relaxed mb-7 flex-1">{option.description}</p>
+                  <p className="text-muted leading-relaxed mb-7 flex-1">{option.description}</p>
 
                   <Link
                     href={option.action.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-forest hover:text-champagne transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-sage-light hover:text-champagne transition-colors group"
                   >
                     {option.action.label}
                     <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -104,15 +104,15 @@ export default function PricingPage() {
             </div>
 
             {/* Transparency note */}
-            <div className="mt-10 surface-muted border border-border rounded-2xl p-7 lg:p-8">
+            <div className="mt-10 surface-sage-dark border border-white/10 rounded-2xl p-7 lg:p-8">
               <div className="flex items-start gap-4">
                 <CheckCircle className="h-6 w-6 flex-shrink-0 text-champagne mt-1" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display font-semibold text-h4 text-deep-forest mb-2"
+                  <h3 className="font-display font-semibold text-h4 text-ivory mb-2"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Şeffaflık İlkesi
                   </h3>
-                  <p className="text-text-muted leading-relaxed">
+                  <p className="text-muted leading-relaxed">
                     Tüm ücretler randevu öncesinde net olarak paylaşılır. Gizli maliyet veya beklenmedik
                     ek ücret yoktur. Sigorta süreçlerinde de size rehberlik ederiz.
                   </p>

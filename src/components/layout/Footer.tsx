@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import { clinic, verifiedSocialLinks, isContactPublishable } from '@/lib/clinic';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 const footerNavigation = {
   hizmetler: [
@@ -35,6 +36,14 @@ const socialIcons: Record<string, React.ComponentType<LucideProps>> = {
   Twitter,
   Linkedin,
 };
+
+function SocialIcon({ name }: { name: string }) {
+  if (name === 'WhatsApp') {
+    return <WhatsAppIcon className="h-5 w-5 text-champagne" aria-hidden="true" />;
+  }
+  const Icon = socialIcons[name];
+  return Icon ? <Icon className="h-5 w-5" aria-hidden="true" /> : null;
+}
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -93,21 +102,18 @@ export function Footer() {
 
             {/* Social Links - only verified */}
             <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-              {verifiedSocialLinks.map((social) => {
-                const Icon = socialIcons[social.name];
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="p-2 rounded-lg text-sage-light hover:text-champagne hover:bg-white/5 transition-colors"
-                  >
-                    {Icon && <Icon className="h-5 w-5" aria-hidden="true" />}
-                  </a>
-                );
-              })}
+              {verifiedSocialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  className="p-2 rounded-lg text-sage-light hover:text-champagne hover:bg-white/5 transition-colors"
+                >
+                  <SocialIcon name={social.name} />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -168,26 +174,34 @@ export function Footer() {
             <p className="text-sage-light mb-5 text-sm">
               Değerlendirme randevusu için bize ulaşın.
             </p>
-            <Link
-              href="/randevu"
-              className="inline-flex items-center justify-center w-full py-3 bg-champagne text-deep-forest text-xs font-semibold uppercase tracking-[0.16em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out"
-            >
-              Randevu Al
-            </Link>
+            <div className="flex flex-row gap-3 flex-nowrap">
+              <Link
+                href="/randevu"
+                className="inline-flex items-center justify-center flex-1 min-w-[140px] py-3 bg-champagne text-deep-forest text-xs font-semibold uppercase tracking-[0.16em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap"
+              >
+                Randevu Al
+              </Link>
+              <Link
+                href="/iletisim"
+                className="inline-flex items-center justify-center flex-1 min-w-[140px] py-3 border-2 border-white/20 text-ivory text-xs font-semibold uppercase tracking-[0.16em] min-h-[48px] hover:bg-white/10 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap"
+              >
+                İletişime Geçin
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-white/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-row flex-wrap items-center justify-between gap-4">
             <p className="text-sage-light text-sm">
               © {currentYear} {clinic.clinicName}. Tüm hakları saklıdır.
             </p>
-            <div className="flex items-center gap-4">
-              <Link href="/kvkk" className="text-ivory/70 hover:text-champagne transition-colors text-sm">
+            <div className="flex items-center gap-4 flex-wrap">
+              <Link href="/kvkk" className="text-ivory/70 hover:text-champagne transition-colors text-sm whitespace-nowrap">
                 KVKK / Gizlilik
               </Link>
-              <Link href="/cerez-politikasi" className="text-ivory/70 hover:text-champagne transition-colors text-sm">
+              <Link href="/cerez-politikasi" className="text-ivory/70 hover:text-champagne transition-colors text-sm whitespace-nowrap">
                 Çerez Politikası
               </Link>
             </div>

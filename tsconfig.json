@@ -38,6 +38,7 @@
   "exclude": [
     "node_modules",
     "prisma/seed.ts",
-    "src.v10-backup"
+    "src.v10-backup",
+    "e2e"
   ]
 }

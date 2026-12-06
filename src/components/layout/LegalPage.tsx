@@ -14,11 +14,14 @@ interface LegalPageProps {
   lastUpdated?: string;
   /** Sayfa içeriği */
   children: ReactNode;
+  /** Tema varyantı: 'dark' = ziyaretçi sayfaları (koyu orman), 'light' = admin/form sayfaları */
+  variant?: 'dark' | 'light';
 }
 
 /**
  * Yasal / mevzuat sayfaları için ortak editorial düzen.
  * KVKK, Çerez Politikası ve Hasta Deneyimleri sayfaları bu bileşeni kullanır.
+ * DEFAULT = 'dark' (premium koyu orman teması)
  */
 export function LegalPage({
   title,
@@ -26,13 +29,19 @@ export function LegalPage({
   eyebrow = 'Yasal Bilgilendirme',
   lastUpdated,
   children,
+  variant = 'dark',
 }: LegalPageProps) {
+  const isDark = variant === 'dark';
+
   return (
     <>
-      <Header />
+      <Header variant={isDark ? 'dark' : 'light'} />
       <main id="main" className="flex-1">
         {/* Page header - editorial */}
-        <section className="surface-ivory pt-32 pb-14 lg:pt-40 lg:pb-16" aria-labelledby="legal-heading">
+        <section className={cn(
+          'pt-32 pb-14 lg:pt-40 lg:pb-16',
+          isDark ? 'surface-deep-forest' : 'surface-ivory'
+        )} aria-labelledby="legal-heading">
           <div className="container-custom">
             <div className="max-w-3xl">
               <div className="flex items-center gap-4 mb-5">
@@ -43,25 +52,41 @@ export function LegalPage({
               </div>
               <h1
                 id="legal-heading"
-                className="font-display font-semibold text-display-sm lg:text-display text-deep-forest leading-[1.02] mb-6"
+                className={cn(
+                  'font-display font-semibold text-display-sm lg:text-display leading-[1.02] mb-6',
+                  isDark ? 'text-ivory' : 'text-deep-forest'
+                )}
                 style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
               >
                 {title}
               </h1>
-              <p className="text-lg lg:text-xl text-text-muted leading-relaxed max-w-2xl">
+              <p className={cn(
+                'text-lg lg:text-xl leading-relaxed max-w-2xl',
+                isDark ? 'text-muted' : 'text-text-muted'
+              )}>
                 {description}
               </p>
               {lastUpdated && (
-                <p className="mt-6 text-sm text-text-subtle">Son güncelleme: {lastUpdated}</p>
+                <p className={cn('mt-6 text-sm', isDark ? 'text-subtle' : 'text-text-subtle')}>
+                  Son güncelleme: {lastUpdated}
+                </p>
               )}
             </div>
           </div>
         </section>
 
         {/* Content */}
-        <section className="surface-white pb-16 lg:pb-24" aria-label={title}>
+        <section className={cn(
+          'pb-16 lg:pb-24',
+          isDark ? 'surface-forest' : 'surface-white'
+        )} aria-label={title}>
           <div className="container-narrow">
-            <div className="prose prose-lg prose-forest max-w-none text-text-muted [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-deep-forest [&_h2]:mt-12 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:font-semibold [&_h3]:text-deep-forest [&_h3]:mt-8 [&_h3]:mb-3 [&_li]:my-1.5 [&_code]:bg-surface-muted [&_code]:text-primary [&_strong]:text-text">
+            <div className={cn(
+              'prose prose-lg max-w-none [&_h2]:font-display [&_h2]:font-semibold [&_h2]:mt-12 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_li]:my-1.5 [&_code]:bg-surface-muted [&_code]:text-primary [&_strong]:font-semibold',
+              isDark
+                ? 'prose-invert text-muted [&_h2]:text-ivory [&_h3]:text-ivory [&_strong]:text-ivory [&_a]:text-champagne [&_a:hover]:text-champagne-light [&_code]:bg-sage-dark/50'
+                : 'prose-forest text-text-muted [&_h2]:text-deep-forest [&_h3]:text-deep-forest [&_strong]:text-text [&_code]:bg-surface-muted'
+            )}>
               {children}
             </div>
           </div>
@@ -71,6 +96,8 @@ export function LegalPage({
     </>
   );
 }
+
+import { cn } from '@/lib/utils';
 
 /** Sayfa sonundaki mevzuat notu kutusu */
 export function LegalNotice({ children }: { children: ReactNode }) {

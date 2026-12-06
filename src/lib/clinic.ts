@@ -102,6 +102,7 @@ export const clinic = {
   social: [
     { name: 'Instagram', href: 'https://instagram.com/eminesevdecelenk', verified: true },
     { name: 'LinkedIn', href: 'https://linkedin.com/in/eminesevdecelenk', verified: true },
+    { name: 'WhatsApp', href: 'https://wa.me/905356842381', verified: true },
   ] as SocialLink[],
 
   /** Profil görseli — onaylanmış fotoğraf olana kadar uzak görsel kullanılır */

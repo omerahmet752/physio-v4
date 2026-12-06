@@ -19,7 +19,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-text mb-2"
+            className="block text-sm font-medium text-heading mb-2"
           >
             {label}
           </label>
@@ -27,7 +27,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div className="relative">
           {icon && (
             <div
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
               aria-hidden="true"
             >
               {icon}
@@ -37,7 +37,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle',
+              'w-full rounded-lg border bg-surface text-body placeholder:text-subtle',
               'transition-all duration-200',
               'focus:outline-none focus:ring-2 focus:ring-offset-0',
               'disabled:opacity-50 disabled:cursor-not-allowed',
@@ -45,7 +45,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               'pr-4 py-3',
               error
                 ? 'border-danger focus:ring-danger/20 focus:border-danger'
-                : 'border-border focus:ring-primary/20 focus:border-primary',
+                : 'border-border-default focus:ring-primary/20 focus:border-primary',
               className
             )}
             aria-invalid={error ? 'true' : 'false'}
@@ -64,7 +64,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </p>
         )}
         {hint && !error && (
-          <p id={`${inputId}-hint`} className="mt-2 text-sm text-text-muted">
+          <p id={`${inputId}-hint`} className="mt-2 text-sm text-muted">
             {hint}
           </p>
         )}
@@ -90,7 +90,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {label && (
           <label
             htmlFor={textareaId}
-            className="block text-sm font-medium text-text mb-2"
+            className="block text-sm font-medium text-heading mb-2"
           >
             {label}
           </label>
@@ -99,14 +99,14 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            'w-full rounded-lg border bg-surface text-text placeholder:text-text-subtle',
+            'w-full rounded-lg border bg-surface text-body placeholder:text-subtle',
             'transition-all duration-200 resize-y min-h-[100px]',
             'focus:outline-none focus:ring-2 focus:ring-offset-0',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             'p-4',
             error
               ? 'border-danger focus:ring-danger/20 focus:border-danger'
-              : 'border-border focus:ring-primary/20 focus:border-primary',
+              : 'border-border-default focus:ring-primary/20 focus:border-primary',
             className
           )}
           aria-invalid={error ? 'true' : 'false'}
@@ -124,7 +124,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </p>
         )}
         {hint && !error && (
-          <p id={`${textareaId}-hint`} className="mt-2 text-sm text-text-muted">
+          <p id={`${textareaId}-hint`} className="mt-2 text-sm text-muted">
             {hint}
           </p>
         )}
@@ -152,7 +152,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-sm font-medium text-text mb-2"
+            className="block text-sm font-medium text-heading mb-2"
           >
             {label}
           </label>
@@ -161,14 +161,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={selectId}
           className={cn(
-            'w-full rounded-lg border bg-surface text-text',
+            'w-full rounded-lg border bg-surface text-body',
             'transition-all duration-200 appearance-none',
             'focus:outline-none focus:ring-2 focus:ring-offset-0',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             'pl-4 pr-10 py-3',
             error
               ? 'border-danger focus:ring-danger/20 focus:border-danger'
-              : 'border-border focus:ring-primary/20 focus:border-primary',
+              : 'border-border-default focus:ring-primary/20 focus:border-primary',
             className
           )}
           aria-invalid={error ? 'true' : 'false'}
@@ -197,7 +197,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </p>
         )}
         {hint && !error && (
-          <p id={`${selectId}-hint`} className="mt-2 text-sm text-text-muted">
+          <p id={`${selectId}-hint`} className="mt-2 text-sm text-muted">
             {hint}
           </p>
         )}

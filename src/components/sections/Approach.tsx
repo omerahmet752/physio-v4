@@ -14,7 +14,7 @@ const journeySteps = [
     title: 'Kapsamlı Değerlendirme',
     description:
       'Öykü alma (anamnez), fiziksel muayene, hareket analizi, fonksiyonel testler ve hedef belirleme. Bu aşama süresince sorunun kaynağını tespit ederiz.',
-    image: '/images/approach-1.jpg',
+    image: '/images/approach-01.jpg',
     details: [
       'Ayrıntılı hasta öyküsü',
       'Fiziksel muayene ve hareket analizi',
@@ -29,7 +29,7 @@ const journeySteps = [
     title: 'Bireysel Protokol ve Planlama',
     description:
       'Kanıta dayalı, hastaya özel tedavi planı. Manuel terapi, kademeli egzersiz, motor kontrol, propriyosepsiyon ve ağrı eğitimi entegre edilir.',
-    image: '/images/approach-2.jpg',
+    image: '/images/approach-02.jpg',
     details: [
       'Manuel terapi ve mobilizasyon teknikleri',
       'Kademeli egzersiz ve motor kontrol',
@@ -44,7 +44,7 @@ const journeySteps = [
     title: 'Fonksiyonel Rehabilitasyon',
     description:
       'Fonksiyonel antrenman, spora özgü hareket eğitimi, yük toleransı geliştirme ve öz-yönetim becerileri kazandırma.',
-    image: '/images/approach-3.jpg',
+    image: '/images/approach-03.jpg',
     details: [
       'Fonksiyonel antrenman ve hareket kalitesi',
       'Spora özgü hareket eğitimi',
@@ -59,7 +59,7 @@ const journeySteps = [
     title: 'Günlük Yaşama Dönüş ve Uzun Vadeli Takip',
     description:
       'Günlük yaşama ve spora güvenli dönüş, ev egzersiz programı güncellemesi, dönemsel kontrol seansları ve yeniden yaralanma önleme.',
-    image: '/images/approach-4.jpg',
+    image: '/images/approach-04.jpg',
     details: [
       'Günlük yaşama ve spora güvenli dönüş',
       'Ev egzersiz programı güncellemesi',

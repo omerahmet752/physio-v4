@@ -140,7 +140,7 @@ export const services: Service[] = [
       'Günlük yaşam bağımsızlığı',
     ],
     duration: '45-60 dakika',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&q=80',
     isActive: true,
   },
   {
@@ -242,7 +242,7 @@ export const services: Service[] = [
       'Yaşam kalitesi ve sosyal katılım',
     ],
     duration: '45 dakika',
-    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=1200&q=80',
     isActive: true,
   },
 ];

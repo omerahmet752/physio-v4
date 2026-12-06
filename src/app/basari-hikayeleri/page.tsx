@@ -12,6 +12,7 @@ export default function BasariHikayeleriPage() {
       title="Hasta Deneyimleri"
       description="Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Yönetmeliği uyarınca hasta yorumları ve başarı verileri paylaşılamamaktadır."
       eyebrow="Mevzuat Bilgilendirmesi"
+      variant="dark"
     >
       <section>
         <h2>Mevzuat Bilgilendirmesi</h2>

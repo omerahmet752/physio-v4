@@ -52,27 +52,27 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
+      <Header variant="dark" />
       <main id="main" className="flex-1 pb-20 lg:pb-0">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="surface-white border-b border-border-hairline">
+        <nav aria-label="Breadcrumb" className="surface-forest border-b border-white/5">
           <div className="container-custom">
-            <ol className="flex items-center gap-2 py-4 text-sm text-text-muted">
+            <ol className="flex items-center gap-2 py-4 text-sm text-muted">
               <li>
-                <Link href="/" className="hover:text-primary transition-colors">Ana Sayfa</Link>
+                <Link href="/" className="hover:text-champagne transition-colors">Ana Sayfa</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
               <li>
-                <Link href="/hastaliklar" className="hover:text-primary transition-colors">Hastalıklar</Link>
+                <Link href="/hastaliklar" className="hover:text-champagne transition-colors">Hastalıklar</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-              <li className="text-text font-medium" aria-current="page">{condition.title}</li>
+              <li className="text-ivory font-medium" aria-current="page">{condition.title}</li>
             </ol>
           </div>
         </nav>
 
         {/* Hero - Editorial with image */}
-        <section className="surface-ivory pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="condition-title">
+        <section className="surface-deep-forest pt-14 pb-16 lg:pt-20 lg:pb-24" aria-labelledby="condition-title">
           <div className="container-custom">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               {/* Content side */}
@@ -85,17 +85,17 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                 </div>
                 <h1
                   id="condition-title"
-                  className="font-display font-semibold text-display-sm lg:text-display text-deep-forest leading-[1.02] mb-6"
+                  className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] mb-6"
                   style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
                 >
                   {condition.title}
                 </h1>
-                <p className="text-lg lg:text-xl text-text-muted leading-relaxed max-w-2xl mb-8">
+                <p className="text-lg lg:text-xl text-muted leading-relaxed max-w-2xl mb-8">
                   {condition.shortDescription}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-border text-sm font-medium text-text">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-dark border border-white/10 text-sm font-medium text-ivory">
                     <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
                     Kişiselleştirilmiş süreç
                   </span>
@@ -127,22 +127,22 @@ export default async function ConditionDetailPage({ params }: PageProps) {
         </section>
 
         {/* Main Content */}
-        <section className="surface-white pb-16 lg:pb-24" aria-label="Hastalık detayı">
+        <section className="surface-forest pb-16 lg:pb-24" aria-label="Hastalık detayı">
           <div className="container-custom">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
               {/* Main content */}
               <div className="lg:col-span-8">
                 {/* Symptoms */}
                 <div className="mb-14">
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Belirtiler
                   </h2>
                   <ul className="grid sm:grid-cols-2 gap-4" role="list">
                     {condition.symptoms.map((symptom) => (
-                      <li key={symptom} className="flex items-start gap-3 p-4 rounded-xl bg-surface-muted border border-border-hairline transition-colors hover:border-champagne/40">
+                      <li key={symptom} className="flex items-start gap-3 p-4 rounded-xl bg-sage-dark border border-white/10 transition-colors hover:border-champagne/40">
                         <CheckCircle className="h-5 w-5 flex-shrink-0 text-champagne mt-0.5" aria-hidden="true" />
-                        <span className="text-text-muted leading-relaxed">{symptom}</span>
+                        <span className="text-muted leading-relaxed">{symptom}</span>
                       </li>
                     ))}
                   </ul>
@@ -150,15 +150,15 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
                 {/* Causes */}
                 <div className="mb-14">
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Nedenler
                   </h2>
                   <ul className="space-y-3" role="list">
                     {condition.causes.map((cause) => (
-                      <li key={cause} className="flex items-start gap-3 p-4 rounded-xl bg-surface-muted border border-border-hairline transition-colors hover:border-champagne/40">
+                      <li key={cause} className="flex items-start gap-3 p-4 rounded-xl bg-sage-dark border border-white/10 transition-colors hover:border-champagne/40">
                         <span className="flex-shrink-0 w-2 h-2 rounded-full bg-champagne mt-2" aria-hidden="true" />
-                        <span className="text-text-muted leading-relaxed">{cause}</span>
+                        <span className="text-muted leading-relaxed">{cause}</span>
                       </li>
                     ))}
                   </ul>
@@ -166,11 +166,11 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
                 {/* Treatment Approach */}
                 <div className="mb-14 p-8 rounded-2xl bg-primary/5 border border-primary/20">
-                  <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                       style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                     Fizyoterapi Yaklaşımımız
                   </h2>
-                  <p className="text-text-muted mb-6">
+                  <p className="text-muted mb-6">
                     Her hastada tedavi protokolü değerlendirme sonrası kişiselleştirilir. Genel yaklaşımlarımız:
                   </p>
                   <ul className="space-y-4" role="list">
@@ -179,7 +179,7 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                         <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center">
                           {index + 1}
                         </span>
-                        <span className="text-text-muted leading-relaxed pt-1">{approach}</span>
+                        <span className="text-muted leading-relaxed pt-1">{approach}</span>
                       </li>
                     ))}
                   </ul>
@@ -187,20 +187,20 @@ export default async function ConditionDetailPage({ params }: PageProps) {
 
                 {/* Related Service */}
                 {relatedService && (
-                  <div className="p-8 rounded-2xl border border-border bg-surface-muted">
+                  <div className="p-8 rounded-2xl border border-white/10 bg-sage-dark">
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary" aria-hidden="true">
                         {relatedService.icon}
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-display font-semibold text-h3 text-deep-forest mb-2"
+                        <h3 className="font-display font-semibold text-h3 text-ivory mb-2"
                             style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                           İlişkili Hizmet: {relatedService.title}
                         </h3>
-                        <p className="text-text-muted mb-4">{relatedService.shortDescription}</p>
+                        <p className="text-muted mb-4">{relatedService.shortDescription}</p>
                         <Link
                           href={`/hizmetler/${relatedService.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-forest hover:text-champagne transition-colors"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-sage-light hover:text-champagne transition-colors"
                         >
                           Hizmet detayları
                           <ArrowRight className="h-4 w-4 transition-transform hover:translate-x-1" aria-hidden="true" />
@@ -213,7 +213,7 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                 {/* Related Conditions */}
                 {otherConditions.length > 0 && (
                   <div className="mt-14">
-                    <h2 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                    <h2 className="font-display font-semibold text-h3 text-ivory mb-6"
                         style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                       İlgili Hastalıklar
                     </h2>
@@ -222,14 +222,14 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                         <Link
                           key={related.slug}
                           href={`/hastaliklar/${related.slug}`}
-                          className="group surface-ivory border border-border rounded-2xl p-6 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
+                          className="group surface-sage-dark border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-champagne/40 hover:shadow-soft"
                         >
-                          <h3 className="font-display font-semibold text-h4 text-deep-forest mb-2 leading-snug group-hover:text-champagne transition-colors"
+                          <h3 className="font-display font-semibold text-h4 text-ivory mb-2 leading-snug group-hover:text-champagne transition-colors"
                               style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                             {related.title}
                           </h3>
-                          <p className="text-sm text-text-muted leading-relaxed mb-4">{related.shortDescription}</p>
-                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-forest group-hover:text-champagne transition-colors">
+                          <p className="text-sm text-muted leading-relaxed mb-4">{related.shortDescription}</p>
+                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.1em] text-sage-light group-hover:text-champagne transition-colors">
                             Detay
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                           </span>
@@ -244,8 +244,8 @@ export default async function ConditionDetailPage({ params }: PageProps) {
               <aside className="lg:col-span-4">
                 <div className="sticky top-24 space-y-6">
                   {/* Quick info card */}
-                  <div className="surface-ivory border border-border rounded-2xl p-7">
-                    <h3 className="font-display font-semibold text-h3 text-deep-forest mb-6"
+                  <div className="surface-sage-dark border border-white/10 rounded-2xl p-7">
+                    <h3 className="font-display font-semibold text-h3 text-ivory mb-6"
                         style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
                       Hızlı Bilgiler
                     </h3>
@@ -255,8 +255,8 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                           <Clock className="h-5 w-5" />
                         </span>
                         <div>
-                          <dt className="text-text-subtle mb-1">Süreç Süresi</dt>
-                          <dd className="font-medium text-text">Kişiselleştirilmiş</dd>
+                          <dt className="text-subtle mb-1">Süreç Süresi</dt>
+                          <dd className="font-medium text-ivory">Kişiselleştirilmiş</dd>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
@@ -264,8 +264,8 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                           <Calendar className="h-5 w-5" />
                         </span>
                         <div>
-                          <dt className="text-text-subtle mb-1">Değerlendirme</dt>
-                          <dd className="font-medium text-text">{clinic.policy.initialAssessmentMinutes} dakika kapsamlı</dd>
+                          <dt className="text-subtle mb-1">Değerlendirme</dt>
+                          <dd className="font-medium text-ivory">{clinic.policy.initialAssessmentMinutes} dakika kapsamlı</dd>
                         </div>
                       </div>
                       {showContact && (
@@ -274,8 +274,8 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                             <MapPin className="h-5 w-5" />
                           </span>
                           <div>
-                            <dt className="text-text-subtle mb-1">Konum</dt>
-                            <dd className="font-medium text-text">{clinic.location.district} / {clinic.location.city}</dd>
+                            <dt className="text-subtle mb-1">Konum</dt>
+                            <dd className="font-medium text-ivory">{clinic.location.district} / {clinic.location.city}</dd>
                           </div>
                         </div>
                       )}
@@ -286,7 +286,7 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                         Randevu Al
                       </Button>
                     </Link>
-                    <p className="text-xs text-text-muted mt-4 text-center">
+                    <p className="text-xs text-muted mt-4 text-center">
                       İlk değerlendirme sonrası planlanacaktır.
                     </p>
                   </div>
@@ -327,9 +327,9 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                   </div>
 
                   {/* KVKK notice */}
-                  <p className="text-xs text-text-muted text-center">
+                  <p className="text-xs text-muted text-center">
                     Formu doldurarak{' '}
-                    <Link href="/kvkk" className="text-forest underline underline-offset-2 hover:text-champagne">
+                    <Link href="/kvkk" className="text-champagne underline underline-offset-2 hover:text-champagne-light">
                       KVKK Aydınlatma Metni
                     </Link>
                     {' '}ni okuduğunuzu ve verilerinizin işlenmesini onayladığınızı kabul etmiş olursunuz.
