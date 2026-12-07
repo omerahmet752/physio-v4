@@ -14,8 +14,8 @@ const options = [
     icon: ShieldCheck,
     title: 'SGK ve Özel Sigorta',
     description:
-      'Kliniğimiz SGK ve çeşitli özel sigorta şirketleriyle anlaşmalı fizyoterapi hizmeti sunmaktadır. Sigortanızın kapsamı, muayene raporu süreci ve ödenek detayları bireysel olarak değerlendirilip paylaşılır.',
-    action: { href: '/iletisim', label: 'Sigorta detayları için iletişime geçin' },
+      'Fizyoterapi hizmetleri SGK ve özel sigorta kapsamında olabilir. Sigortanızın kapsamı, muayene raporu süreci ve ödenek detayları bireysel olarak değerlendirilir. Detaylı bilgi için iletişime geçin.',
+    action: { href: '/iletisim', label: 'Sigorta durumu için iletişime geçin' },
     accent: true,
   },
   {

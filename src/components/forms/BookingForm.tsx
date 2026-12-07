@@ -170,7 +170,7 @@ export function BookingForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
       {/* Stepper — görünür adım numarası + açıklayıcı etiket + erişilebilir durum */}
       <nav aria-label="Randevu adımları" className="mb-8">
-        <ol className="flex items-start justify-between gap-2 sm:gap-0">
+        <ol role="tablist" aria-orientation="horizontal" className="flex items-start justify-between gap-2 sm:gap-0">
           {[
             { num: 1, label: 'Kişisel bilgiler', icon: User },
             { num: 2, label: 'Tarih ve saat', icon: Calendar },
@@ -183,8 +183,9 @@ export function BookingForm() {
             return (
               <li
                 key={item.num}
+                role="tab"
+                aria-selected={isCurrent}
                 className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0 min-w-0"
-                aria-current={isCurrent ? 'step' : undefined}
               >
                 <div className="flex sm:flex-col items-center gap-2 sm:gap-0 min-w-0 sm:flex-1">
                   {/* Step indicator */}
@@ -472,19 +473,20 @@ export function BookingForm() {
 
           {/* KVKK Consent */}
           <div className="p-4 rounded-lg border border-border bg-surface-muted">
-            <label className="flex items-start gap-3 cursor-pointer">
+            <div className="flex items-start gap-3">
               <input
                 {...register('kvkk')}
                 type="checkbox"
+                id="kvkk-checkbox"
                 className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary flex-shrink-0"
-                aria-describedby="kvkk-description"
                 aria-invalid={errors.kvkk ? 'true' : 'false'}
               />
-              <span className="text-sm text-text-muted" id="kvkk-description">
+              <label htmlFor="kvkk-checkbox" className="text-sm text-text-muted cursor-pointer">
                 <strong className="text-text">Kişisel Verilerin Korunması</strong> kapsamında, randevu talebimin değerlendirilmesi amacıyla
-                verilerimin işlenmesini ve tarafıma dönüş yapılmasını <a href="/kvkk" target="_blank" className="text-primary hover:underline">KVKK Aydınlatma Metni</a>&apos;ni okuyarak onaylıyorum.
-              </span>
-            </label>
+                verilerimin işlenmesini ve tarafıma dönüş yapılmasını
+                <a href="/kvkk" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">KVKK Aydınlatma Metni</a>&apos;ni okuyarak onaylıyorum.
+              </label>
+            </div>
             {errors.kvkk && (
               <p className="mt-2 text-sm text-danger" role="alert">{errors.kvkk.message}</p>
             )}

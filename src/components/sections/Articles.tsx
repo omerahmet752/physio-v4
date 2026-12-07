@@ -77,7 +77,8 @@ export function Articles({ articles }: ArticlesProps) {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center group"
           >
-            <div className="relative aspect-[4/3] lg:aspect-[11/8] lg:col-span-7 overflow-hidden rounded-xl">
+            {/* Use correct aspect ratio: fizyoterapi-nedir is portrait (2:3), others landscape (3:2) */}
+            <div className="relative overflow-hidden rounded-xl lg:col-span-7" style={{ aspectRatio: articles[0].slug === 'fizyoterapi-nedir' ? '2 / 3' : '3 / 2' }}>
               <div className="absolute inset-0 bg-forest" aria-hidden="true" />
               <Link href={`/blog/${articles[0].slug}`} className="block h-full overflow-hidden">
                 <Image

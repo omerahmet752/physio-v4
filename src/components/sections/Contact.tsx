@@ -35,7 +35,6 @@ export function Contact() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false,
           }
         );
       }
@@ -57,7 +56,6 @@ export function Contact() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false,
           }
         );
       }
@@ -80,7 +78,6 @@ export function Contact() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false,
           }
         );
       }

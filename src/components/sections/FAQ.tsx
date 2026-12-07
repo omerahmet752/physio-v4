@@ -4,11 +4,11 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { clinic } from '@/lib/clinic';
+import { clinic, isContactPublishable } from '@/lib/clinic';
 import { gsap, prefersReducedMotion, createRevealFrom, ScrollTrigger } from '@/lib/gsap';
 
 // Client-side check for contact publishing (NEXT_PUBLIC_ prefix makes it available in client bundle)
-const showContact = process.env.NEXT_PUBLIC_PUBLISH_CONTACT === '1';
+const showContact = isContactPublishable(clinic.location.verified);
 
 const faqs = [
   {
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: 'Sosyal Güvenlik Kurumu (SGK) ve özel sigorta kapsamında mı?',
-    answer: 'Evet, klinigimiz SGK ve çeşitli özel sigorta şirketleriyle anlaşmalı fizyoterapi hizmeti sunmaktadır. Sigortanızın kapsamı, muayene raporu süreci ve detaylar bireysel olarak değerlendirilir. Bilgi almak için bize ulaşabilirsiniz.',
+    answer: 'SGK ve özel sigorta kapsamındaki fizyoterapi hizmetleri için muayene raporu süreci gereklidir. Kapsamınızı ve uygunluk durumunu öğrenmek için iletişim sayfasından bize ulaşabilirsiniz.',
   },
   {
     question: 'Randevumu nasıl iptal / erteleyebilirim?',
@@ -29,7 +29,9 @@ const faqs = [
   },
   {
     question: 'Ev egzersiz programı verilir mi?',
-    answer: 'Evet, her hastamıza özel ev egzersiz programı (video/PDF) hazırlanır. Seanslar arası süreklilik için kritiktir. Programınıza mobil uygulamadan veya e-posta ile ulaşabilirsiniz.',
+    answer: clinic.policy.homeProgramProvided
+      ? 'Evet, her hastamıza özel ev egzersiz programı hazırlanır. Seanslar arası süreklilik için kritiktir.'
+      : 'Değerlendirme sonrası size özel ev egzersiz önerileri seans içinde aktarılır. Yazılı program dağıtımı şu an aktif değil; bu konuda bilgi almak için iletişime geçebilirsiniz.',
   },
   {
     question: 'Acil durum / ani ağrı şikayetinde ne yapmalıyım?',
@@ -37,7 +39,9 @@ const faqs = [
   },
   {
     question: 'Online / video konsültasyon (tele-rehabilitasyon) yapıyor musunuz?',
-    answer: 'Evet, tele-rehabilitasyon hizmeti sunuyoruz. İlk değerlendirme şahsen yapılmalıdır; takip seansları, ev programı kontrolü ve danışmanlık videoconference ile gerçekleştirilebilir.',
+    answer: clinic.policy.telehealthAvailable
+      ? 'Evet, tele-rehabilitasyon hizmeti sunuyoruz. İlk değerlendirme şahsen yapılmalıdır; takip seansları, ev programı kontrolü ve danışmanlık video konferans ile gerçekleştirilebilir.'
+      : 'Şu an tele-rehabilitasyon hizmeti sunmuyoruz. Tüm seanslar klinikte, yüz yüze gerçekleştirilir. Bu hizmetin aktif olup olmadığını iletişim sayfasından öğrenebilirsiniz.',
   },
   {
     question: 'Klinik nerede? Park yeri var mı?',
@@ -73,7 +77,6 @@ export function FAQ() {
                 toggleActions: 'play none none reverse',
                 invalidateOnRefresh: true,
               },
-              immediateRender: false,
             }
           );
         });
@@ -96,7 +99,6 @@ export function FAQ() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false,
           }
         );
       }
@@ -119,7 +121,6 @@ export function FAQ() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false,
           }
         );
       }

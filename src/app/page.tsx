@@ -27,7 +27,7 @@ export default function HomePage() {
     excerpt: post.description,
     date: post.date,
     readTime: post.readingTime,
-    image: post.image || 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
+    image: post.image || '/images/hero-therapy.jpg',
   }));
 
   return (

@@ -113,13 +113,12 @@ export default async function ConditionDetailPage({ params }: PageProps) {
                 <div className="absolute inset-4 border border-white/10" aria-hidden="true" />
                 <div className="absolute inset-8 border border-white/5" aria-hidden="true" />
                 <Image
-                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+                  src="/images/approach-01.jpg"
                   alt=""
                   fill
                   className="object-cover"
                   sizes="(max-width: 1023px) 100vw, 42vw"
                   priority={false}
-                  unoptimized
                 />
               </div>
             </div>

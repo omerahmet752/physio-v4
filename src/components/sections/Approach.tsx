@@ -6,6 +6,24 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { gsap, ScrollTrigger, prefersReducedMotion, createRevealFrom } from '@/lib/gsap';
 
+/** SSR-safe mobile detection: runs during first client render (after hydration), reads matchMedia synchronously. */
+function useIsMobile(): boolean {
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(max-width: 1023px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia('(max-width: 1023px)');
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
+
+  return isMobile;
+}
+
 const journeySteps = [
   {
     number: '01',
@@ -74,15 +92,8 @@ export function Approach() {
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressRef = useRef<HTMLDivElement>(null);
   const imageLayersRef = useRef<(HTMLDivElement | null)[]>([]);
-  const [isMobile, setIsMobile] = useState(true);
+  const isMobile = useIsMobile();
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   useEffect(() => {
     // Mobile: no ScrollTrigger at all — pure CSS/motion behaviour
@@ -232,7 +243,7 @@ export function Approach() {
                 className="relative"
               >
                 {/* Image with mask reveal — image opens from top as you scroll */}
-                <div className="relative aspect-[16/9] mb-3 overflow-hidden rounded-xl max-h-[120px] sm:max-h-[140px] md:max-h-[160px]">
+                <div className="relative mb-3 overflow-hidden rounded-xl max-h-[120px] sm:max-h-[140px] md:max-h-[160px]" style={{ aspectRatio: step.number === '04' ? '1 / 1' : '3 / 2' }}>
                   <motion.div
                     {...(!shouldReduceMotion ? {
                       initial: { clipPath: 'inset(100% 0 0 0)' },
@@ -245,8 +256,9 @@ export function Approach() {
                     <Image
                       src={step.image}
                       alt=""
-                      fill
-                      className="object-cover"
+                      width={800}
+                      height={step.number === '04' ? 800 : 533}
+                      className="w-full h-full object-cover object-center"
                       sizes="100vw"
                     />
                   </motion.div>
@@ -328,7 +340,7 @@ export function Approach() {
           {/* Sticky Image Area - Left side */}
           <div
             ref={stickyImageRef}
-            className="hidden lg:block lg:col-span-5 relative aspect-[3/4] sticky top-24 self-start"
+            className="hidden lg:block lg:col-span-5 relative aspect-[3/2] sticky top-24 self-start"
             style={{ maxHeight: '70svh' }}
           >
             {/* Image layers for crossfade */}
@@ -344,8 +356,9 @@ export function Approach() {
                   <Image
                     src={step.image}
                     alt=""
-                    fill
-                    className="object-cover"
+                    width={800}
+                    height={step.number === '04' ? 800 : 533}
+                    className="w-full h-full object-cover object-center"
                     sizes="(max-width: 1023px) 100vw, 40vw"
                     priority={i === 0}
                   />

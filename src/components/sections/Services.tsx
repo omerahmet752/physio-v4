@@ -49,32 +49,7 @@ export function Services() {
         );
       });
 
-      // 2. HEYOZ SIGNATURE: CROSSFADE IMAGE TRANSITIONS on scroll
-      // As each card enters viewport, its image crossfades in (editorial magazine feel)
-      const cardImages = imagesRef.current.filter(Boolean) as HTMLDivElement[];
-      if (cardImages.length > 0) {
-        cardImages.forEach((imgEl, index) => {
-          gsap.fromTo(
-            imgEl,
-            { opacity: 0, scale: 1.08 },
-            {
-              opacity: 1,
-              scale: 1,
-              duration: 1.2,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: cards[index + 1], // +1 because cards[0] is header
-                start: 'top 85%',
-                toggleActions: 'play none none reverse',
-                invalidateOnRefresh: true,
-              },
-              immediateRender: false,
-            }
-          );
-        });
-      }
-
-      // 3. 3D TILT EFFECT on desktop only
+      // 2. 3D TILT EFFECT on desktop only
       if (isDesktopOrTablet()) {
         cards.forEach((card) => {
           const img = card.querySelector('img');

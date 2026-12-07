@@ -186,7 +186,7 @@
   --space-32: 8rem;     /* 128px */
 
   /* Section spacing - REDUCED per V15 spec: 40-64px between sections */
-  --section-space-y: clamp(2.5rem, 2rem + 2vw, 4rem); /* Vertical section padding (40-64px) */
+  --section-space-y: clamp(2rem, 1.5rem + 2vw, 3.5rem); /* Vertical section padding (32-56px) */
   --section-gap: clamp(1rem, 0.75rem + 1.5vw, 2.5rem);      /* Gap between elements */
   --content-max: 72rem;                                  /* 1152px max content width */
   --content-narrow: 48rem;                               /* 768px narrow content */
@@ -300,6 +300,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 /* DEFAULT = Dark Forest background for visitor site */
@@ -314,6 +315,7 @@ body {
   text-rendering: optimizeLegibility;
   width: 100%;
   max-width: 100vw;
+  overflow-x: hidden;
 }
 
 /* Selection */
@@ -470,7 +472,8 @@ hr {
 /* Prevent phone number wrapping */
 .nowrap { white-space: nowrap; }
 
-/* Progressive enhancement: content visible by default, animated when JS loads */
+/* === PROGRESSIVE ENHANCEMENT ANIMATION HELPERS === */
+/* Content visible by default, animated when JS loads — use these instead of inline styles */
 .reveal-ready { opacity: 1; }
 .reveal-initial { opacity: 0; transform: translateY(20px); }
 .reveal-animate { opacity: 1; transform: translateY(0); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -510,16 +513,44 @@ hr {
 .on-deep-forest { color: var(--color-heading); }
 .on-champagne { color: var(--color-text-on-champagne); }
 
-/* === ANIMATION HELPERS === */
-/* Progressive enhancement: content visible by default, animated when JS loads */
-.reveal-ready { opacity: 1; }
-.reveal-initial { opacity: 0; transform: translateY(20px); }
-.reveal-animate { opacity: 1; transform: translateY(0); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+/* === FOCUS VISIBLE ENHANCEMENT === */
+/* Ensure consistent focus rings across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
 
-/* Reduced motion: disable decorative animations only, NOT content visibility */
-@media (prefers-reduced-motion: reduce) {
-  .animate-decorative {
-    animation: none !important;
-    transition: none !important;
-  }
+/* Skip link enhancement */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  z-index: var(--z-tooltip);
+  transition: top var(--transition-fast);
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* === SCROLLBAR REFINEMENT === */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-sage); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-forest); }
+
+/* Selection colors */
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-text-on-champagne);
+}
+
+/* Print styles — will be enhanced in enhancement phase */
+@media print {
+  .no-print { display: none !important; }
 }

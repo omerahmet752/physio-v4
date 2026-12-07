@@ -2,7 +2,35 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, ScrollTrigger } from '@/lib/gsap';
+
+/**
+ * Progressive enhancement: content hidden by default, revealed by GSAP on mount.
+ * If JS fails/disabled, <noscript> style makes content visible.
+ */
+const heroEntranceStyles = (
+  <style jsx>{`
+    /* Hidden until GSAP animates in */
+    [data-hero-mask-reveal] {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+    }
+    [data-hero-stagger] {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    /* No-JS fallback: make visible immediately */
+    .no-js [data-hero-mask-reveal] {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+    .no-js [data-hero-stagger] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  `}</style>
+);
 
 export function Hero() {
   const heroImageRef = useRef<HTMLDivElement>(null);
@@ -26,7 +54,7 @@ export function Hero() {
         });
       }
 
-      // 2. MASK REVEAL for headline — split lines (progressive enhancement: visible by default, immediateRender: false)
+      // 2. MASK REVEAL for headline — split lines (GSAP fromTo with immediateRender: true — CSS handles initial hidden state)
       const headlineLines = contentRef.current?.querySelectorAll('[data-mask-reveal]');
       if (headlineLines?.length) {
         gsap.fromTo(
@@ -39,12 +67,11 @@ export function Hero() {
             ease: 'power3.out',
             stagger: 0.12,
             delay: 0.4,
-            immediateRender: false, // Progressive enhancement: content visible by default
           }
         );
       }
 
-      // 3. STAGGER for eyebrow, subheadline, buttons, trust indicator (progressive enhancement)
+      // 3. STAGGER for eyebrow, subheadline, buttons, trust indicator
       const staggerElements = contentRef.current?.querySelectorAll('[data-stagger]');
       if (staggerElements?.length) {
         gsap.fromTo(
@@ -57,7 +84,6 @@ export function Hero() {
             ease: 'power3.out',
             stagger: 0.08,
             delay: 0.7,
-            immediateRender: false, // Progressive enhancement
           }
         );
       }
@@ -101,35 +127,31 @@ export function Hero() {
   }, []);
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex items-center justify-center w-full pt-16 lg:pt-20"
-      aria-labelledby="hero-heading"
-      ref={contentRef}
-    >
+    <>
+      {heroEntranceStyles}
+      <noscript>
+        <style jsx>{`
+          [data-hero-mask-reveal] { clip-path: inset(0 0 0 0); opacity: 1; }
+          [data-hero-stagger] { opacity: 1; transform: translateY(0); }
+        `}</style>
+      </noscript>
+      <section
+        id="hero"
+        className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex items-center justify-center w-full pt-16 lg:pt-20 overflow-hidden"
+        aria-labelledby="hero-heading"
+        ref={contentRef}
+        style={{ maxWidth: '100vw' }}
+      >
       {/* Full-width horizontal physio photo - cinematic composition (local, optimized) */}
-      <div ref={heroImageRef} className="absolute inset-0 -z-10" aria-hidden="true">
-        <picture>
-          <source
-            media="(min-width: 1440px)"
-            srcSet="/images/hero-physio.jpg 1x"
-          />
-          <source
-            media="(min-width: 1024px)"
-            srcSet="/images/hero-physio.jpg 1x"
-          />
-          <source
-            media="(min-width: 768px)"
-            srcSet="/images/hero-physio.jpg 1x"
-          />
-          <img
-            src="/images/hero-physio.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center"
-            aria-hidden="true"
-            onError={(e) => { e.currentTarget.src = '/images/hero-therapy.jpg'; e.currentTarget.onerror = null; }}
-          />
-        </picture>
+      <div ref={heroImageRef} className="absolute inset-0 -z-10 w-full h-full" aria-hidden="true">
+        <Image
+          src="/images/hero-therapy.jpg"
+          alt=""
+          fill
+          className="object-cover object-center"
+          priority
+          sizes="100vw"
+        />
 
         {/* Enhanced gradient overlay for text readability - stronger, natural transition */}
         <div
@@ -226,5 +248,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

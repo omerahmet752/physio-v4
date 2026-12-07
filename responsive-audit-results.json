@@ -1,0 +1,1728 @@
+[
+  {
+    "page": "home",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 320,
+        "displayHeight": 592.5625,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 0.5400274232675878
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 272,
+        "displayHeight": 204,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 272,
+        "displayHeight": 204,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 272,
+        "displayHeight": 204,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 320,
+        "displayWidth": 272,
+        "displayHeight": 204,
+        "aspectRatio": 1,
+        "displayRatio": 1.3333333333333333
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 375,
+        "naturalHeight": 250,
+        "displayWidth": 375,
+        "displayHeight": 545.21875,
+        "aspectRatio": 1.5,
+        "displayRatio": 0.6877973290537055
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 249,
+        "displayWidth": 327,
+        "displayHeight": 245.25,
+        "aspectRatio": 1.502008032128514,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 249,
+        "displayWidth": 327,
+        "displayHeight": 245.25,
+        "aspectRatio": 1.502008032128514,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 249,
+        "displayWidth": 327,
+        "displayHeight": 245.25,
+        "aspectRatio": 1.502008032128514,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 374,
+        "displayWidth": 327,
+        "displayHeight": 245.25,
+        "aspectRatio": 1,
+        "displayRatio": 1.3333333333333333
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 260,
+        "displayWidth": 390,
+        "displayHeight": 526.8125,
+        "aspectRatio": 1.5,
+        "displayRatio": 0.7403013406097995
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 259,
+        "displayWidth": 342,
+        "displayHeight": 256.5,
+        "aspectRatio": 1.505791505791506,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 259,
+        "displayWidth": 342,
+        "displayHeight": 256.5,
+        "aspectRatio": 1.505791505791506,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 259,
+        "displayWidth": 342,
+        "displayHeight": 256.5,
+        "aspectRatio": 1.505791505791506,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 390,
+        "displayWidth": 342,
+        "displayHeight": 256.5,
+        "aspectRatio": 1,
+        "displayRatio": 1.3333333333333333
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 412,
+        "displayHeight": 528.828125,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 0.7790811050376717
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 364,
+        "displayHeight": 273,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 364,
+        "displayHeight": 273,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 364,
+        "displayHeight": 273,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 1.3333333333333333
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 412,
+        "displayWidth": 364,
+        "displayHeight": 273,
+        "aspectRatio": 1,
+        "displayRatio": 1.3333333333333333
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "issue": "overflow",
+        "displayWidth": 771.9168090820312,
+        "viewportWidth": 768
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 497.765625,
+        "displayHeight": 279.984375,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.7778335844634188
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 497.765625,
+        "displayHeight": 279.984375,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.7778335844634188
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 497.765625,
+        "displayHeight": 279.984375,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.7778335844634188
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 742,
+        "displayWidth": 497.765625,
+        "displayHeight": 279.984375,
+        "aspectRatio": 1,
+        "displayRatio": 1.7778335844634188
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": [
+      {
+        "tag": "H2",
+        "text": "FizyoterapistEmine Sevde Çelenk",
+        "width": 325,
+        "scrollWidth": 333
+      },
+      {
+        "tag": "H3",
+        "text": "Spor Yaralanmalarında Fizyoterapi: Kriter Tabanlı ",
+        "width": 383,
+        "scrollWidth": 403
+      }
+    ],
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 1024,
+        "naturalHeight": 682,
+        "displayWidth": 1029.017578125,
+        "displayHeight": 568.5692749023438,
+        "aspectRatio": 1.501466275659824,
+        "displayRatio": 1.8098367666837816
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "issue": "overflow",
+        "displayWidth": 1029.017578125,
+        "viewportWidth": 1024
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 593,
+        "naturalHeight": 395,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5012658227848101,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 593,
+        "naturalHeight": 395,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5012658227848101,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 593,
+        "naturalHeight": 395,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5012658227848101,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 593,
+        "naturalHeight": 593,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 409,
+        "naturalHeight": 409,
+        "displayWidth": 378.65625,
+        "displayHeight": 252.4375,
+        "aspectRatio": 1,
+        "displayRatio": 1.5
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 1280,
+        "naturalHeight": 853,
+        "displayWidth": 1289.216064453125,
+        "displayHeight": 579.1714477539062,
+        "aspectRatio": 1.5005861664712778,
+        "displayRatio": 2.2259661961114516
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "issue": "overflow",
+        "displayWidth": 1289.216064453125,
+        "viewportWidth": 1280
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 742,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1,
+        "displayRatio": 1.375
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 1440,
+        "naturalHeight": 960,
+        "displayWidth": 1447.055908203125,
+        "displayHeight": 633.0869750976562,
+        "aspectRatio": 1.5,
+        "displayRatio": 2.285714230623542
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "issue": "overflow",
+        "displayWidth": 1447.055908203125,
+        "viewportWidth": 1440
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 618,
+        "naturalHeight": 412,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 618,
+        "naturalHeight": 412,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 618,
+        "naturalHeight": 412,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 618,
+        "naturalHeight": 618,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 576,
+        "naturalHeight": 576,
+        "displayWidth": 432,
+        "displayHeight": 288,
+        "aspectRatio": 1,
+        "displayRatio": 1.5
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "home",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "naturalWidth": 1920,
+        "naturalHeight": 1280,
+        "displayWidth": 1929.2158203125,
+        "displayHeight": 759.6287841796875,
+        "aspectRatio": 1.5,
+        "displayRatio": 2.5396823560284556
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75",
+        "issue": "overflow",
+        "displayWidth": 1929.2158203125,
+        "viewportWidth": 1920
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 494,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1.5020242914979758,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 742,
+        "displayWidth": 385,
+        "displayHeight": 280,
+        "aspectRatio": 1,
+        "displayRatio": 1.375
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75",
+        "naturalWidth": 742,
+        "naturalHeight": 742,
+        "displayWidth": 432,
+        "displayHeight": 288,
+        "aspectRatio": 1,
+        "displayRatio": 1.5
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "services",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "conditions",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 270,
+        "displayHeight": 151.875,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 320,
+        "naturalHeight": 213,
+        "displayWidth": 270,
+        "displayHeight": 151.875,
+        "aspectRatio": 1.5023474178403755,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 249,
+        "displayWidth": 325,
+        "displayHeight": 182.8125,
+        "aspectRatio": 1.502008032128514,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 374,
+        "naturalHeight": 249,
+        "displayWidth": 325,
+        "displayHeight": 182.8125,
+        "aspectRatio": 1.502008032128514,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 259,
+        "displayWidth": 340,
+        "displayHeight": 191.25,
+        "aspectRatio": 1.505791505791506,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 390,
+        "naturalHeight": 259,
+        "displayWidth": 340,
+        "displayHeight": 191.25,
+        "aspectRatio": 1.505791505791506,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 362,
+        "displayHeight": 203.625,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 412,
+        "naturalHeight": 274,
+        "displayWidth": 362,
+        "displayHeight": 203.625,
+        "aspectRatio": 1.5036496350364963,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 384,
+        "naturalHeight": 256,
+        "displayWidth": 346,
+        "displayHeight": 194.625,
+        "aspectRatio": 1.5,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 384,
+        "naturalHeight": 256,
+        "displayWidth": 346,
+        "displayHeight": 194.625,
+        "aspectRatio": 1.5,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 337,
+        "naturalHeight": 225,
+        "displayWidth": 302,
+        "displayHeight": 169.875,
+        "aspectRatio": 1.4977777777777779,
+        "displayRatio": 1.7777777777777777
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 337,
+        "naturalHeight": 225,
+        "displayWidth": 302,
+        "displayHeight": 169.875,
+        "aspectRatio": 1.4977777777777779,
+        "displayRatio": 1.7777777777777777
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 422,
+        "naturalHeight": 281,
+        "displayWidth": 344.65625,
+        "displayHeight": 193.859375,
+        "aspectRatio": 1.501779359430605,
+        "displayRatio": 1.7778673329572017
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 422,
+        "naturalHeight": 281,
+        "displayWidth": 344.671875,
+        "displayHeight": 193.875,
+        "aspectRatio": 1.501779359430605,
+        "displayRatio": 1.7778046421663443
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 475,
+        "naturalHeight": 316,
+        "displayWidth": 344.65625,
+        "displayHeight": 193.859375,
+        "aspectRatio": 1.5031645569620253,
+        "displayRatio": 1.7778673329572017
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 475,
+        "naturalHeight": 316,
+        "displayWidth": 344.671875,
+        "displayHeight": 193.875,
+        "aspectRatio": 1.5031645569620253,
+        "displayRatio": 1.7778046421663443
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "blog",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": [
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75",
+        "naturalWidth": 633,
+        "naturalHeight": 421,
+        "displayWidth": 344.65625,
+        "displayHeight": 193.859375,
+        "aspectRatio": 1.503562945368171,
+        "displayRatio": 1.7778673329572017
+      },
+      {
+        "src": "http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75",
+        "naturalWidth": 633,
+        "naturalHeight": 421,
+        "displayWidth": 344.671875,
+        "displayHeight": 193.875,
+        "aspectRatio": 1.503562945368171,
+        "displayRatio": 1.7778046421663443
+      }
+    ],
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "pricing",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "testimonials",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "contact",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "320px",
+    "viewport": {
+      "width": 320,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "375px",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "390px",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "412px",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "768px",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "1024px",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "1280px",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "1440px",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  },
+  {
+    "page": "booking",
+    "breakpoint": "1920px",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hasHorizontalOverflow": false,
+    "textOverflow": null,
+    "buttonIssues": null,
+    "imageIssues": null,
+    "layoutIssues": null,
+    "navIssues": null,
+    "formIssues": null
+  }
+]

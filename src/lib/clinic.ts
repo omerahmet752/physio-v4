@@ -105,11 +105,11 @@ export const clinic = {
     { name: 'WhatsApp', href: 'https://wa.me/905356842381', verified: true },
   ] as SocialLink[],
 
-  /** Profil görseli — onaylanmış fotoğraf olana kadar uzak görsel kullanılır */
+  /** Profil görseli — yerel görsel kullanılır */
   profileImage: {
-    src: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1000&q=80',
-    alt: 'Fizyoterapi kliniğinde tedavi',
-    verified: false,
+    src: '/images/profile-physio.jpg',
+    alt: 'Fizyoterapist Emine Sevde Çelenk',
+    verified: true,
   },
 
   /**

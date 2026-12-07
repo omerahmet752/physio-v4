@@ -72,7 +72,7 @@ export const services: Service[] = [
       'Ev programı ve ergonomi önerileri',
     ],
     duration: '45 dakika',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
+    image: '/images/approach-01.jpg',
     isActive: true,
   },
   {
@@ -106,7 +106,7 @@ export const services: Service[] = [
       'Kronik hastalıkların progresyon kontrolü',
     ],
     duration: '45-60 dakika',
-    image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1200&q=80',
+    image: '/images/approach-02.jpg',
     isActive: true,
   },
   {
@@ -140,7 +140,7 @@ export const services: Service[] = [
       'Günlük yaşam bağımsızlığı',
     ],
     duration: '45-60 dakika',
-    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&q=80',
+    image: '/images/approach-03.jpg',
     isActive: true,
   },
   {
@@ -174,7 +174,7 @@ export const services: Service[] = [
       'Sporcu eğitimi ve öz-yönetim',
     ],
     duration: '45-60 dakika',
-    image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80',
+    image: '/images/approach-04.jpg',
     isActive: true,
   },
   {
@@ -208,7 +208,7 @@ export const services: Service[] = [
       'Egzersiz toleransının artması',
     ],
     duration: '45 dakika',
-    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80',
+    image: '/images/hero-therapy.jpg',
     isActive: true,
   },
   {
@@ -242,7 +242,7 @@ export const services: Service[] = [
       'Yaşam kalitesi ve sosyal katılım',
     ],
     duration: '45 dakika',
-    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=1200&q=80',
+    image: '/images/hero-physio.jpg',
     isActive: true,
   },
 ];

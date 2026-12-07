@@ -90,7 +90,7 @@ export function Footer() {
                   className="flex items-center gap-3 text-champagne hover:text-ivory transition-colors"
                 >
                   <Mail className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
-                  <span className="text-wrap-balance">{clinic.contact.email}</span>
+                  <span className="text-xs md:text-sm break-all overflow-hidden text-ivory/80 max-w-full">{clinic.contact.email}</span>
                 </a>
               )}
               {!showContact && (
@@ -174,16 +174,16 @@ export function Footer() {
             <p className="text-sage-light mb-5 text-sm">
               Değerlendirme randevusu için bize ulaşın.
             </p>
-            <div className="flex flex-row gap-3 flex-nowrap">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href="/randevu"
-                className="inline-flex items-center justify-center flex-1 min-w-[140px] py-3 bg-champagne text-deep-forest text-xs font-semibold uppercase tracking-[0.16em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap"
+                className="inline-flex items-center justify-center w-full sm:flex-1 px-3 py-3 bg-champagne text-deep-forest text-xs font-semibold uppercase tracking-[0.1em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap max-w-full overflow-hidden"
               >
                 Randevu Al
               </Link>
               <Link
                 href="/iletisim"
-                className="inline-flex items-center justify-center flex-1 min-w-[140px] py-3 border-2 border-white/20 text-ivory text-xs font-semibold uppercase tracking-[0.16em] min-h-[48px] hover:bg-white/10 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap"
+                className="inline-flex items-center justify-center w-full sm:flex-1 px-3 py-3 border-2 border-white/20 text-ivory text-xs font-semibold uppercase tracking-[0.1em] min-h-[48px] hover:bg-white/10 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out whitespace-nowrap max-w-full overflow-hidden"
               >
                 İletişime Geçin
               </Link>

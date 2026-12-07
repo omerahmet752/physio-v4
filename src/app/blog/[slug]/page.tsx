@@ -141,15 +141,15 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </div>
           </header>
 
-          {/* Featured Image */}
+          {/* Featured Image - use correct aspect ratio: fizyoterapi-nedir is portrait (2:3), others landscape (16:9) */}
           {post.image && (
             <div className="container-custom -mt-12 mb-12 lg:-mt-16 lg:mb-16">
-              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden surface-sage-dark border border-white/10">
+              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden surface-sage-dark border border-white/10" style={{ aspectRatio: post.slug === 'fizyoterapi-nedir' ? '2 / 3' : '16 / 9' }}>
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  className="object-cover aspect-video"
+                  className="w-full h-full object-cover object-center"
                   sizes="(max-width: 1023px) 100vw, 720px"
                   priority={false}
                   placeholder="blur"

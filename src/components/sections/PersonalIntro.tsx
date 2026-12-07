@@ -38,7 +38,6 @@ export function PersonalIntro() {
               toggleActions: 'play none none reverse',
               invalidateOnRefresh: true,
             },
-            immediateRender: false, // Progressive enhancement
           }
         );
       }
@@ -80,7 +79,6 @@ export function PersonalIntro() {
                   toggleActions: 'play none none reverse',
                   invalidateOnRefresh: true,
                 },
-                immediateRender: false,
               }
             );
           }
@@ -158,7 +156,7 @@ export function PersonalIntro() {
           {/* Image - left, larger, editorial frame */}
           <div
             ref={portraitRef}
-            className="lg:col-span-7 lg:col-start-1 relative aspect-[4/5] lg:aspect-[3/4]"
+            className="lg:col-span-7 lg:col-start-1 relative aspect-[3/2]"
           >
             {/* Layered frame effect */}
             <div className="absolute inset-0 bg-forest" aria-hidden="true" />

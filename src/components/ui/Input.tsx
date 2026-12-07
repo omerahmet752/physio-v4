@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from 'react';
+import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -12,7 +12,8 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, hint, icon, id, ...props }, ref) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
+    const generatedId = useId();
+    const inputId = id || generatedId;
 
     return (
       <div className="w-full">
@@ -39,7 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               'w-full rounded-lg border bg-surface text-body placeholder:text-subtle',
               'transition-all duration-200',
-              'focus:outline-none focus:ring-2 focus:ring-offset-0',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               icon ? 'pl-10' : 'pl-4',
               'pr-4 py-3',
@@ -83,7 +84,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, label, error, hint, id, ...props }, ref) => {
-    const textareaId = id || label?.toLowerCase().replace(/\s+/g, '-');
+    const generatedId = useId();
+    const textareaId = id || generatedId;
 
     return (
       <div className="w-full">
@@ -101,7 +103,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={cn(
             'w-full rounded-lg border bg-surface text-body placeholder:text-subtle',
             'transition-all duration-200 resize-y min-h-[100px]',
-            'focus:outline-none focus:ring-2 focus:ring-offset-0',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             'p-4',
             error
@@ -145,7 +147,8 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, label, error, hint, placeholder, options, id, ...props }, ref) => {
-    const selectId = id || label?.toLowerCase().replace(/\s+/g, '-');
+    const generatedId = useId();
+    const selectId = id || generatedId;
 
     return (
       <div className="w-full">
@@ -163,7 +166,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           className={cn(
             'w-full rounded-lg border bg-surface text-body',
             'transition-all duration-200 appearance-none',
-            'focus:outline-none focus:ring-2 focus:ring-offset-0',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             'pl-4 pr-10 py-3',
             error

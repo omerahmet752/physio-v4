@@ -80,13 +80,14 @@ export default function BlogPage() {
                   className="group surface-sage-dark border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-champagne/40 hover:shadow-soft focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-deep-forest"
                 >
                   <Link href={`/blog/${post.slug}`} className="block">
-                    <div className="aspect-video relative overflow-hidden bg-sage-dark">
+                    {/* Use correct aspect ratio per image: fizyoterapi-nedir is portrait (2:3), others landscape (16:9) */}
+                    <div className={`relative overflow-hidden bg-sage-dark ${post.slug === 'fizyoterapi-nedir' ? 'aspect-[2/3]' : 'aspect-video'}`}>
                       {post.image ? (
                         <Image
                           src={post.image}
                           alt=""
                           fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         />
                       ) : (
