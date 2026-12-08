@@ -8,29 +8,8 @@ import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, Scroll
 /**
  * Progressive enhancement: content hidden by default, revealed by GSAP on mount.
  * If JS fails/disabled, <noscript> style makes content visible.
+ * Hero entrance styles moved to globals.css to avoid styled-jsx parsing issues.
  */
-const heroEntranceStyles = (
-  <style jsx>
-    /* Hidden until GSAP animates in */
-    [data-hero-mask-reveal] {
-      clip-path: inset(0 100% 0 0);
-      opacity: 0;
-    }
-    [data-hero-stagger] {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    /* No-JS fallback: make visible immediately */
-    .no-js [data-hero-mask-reveal] {
-      clip-path: inset(0 0 0 0);
-      opacity: 1;
-    }
-    .no-js [data-hero-stagger] {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-);
 
 export function Hero() {
   const heroImageRef = useRef<HTMLDivElement>(null);
@@ -128,13 +107,6 @@ export function Hero() {
 
   return (
     <>
-      {heroEntranceStyles}
-      <noscript>
-        <style jsx>
-          [data-hero-mask-reveal] { clip-path: inset(0 0 0 0); opacity: 1; }
-          [data-hero-stagger] { opacity: 1; transform: translateY(0); }
-        </style>
-      </noscript>
       <section
         id="hero"
         className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex items-center justify-center w-full pt-16 lg:pt-20 overflow-hidden"
@@ -226,6 +198,9 @@ export function Hero() {
             <p data-stagger className="text-white/70 text-xs uppercase tracking-[0.15em] font-medium">
               Kanıta Dayalı Protokoller · Hasta Odaklı
             </p>
+
+            {/* Spacer to prevent scroll indicator overlap on mobile */}
+            <div className="h-16 lg:h-24" aria-hidden="true" />
           </div>
         </div>
 
@@ -233,7 +208,7 @@ export function Hero() {
         <div
           ref={scrollIndicatorRef}
           data-scroll-indicator
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
           aria-hidden="true"
         >
           <span className="text-base text-white text-center whitespace-nowrap">Keşfet</span>

@@ -109,12 +109,12 @@ export function Contact() {
           >
             {/* Decorative line - absolute, doesn't push content */}
             <hr className="divider h-px bg-champagne absolute left-0 top-3 w-16" aria-hidden="true" />
-            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5">
+            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5 text-left">
               İletişim
             </span>
             <h2
               id="contact-heading"
-              className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02]"
+              className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] text-left"
               style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
             >
               İletişime<br />
@@ -132,7 +132,7 @@ export function Contact() {
               {/* Address — ALWAYS visible; if not verified, show "coming soon" in-line */}
               <div className="flex flex-col items-start gap-2">
                 {/* Icon - above text like mobile, both left-aligned with header */}
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-champagne" aria-hidden="true">
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-champagne-dark" aria-hidden="true">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -280,7 +280,7 @@ export function Contact() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center w-full py-3 lg:py-4 border-2 border-ivory/30 text-ivory text-xs lg:text-sm font-semibold uppercase tracking-[0.14em] min-h-[44px] lg:min-h-[48px] hover:bg-ivory/10 transition-all duration-300 ease-out text-wrap break-words"
                   >
-                    <WhatsAppIcon className="h-5 w-5 mr-2 flex-shrink-0 text-green-400" aria-hidden="true" />
+                    <WhatsAppIcon brandColor className="h-5 w-5 mr-2 flex-shrink-0" aria-hidden="true" />
                     WhatsApp ile Yaz
                   </a>
                 )}

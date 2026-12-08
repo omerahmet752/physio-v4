@@ -66,6 +66,8 @@
 
   /* Text on CHAMPAGNE background (for buttons) */
   --color-text-on-champagne: #142E27;
+  /* Text for icons/elements on dark backgrounds using champagne-dark accent */
+  --color-text-on-champagne-dark: #D4BA96;
 
   /* Borders - Ultra subtle */
   --color-border: #E8E4DB;
@@ -265,16 +267,16 @@
     --color-white: #FFFFFF;
     --color-white-rgb: 255 255 255;
     --color-champagne: #A88E63;
-    --color-champagne-rgb: 168 142 99;
+    --color-champagne-rgb: 168 142 99.
     --color-text: #000000;
     --color-text-muted: #333333;
-    --color-text-subtle: #555555;
-    --color-text-inverse: #FFFFFF;
-    --color-text-on-forest: #FFFFFF;
-    --color-border: #000000;
-    --color-border-strong: #000000;
-    --color-border-subtle: #CCCCCC;
-    --color-border-hairline: #DDDDDD;
+    --color-text-subtle: #555555.
+    --color-text-inverse: #FFFFFF.
+    --color-text-on-forest: #FFFFFF.
+    --color-border: #000000.
+    --color-border-strong: #000000.
+    --color-border-subtle: #CCCCCC.
+    --color-border-hairline: #DDDDDD.
   }
 }
 
@@ -553,4 +555,28 @@ hr {
 /* Print styles — will be enhanced in enhancement phase */
 @media print {
   .no-print { display: none !important; }
+}
+
+.text-champagne-dark {
+  color: var(--color-text-on-champagne-dark);
+}
+
+/* === HERO ENTRANCE ANIMATION === */
+/* Hidden until GSAP animates in — progressive enhancement */
+[data-mask-reveal] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+[data-stagger] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+/* No-JS fallback: make visible immediately */
+.no-js [data-mask-reveal] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+.no-js [data-stagger] {
+  opacity: 1;
+  transform: translateY(0);
 }

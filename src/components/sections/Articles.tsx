@@ -83,7 +83,7 @@ export function Articles({ articles }: ArticlesProps) {
               <Link href={`/blog/${articles[0].slug}`} className="block h-full overflow-hidden">
                 <Image
                   src={articles[0].image}
-                  alt=""
+                  alt={`Yazı görseli: ${articles[0].title}`}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   sizes="(max-width: 1023px) 100vw, 58vw"
@@ -134,7 +134,7 @@ export function Articles({ articles }: ArticlesProps) {
           {/* Divider */}
           <hr className="h-px bg-white/10 my-5 lg:my-8" aria-hidden="true" />
 
-          {/* Secondary articles - horizontal list layout */}
+          {/* Secondary articles - horizontal list layout with images */}
           <div className="grid sm:grid-cols-2 gap-5 lg:gap-8">
             {articles.slice(1).map((article, index) => (
               <motion.article
@@ -143,42 +143,60 @@ export function Articles({ articles }: ArticlesProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.6, ease: 'easeOut', delay: (index + 1) * 0.06 }}
-                className="group relative p-4 lg:p-5 bg-forest border border-white/10 hover:border-champagne/30 hover:shadow-[0_0_40px_rgba(212,175,55,0.08)] transition-all duration-300 ease-out"
+                className="group relative bg-forest border border-white/10 hover:border-champagne/30 hover:shadow-[0_0_40px_rgba(212,175,55,0.08)] transition-all duration-300 ease-out overflow-hidden rounded-xl"
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-xs uppercase tracking-[0.14em] text-champagne font-semibold bg-champagne/10 px-3 py-1">
-                    {article.category}
-                  </span>
-                  <time
-                    dateTime={article.date}
-                    className="flex items-center gap-1 text-xs text-sage-light"
-                  >
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
-                    {format(new Date(article.date), 'd MMMM yyyy', { locale: tr })}
-                  </time>
+                {/* Article image */}
+                <div className="relative overflow-hidden" style={{ aspectRatio: '3 / 2' }}>
+                  <div className="absolute inset-0 bg-forest" aria-hidden="true" />
+                  <Link href={`/blog/${article.slug}`} className="block h-full overflow-hidden">
+                    <Image
+                      src={article.image}
+                      alt={`Yazı görseli: ${article.title}`}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                      placeholder="blur"
+                      blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/AB//2Q=="
+                    />
+                  </Link>
                 </div>
 
-                <Link href={`/blog/${article.slug}`}>
-                  <h3 className="font-display font-semibold text-h4 lg:text-h3 text-ivory mb-3 group-hover:text-champagne transition-colors duration-300 line-clamp-2 leading-[1.2]"
-                      style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
-                    {article.title}
-                  </h3>
-                </Link>
+                <div className="p-4 lg:p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-xs uppercase tracking-[0.14em] text-champagne font-semibold bg-champagne/10 px-3 py-1">
+                      {article.category}
+                    </span>
+                    <time
+                      dateTime={article.date}
+                      className="flex items-center gap-1 text-xs text-sage-light"
+                    >
+                      <Calendar className="h-3 w-3" aria-hidden="true" />
+                      {format(new Date(article.date), 'd MMMM yyyy', { locale: tr })}
+                    </time>
+                  </div>
 
-                <p className="text-sage-light text-sm leading-relaxed mb-5 line-clamp-2">
-                  {article.excerpt}
-                </p>
+                  <Link href={`/blog/${article.slug}`}>
+                    <h3 className="font-display font-semibold text-h4 lg:text-h3 text-ivory mb-3 group-hover:text-champagne transition-colors duration-300 line-clamp-2 leading-[1.2]"
+                        style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
+                      {article.title}
+                    </h3>
+                  </Link>
 
-                <Link
-                  href={`/blog/${article.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-champagne hover:text-ivory transition-colors group"
-                >
-                  Devamını oku
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
+                  <p className="text-sage-light text-sm leading-relaxed mb-5 line-clamp-2">
+                    {article.excerpt}
+                  </p>
+
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-champagne hover:text-ivory transition-colors group"
+                  >
+                    Devamını oku
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
               </motion.article>
             ))}
           </div>

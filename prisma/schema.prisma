@@ -637,4 +637,5 @@ enum AppointmentSource {
   PHONE
   WALK_IN
   ADMIN
+  AI_ASSISTANT
 }

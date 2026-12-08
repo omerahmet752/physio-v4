@@ -39,7 +39,7 @@ const socialIcons: Record<string, React.ComponentType<LucideProps>> = {
 
 function SocialIcon({ name }: { name: string }) {
   if (name === 'WhatsApp') {
-    return <WhatsAppIcon className="h-5 w-5 text-champagne" aria-hidden="true" />;
+    return <WhatsAppIcon brandColor className="h-5 w-5" aria-hidden="true" />;
   }
   const Icon = socialIcons[name];
   return Icon ? <Icon className="h-5 w-5" aria-hidden="true" /> : null;

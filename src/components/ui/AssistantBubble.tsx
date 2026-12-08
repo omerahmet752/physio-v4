@@ -20,7 +20,6 @@ import {
   Calendar,
   MessageCircle,
   Clock,
-  WhatsAppIcon,
 } from 'lucide-react';
 import { clinic } from '@/lib/clinic';
 import { appointmentTypes } from '@/data/services';
@@ -502,7 +501,7 @@ export function AssistantBubble() {
               onClick={() => handleExternalLink('whatsapp')}
               className="w-full flex items-center gap-3 p-3 bg-green-500/10 border border-green-500/30 rounded-xl hover:bg-green-500/20 transition-colors min-h-[48px]"
             >
-              <WhatsAppIcon className="h-5 w-5 text-green-400" aria-hidden="true" />
+              <WhatsAppIcon brandColor className="h-5 w-5" aria-hidden="true" />
               <span className="font-medium text-green-300">WhatsApp'tan Sekreterle Yazış</span>
             </button>
             <button
@@ -550,7 +549,7 @@ export function AssistantBubble() {
             aria-controls="assistant-panel"
             aria-label={state === 'closed' ? 'Asistanı aç - Sorularınız mı var? Size en uygun randevuyu birlikte oluşturalım' : 'Asistanı kapat'}
             whileHover={{ scale: 1.08 }}
-            whileTap {{ scale: 0.95 }}
+            whileTap={{ scale: 0.95 }}
           >
             <MessageSquare className="h-7 w-7" aria-hidden="true" />
             {/* Subtle pulse ring animation */}
@@ -558,8 +557,8 @@ export function AssistantBubble() {
               {pulse && (
                 <motion.div
                   initial={{ scale: 1, opacity: 0.5 }}
-                  animate {{ scale: 1.8, opacity: 0 }}
-                  transition {{ duration: 1.2, ease: 'easeOut' }}
+                  animate={{ scale: 1.8, opacity: 0 }}
+                  transition={{ duration: 1.2, ease: 'easeOut' }}
                   className="absolute inset-0 rounded-2xl border border-champagne pointer-events-none"
                   aria-hidden="true"
                 />
@@ -575,18 +574,18 @@ export function AssistantBubble() {
           <motion.button
             onClick={expandPanel}
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate {{ opacity: 1, scale: 1, y: 0 }}
-            exit {{ opacity: 0, scale: 0.8, y: 20 }}
-            transition {{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] left-4 z-[69] w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-soft bg-white border-2 border-champagne flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px]"
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] left-4 z-[69] w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-soft bg-deep-forest border-2 border-champagne flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px]"
             aria-label="Asistanı genişlet"
-            whileHover {{ scale: 1.05 }}
+            whileHover={{ scale: 1.05 }}
           >
             <MessageSquare className="h-6 w-6 sm:h-7 sm:w-7 text-champagne" aria-hidden="true" />
             {messages.length > 0 && (
               <motion.span
-                initial {{ scale: 0 }}
-                animate {{ scale: 1 }}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
                 className="absolute -top-1 -right-1 w-5 h-5 bg-champagne text-deep-forest text-[10px] font-bold rounded-full flex items-center justify-center"
               >
                 {messages.filter(m => m.role === 'user').length}
@@ -606,14 +605,18 @@ export function AssistantBubble() {
             aria-modal="true"
             aria-label="Fizyoterapi Asistanı"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate {{ opacity: 1, y: 0, scale: 1 }}
-            exit {{ opacity: 0, y: 20, scale: 0.95 }}
-            transition {{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm bg-deep-forest rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col"
-            style={{ maxHeight: keyboardOpen ? '85vh' : '70vh', minHeight: '400px' }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col"
+            style={{
+              maxHeight: keyboardOpen ? '85vh' : '70vh',
+              minHeight: '400px',
+              backgroundColor: 'var(--color-deep-forest)',
+            }}
           >
             {/* Header - Deep forest theme */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-deep-forest sticky top-0 z-10 flex-shrink-0">
+            <div className="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 z-10 flex-shrink-0" style={{ backgroundColor: 'var(--color-deep-forest)' }}>
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-champagne/20 flex items-center justify-center flex-shrink-0">
                   <Zap className="h-5 w-5 text-champagne" aria-hidden="true" />
@@ -654,10 +657,10 @@ export function AssistantBubble() {
                 {messages.map((message, index) => (
                   <motion.div
                     key={`${message.role}-${index}-${message.id || message.content.slice(0, 20)}`}
-                    initial {{ opacity: 0, y: 10 }}
-                    animate {{ opacity: 1, y: 0 }}
-                    exit {{ opacity: 0, y: -10 }}
-                    transition {{ duration: 0.2, ease: 'easeOut' }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
                     className={cn(
                       'flex gap-3',
                       message.role === 'assistant' ? 'items-start' : 'items-start justify-end'
@@ -709,8 +712,8 @@ export function AssistantBubble() {
             {/* Streaming typing indicator */}
             {isStreaming && (
               <motion.div
-                initial {{ opacity: 0 }}
-                animate {{ opacity: 1 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 className="flex gap-3 items-start"
               >
                 <div className="flex-shrink-0 w-8 h-8 rounded-full bg-champagne/20 flex items-center justify-center">
@@ -720,22 +723,22 @@ export function AssistantBubble() {
                   <div className="flex gap-1 items-center">
                     <motion.span
                       className="w-2 h-2 bg-champagne/50 rounded-full"
-                      animate {{ y: [-4, 4, -4] }}
-                      transition {{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }}
+                      animate={{ y: [-4, 4, -4] }}
+                      transition={{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }}
                     />
                     <motion.span
                       className="w-2 h-2 bg-champagne/50 rounded-full"
-                      animate {{ y: [-4, 4, -4] }}
-                      transition {{ duration: 0.6, repeat: Infinity, delay: 0.1, ease: 'easeInOut' }}
+                      animate={{ y: [-4, 4, -4] }}
+                      transition={{ duration: 0.6, repeat: Infinity, delay: 0.1, ease: 'easeInOut' }}
                     />
                     <motion.span
                       className="w-2 h-2 bg-champagne/50 rounded-full"
-                      animate {{ y: [-4, 4, -4] }}
-                      transition {{ duration: 0.6, repeat: Infinity, delay: 0.2, ease: 'easeInOut' }}
+                      animate={{ y: [-4, 4, -4] }}
+                      transition={{ duration: 0.6, repeat: Infinity, delay: 0.2, ease: 'easeInOut' }}
                     />
                   </div>
                 </div>
-              )}
+              </motion.div>
             )}
 
             <div ref={messagesEndRef} />
@@ -747,9 +750,9 @@ export function AssistantBubble() {
       <AnimatePresence>
         {(state === 'open' || state === 'chatting') && !isMinimized && (
           <motion.div
-            initial {{ opacity: 0 }}
-            animate {{ opacity: 1 }}
-            exit {{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             className="fixed inset-0 z-[68] bg-black/70 backdrop-blur-sm lg:hidden"
             onClick={closePanel}
             aria-hidden="true"
@@ -761,9 +764,9 @@ export function AssistantBubble() {
       <AnimatePresence>
         {showNewChatConfirm && (
           <motion.div
-            initial {{ opacity: 0 }}
-            animate {{ opacity: 1 }}
-            exit {{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
             onClick={() => setShowNewChatConfirm(false)}
             role="dialog"
@@ -771,9 +774,9 @@ export function AssistantBubble() {
             aria-label="Yeni sohbet onayı"
           >
             <motion.div
-              initial {{ opacity: 0, scale: 0.95, y: 20 }}
-              animate {{ opacity: 1, scale: 1, y: 0 }}
-              exit {{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="bg-deep-forest border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-strong"
               onClick={(e) => e.stopPropagation()}
             >
@@ -802,20 +805,6 @@ export function AssistantBubble() {
               </div>
             </motion.div>
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Backdrop for mobile - lg:hidden */}
-      <AnimatePresence>
-        {(state === 'open' || state === 'chatting') && !isMinimized && (
-          <motion.div
-            initial {{ opacity: 0 }}
-            animate {{ opacity: 1 }}
-            exit {{ opacity: 0 }}
-            className="fixed inset-0 z-[68] bg-black/5 backdrop-blur-sm"
-            onClick={closePanel}
-            aria-hidden="true"
-          />
         )}
       </AnimatePresence>
     </>
