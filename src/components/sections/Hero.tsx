@@ -10,7 +10,7 @@ import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, Scroll
  * If JS fails/disabled, <noscript> style makes content visible.
  */
 const heroEntranceStyles = (
-  <style jsx>{`
+  <style jsx>
     /* Hidden until GSAP animates in */
     [data-hero-mask-reveal] {
       clip-path: inset(0 100% 0 0);
@@ -29,7 +29,7 @@ const heroEntranceStyles = (
       opacity: 1;
       transform: translateY(0);
     }
-  `}</style>
+  </style>
 );
 
 export function Hero() {
@@ -130,10 +130,10 @@ export function Hero() {
     <>
       {heroEntranceStyles}
       <noscript>
-        <style jsx>{`
+        <style jsx>
           [data-hero-mask-reveal] { clip-path: inset(0 0 0 0); opacity: 1; }
           [data-hero-stagger] { opacity: 1; transform: translateY(0); }
-        `}</style>
+        </style>
       </noscript>
       <section
         id="hero"
@@ -142,100 +142,101 @@ export function Hero() {
         ref={contentRef}
         style={{ maxWidth: '100vw' }}
       >
-      {/* Full-width horizontal physio photo - cinematic composition (local, optimized) */}
-      <div ref={heroImageRef} className="absolute inset-0 -z-10 w-full h-full" aria-hidden="true">
-        <Image
-          src="/images/hero-therapy.jpg"
-          alt=""
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
+        {/* Full-width horizontal physio photo - cinematic composition (local, optimized) */}
+        <div ref={heroImageRef} className="absolute inset-0 -z-10 w-full h-full" aria-hidden="true">
+          <Image
+            src="/images/hero-therapy.jpg"
+            alt=""
+            fill
+            className="object-cover object-center"
+            priority
+            sizes="100vw"
+          />
 
-        {/* Enhanced gradient overlay for text readability - stronger, natural transition */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'var(--color-gradient-hero-overlay)' }}
-          aria-hidden="true"
-        />
+          {/* Enhanced gradient overlay for text readability - stronger, natural transition */}
+          <div
+            className="absolute inset-0"
+            style={{ background: 'var(--color-gradient-hero-overlay)' }}
+            aria-hidden="true"
+          />
 
-        {/* Subtle vignette for depth */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'var(--color-gradient-hero-vignette)' }}
-          aria-hidden="true"
-        />
+          {/* Subtle vignette for depth */}
+          <div
+            className="absolute inset-0"
+            style={{ background: 'var(--color-gradient-hero-vignette)' }}
+            aria-hidden="true"
+          />
 
-        {/* Subtle noise texture overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.015]"
-          style={{ backgroundImage: 'var(--color-gradient-hero-noise)' }}
-          aria-hidden="true"
-        />
-      </div>
+          {/* Subtle noise texture overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.015]"
+            style={{ backgroundImage: 'var(--color-gradient-hero-noise)' }}
+            aria-hidden="true"
+          />
+        </div>
 
-      {/* Content - centered vertically, below header */}
-      <div className="container-custom relative z-10 px-4 pb-12 lg:pb-16 w-full">
-        <div className="max-w-5xl mx-auto text-center">
-          {/* Eyebrow / Category label */}
-          <span
-            data-stagger
-            className="inline-block text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-5"
-            style={{ fontFeatureSettings: '"ss01" 1' }}
-          >
-            Fizyoterapi · Maltepe, İstanbul
-          </span>
-
-          {/* Headline — Cormorant Garamond, large and editorial — balanced two lines */}
-          <h1
-            id="hero-heading"
-            className="font-display font-semibold leading-[1.05] tracking-tight text-white mb-6"
-            style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
-          >
-            <span data-mask-reveal className="block">Hareketinize Değer</span>
-            <br />
-            <span data-mask-reveal className="relative inline-block text-champagne" style={{ fontStyle: 'italic', fontWeight: '500' }}>
-              Katın.
+        {/* Content - centered vertically, below header */}
+        <div className="container-custom relative z-10 px-4 pb-12 lg:pb-16 w-full">
+          <div className="max-w-5xl mx-auto text-center">
+            {/* Eyebrow / Category label */}
+            <span
+              data-stagger
+              className="inline-block text-xs uppercase tracking-[0.25em] text-white font-semibold mb-5"
+              style={{ fontFeatureSettings: '"ss01" 1' }}
+            >
+              Fizyoterapi · Maltepe, İstanbul
             </span>
-          </h1>
 
-          {/* Subheadline — Manrope */}
-          <p data-stagger className="text-base lg:text-lg text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Bireysel değerlendirme ve kişiye özel fizyoterapi yaklaşımı.
-          </p>
+            {/* Headline — Cormorant Garamond, large and editorial — balanced two lines */}
+            <h1
+              id="hero-heading"
+              className="font-display font-semibold leading-[1.05] tracking-tight text-white mb-6"
+              style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
+            >
+              <span data-mask-reveal className="block">Hareketinize Değer</span>
+              <br />
+              <span data-mask-reveal className="relative inline-block text-champagne" style={{ fontStyle: 'italic', fontWeight: '500' }}>
+                Katın.
+            </span>
+            </h1>
 
-          {/* Buttons - accessible touch targets */}
-          <div data-stagger className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <Link
-              href="/randevu"
-              data-hero-cta
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest"
-            >
-              Randevu Al
-            </Link>
-            <Link
-              href="#hizmetler"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-white hover:text-deep-forest transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest"
-            >
-              Çalışma Alanları
-            </Link>
+            {/* Subheadline — Manrope */}
+            <p data-stagger className="text-base lg:text-lg text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed">
+              Bireysel değerlendirme ve kişiye özel fizyoterapi yaklaşımı.
+            </p>
+
+            {/* Buttons - accessible touch targets */}
+            <div data-stagger className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+              <Link
+                href="/randevu"
+                data-hero-cta
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-champagne text-deep-forest text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-transparent hover:border-2 hover:border-champagne hover:text-champagne transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest"
+              >
+                Randevu Al
+              </Link>
+              <Link
+                href="#hizmetler"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white text-sm font-semibold uppercase tracking-[0.14em] min-h-[48px] hover:bg-white hover:text-deep-forest transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest"
+              >
+                Çalışma Alanları
+              </Link>
+            </div>
+
+            {/* Trust indicator - subtle */}
+            <p data-stagger className="text-white/70 text-xs uppercase tracking-[0.15em] font-medium">
+              Kanıta Dayalı Protokoller · Hasta Odaklı
+            </p>
           </div>
-
-          {/* Trust indicator - subtle */}
-          <p data-stagger className="text-white/70 text-xs uppercase tracking-[0.15em] font-medium">
-            Kanıta Dayalı Protokoller · Hasta Odaklı
-          </p>
         </div>
 
         {/* Scroll indicator - cinematic, perfectly centered and independent */}
         <div
           ref={scrollIndicatorRef}
           data-scroll-indicator
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-white/70"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
           aria-hidden="true"
         >
-          <span className="text-[0.55rem] uppercase tracking-[0.3em] font-medium text-champagne text-center whitespace-nowrap">Keşfet</span>
+          <span className="text-base text-white text-center whitespace-nowrap">Keşfet</span>
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
               data-scroll-path
@@ -246,8 +247,7 @@ export function Hero() {
             />
           </svg>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
