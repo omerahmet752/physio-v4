@@ -176,7 +176,7 @@ export function PersonalIntro() {
           {/* Text - right, narrower, editorial */}
           <div
             ref={textRef}
-            className="lg:col-span-5 lg:col-start-9 self-center pt-8 lg:pt-0"
+            className="lg:col-span-5 lg:col-start-9 self-center pt-6 lg:pt-0"
           >
             <div data-reveal className="flex items-center gap-4 mb-5">
               <hr data-line-reveal className="divider h-px bg-champagne" aria-hidden="true" />

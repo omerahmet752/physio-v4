@@ -26,3 +26,30 @@ prisma/migrations
 
 # Ignore next.js build cache
 .next
+
+# Ignore audit files
+audit-*
+audit.*
+
+# Ignore animation videos
+animation-videos
+
+# Ignore responsive screenshots
+responsive-screenshots
+
+# Ignore e2e screenshots
+e2e/screenshots
+
+# Ignore .claude folder
+.claude
+
+# Ignore .git folder
+.git
+
+# Ignore backup folders
+*.v10-backup
+.v10-backup
+
+# Ignore large report files
+*-report*.json
+*-results*.json

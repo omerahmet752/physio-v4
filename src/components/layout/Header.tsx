@@ -27,9 +27,12 @@ interface HeaderProps {
 
 export function Header({ variant = 'dark' }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [isMounted, setIsMounted] = useState(false);
+  const scrollHandlerRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -105,6 +108,45 @@ export function Header({ variant = 'dark' }: HeaderProps) {
     };
   }, [mobileMenuOpen, closeMenu]);
 
+  // Auto-hide header on scroll down, show on scroll up
+  // Disabled when mobile menu is open
+  useEffect(() => {
+    if (!isMounted || mobileMenuOpen) return;
+
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+
+          // Don't hide if near top of page (first 100px) - keep header visible for hero readability
+          if (currentScrollY <= 100) {
+            setIsHidden(false);
+          } else if (currentScrollY > lastScrollY) {
+            // Scrolling down - hide header
+            setIsHidden(true);
+          } else {
+            // Scrolling up - show header
+            setIsHidden(false);
+          }
+
+          setLastScrollY(currentScrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    scrollHandlerRef.current = handleScroll;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      if (scrollHandlerRef.current) {
+        window.removeEventListener('scroll', scrollHandlerRef.current);
+      }
+    };
+  }, [isMounted, mobileMenuOpen, lastScrollY]);
+
   // Subtle gradient scrim for text contrast on hero - always the same, no scroll changes
   const scrimStyle = 'linear-gradient(180deg, rgba(20, 46, 39, 0.15) 0%, rgba(20, 46, 39, 0.05) 60%, transparent 100%)';
 
@@ -117,10 +159,11 @@ export function Header({ variant = 'dark' }: HeaderProps) {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 pt-safe-area-inset-top',
+          'fixed top-0 left-0 right-0 z-50 pt-safe-area-inset-top transition-transform duration-300 ease-out',
           // Always transparent with subtle blur, NO background color, NO heavy shadow
           // Contrast is provided by the subtle scrim div behind the content
-          'bg-transparent border-b border-transparent backdrop-blur-sm'
+          'bg-transparent border-b border-transparent backdrop-blur-sm',
+          isHidden ? '-translate-y-full' : 'translate-y-0'
         )}
       >
         {/* Subtle contrast layer — very light deep-forest gradient for readability */}
@@ -130,7 +173,7 @@ export function Header({ variant = 'dark' }: HeaderProps) {
           aria-hidden="true"
         />
         <nav className="container-custom" aria-label="Ana navigasyon">
-          <div className='flex items-center justify-between h-20 lg:h-24'>
+          <div className='flex items-center justify-between h-16 lg:h-20'>
             {/* Typographic brand — managed by variant contrast */}
             <Link
               href="/"
@@ -198,9 +241,8 @@ export function Header({ variant = 'dark' }: HeaderProps) {
       </header>
 
       {/* Mobile menu — rendered via Portal to body for proper stacking context */}
-      {isMounted && (
-        <AnimatePresence>
-          {mobileMenuOpen && createPortal(
+      {isMounted && mobileMenuOpen && createPortal(
+          <AnimatePresence mode="wait">
             <motion.div
               key="mobile-menu"
               ref={mobileMenuRef}
@@ -215,22 +257,22 @@ export function Header({ variant = 'dark' }: HeaderProps) {
               className="fixed inset-0 z-[9999] bg-deep-forest"
               style={{ overscrollBehavior: 'contain' }}
             >
-              {/* Close button - top right, highest z-index */}
-              <button
-                onClick={closeMenu}
-                className="absolute top-4 right-4 z-[10000] p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px]"
-                aria-label="Menüyü kapat"
-              >
-                <X className="h-7 w-7" aria-hidden="true" />
-              </button>
-              {/* Backdrop layer - below close button, above content */}
+              {/* Backdrop layer - lowest z-index, covers background only */}
               <div
-                className="absolute inset-0 z-[9998] bg-black/50"
+                className="absolute inset-0 z-[9997] bg-black/50"
                 aria-hidden="true"
                 onClick={closeMenu}
               />
-              {/* Menu content - below backdrop */}
-              <div className="relative z-[9997] flex flex-col h-full pointer-events-auto">
+              {/* Menu content - above backdrop */}
+              <div className="relative z-[9998] flex flex-col h-full pointer-events-auto">
+                {/* Close button - top right, highest z-index */}
+                <button
+                  onClick={closeMenu}
+                  className="absolute top-4 right-4 z-[9999] p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px]"
+                  aria-label="Menüyü kapat"
+                >
+                  <X className="h-7 w-7" aria-hidden="true" />
+                </button>
                 <div className="flex-1 flex flex-col justify-center px-6 pt-16">
                   <nav className="space-y-1" aria-label="Mobil menü bağlantıları">
                     {navigation.map((item, i) => (
@@ -285,11 +327,10 @@ export function Header({ variant = 'dark' }: HeaderProps) {
                   </Link>
                 </div>
               </div>
-            </motion.div>,
-            document.body
-          )}
-        </AnimatePresence>
-      )}
+            </motion.div>
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 

@@ -85,8 +85,10 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        {/* Remove no-js class immediately for progressive enhancement */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.remove("no-js");' }} />
       </head>
-      <body className="min-h-screen flex flex-col relative">
+      <body className="min-h-screen flex flex-col relative no-js">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-ivory focus:text-forest focus:outline-none focus:ring-2 focus:ring-champagne"

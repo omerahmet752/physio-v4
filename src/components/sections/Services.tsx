@@ -125,7 +125,7 @@ export function Services() {
           data-reveal
           className="max-w-2xl mb-8 lg:mb-10"
         >
-          <div className="flex items-center gap-4 mb-5">
+          <div className="flex items-center gap-4 mb-4">
             <hr className="divider h-px bg-champagne" aria-hidden="true" />
             <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
               Çalışma Alanları

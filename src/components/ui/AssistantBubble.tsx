@@ -608,15 +608,14 @@ export function AssistantBubble() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col"
+            className="fixed bottom-20 left-4 z-[69] w-full max-w-xs lg:max-w-sm rounded-2xl shadow-strong border border-white/10 overflow-hidden flex flex-col surface-deep-forest"
             style={{
               maxHeight: keyboardOpen ? '85vh' : '70vh',
               minHeight: '400px',
-              backgroundColor: 'var(--color-deep-forest)',
             }}
           >
             {/* Header - Deep forest theme */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 z-10 flex-shrink-0" style={{ backgroundColor: 'var(--color-deep-forest)' }}>
+            <div className="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 z-10 flex-shrink-0 surface-deep-forest">
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-champagne/20 flex items-center justify-center flex-shrink-0">
                   <Zap className="h-5 w-5 text-champagne" aria-hidden="true" />
@@ -675,7 +674,7 @@ export function AssistantBubble() {
                       className={cn(
                         'max-w-[85%] px-4 py-3 rounded-2xl',
                         message.role === 'assistant'
-                          ? 'bg-white/5 text-ivory border border-white/10 rounded-bl-md'
+                          ? 'bg-white/10 text-ivory border border-white/20 rounded-bl-md'
                           : 'bg-champagne text-deep-forest rounded-br-md'
                       )}
                     >
@@ -700,7 +699,7 @@ export function AssistantBubble() {
                       )}
                     </div>
                     {message.role === 'user' && (
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center" aria-hidden="true">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center" aria-hidden="true">
                         <UserCheck className="h-4 w-4 text-champagne" aria-hidden="true" />
                       </div>
                     )}

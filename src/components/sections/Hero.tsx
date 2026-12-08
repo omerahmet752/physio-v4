@@ -162,7 +162,7 @@ export function Hero() {
             {/* Headline — Cormorant Garamond, large and editorial — balanced two lines */}
             <h1
               id="hero-heading"
-              className="font-display font-semibold leading-[1.05] tracking-tight text-white mb-6"
+              className="font-display font-semibold leading-[1.05] md:leading-[1.02] tracking-tight text-white mb-6"
               style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
             >
               <span data-mask-reveal className="block">Hareketinize Değer</span>
@@ -205,11 +205,11 @@ export function Hero() {
         <div
           ref={scrollIndicatorRef}
           data-scroll-indicator
-          className="relative z-10 mt-8 lg:mt-10 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
+          className="relative z-10 mt-16 lg:mt-20 flex flex-col items-center gap-2 text-sm text-white/80 text-center whitespace-nowrap"
           aria-hidden="true"
         >
-          <span className="text-base text-white text-center whitespace-nowrap">Keşfet</span>
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <span className="text-xs uppercase tracking-[0.15em] font-medium text-white/60">Keşfet</span>
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
               data-scroll-path
               strokeLinecap="round"

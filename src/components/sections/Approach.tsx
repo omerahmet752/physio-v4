@@ -1,27 +1,31 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { gsap, ScrollTrigger, prefersReducedMotion, createRevealFrom } from '@/lib/gsap';
 
-/** SSR-safe mobile detection: runs during first client render (after hydration), reads matchMedia synchronously. */
+/** SSR-safe mobile detection using useSyncExternalStore for consistent server/client rendering. */
 function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(() => {
+  // Subscribe to media query changes
+  const subscribe = (callback: () => void) => {
+    if (typeof window === 'undefined') return () => {};
+    const mql = window.matchMedia('(max-width: 1023px)');
+    mql.addEventListener('change', callback);
+    return () => mql.removeEventListener('change', callback);
+  };
+
+  // Get current snapshot (client only)
+  const getSnapshot = () => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(max-width: 1023px)').matches;
-  });
+  };
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mql = window.matchMedia('(max-width: 1023px)');
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener('change', handler);
-    return () => mql.removeEventListener('change', handler);
-  }, []);
+  // Get server snapshot (always false for SSR)
+  const getServerSnapshot = () => false;
 
-  return isMobile;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 const journeySteps = [
@@ -213,7 +217,7 @@ export function Approach() {
             } : {})}
             className="max-w-2xl mb-4"
           >
-            <div className="flex items-center gap-4 mb-5">
+            <div className="flex items-center gap-4 mb-4">
               <hr className="divider h-px bg-champagne" aria-hidden="true" />
               <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
                 Süreç
@@ -395,7 +399,7 @@ export function Approach() {
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="max-w-2xl mb-6 lg:mb-0"
             >
-              <div className="flex items-center gap-4 mb-5">
+              <div className="flex items-center gap-4 mb-4">
                 <hr className="divider h-px bg-champagne" aria-hidden="true" />
                 <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
                   Süreç

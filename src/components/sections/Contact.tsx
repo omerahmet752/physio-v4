@@ -105,16 +105,16 @@ export function Contact() {
           <div
             data-contact-header
             data-reveal
-            className="lg:col-span-5 lg:col-start-1 mb-10 lg:mb-0 text-left"
+            className="lg:col-span-5 lg:col-start-1 mb-10 lg:mb-0"
           >
             {/* Decorative line - in flow for consistent left alignment with address icon */}
             <hr className="divider h-px bg-champagne w-16 mb-5" aria-hidden="true" />
-            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5 text-left">
+            <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5">
               İletişim
             </span>
             <h2
               id="contact-heading"
-              className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02] text-left"
+              className="font-display font-semibold text-display-sm lg:text-display text-ivory leading-[1.02]"
               style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}
             >
               İletişime<br />
