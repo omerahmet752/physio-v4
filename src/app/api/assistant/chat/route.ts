@@ -31,7 +31,7 @@ function getNvidiaConfig() {
   return {
     apiKey: process.env.NVIDIA_API_KEY,
     baseUrl,
-    model: process.env.NVIDIA_MODEL || 'meta/llama-3.1-70b-instruct',
+    model: process.env.NVIDIA_MODEL || 'moonshotai/kimi-k3.1-pro',
     enabled: process.env.AI_ASSISTANT_ENABLED === 'true',
     skipValidation: false,
   };

@@ -27,33 +27,31 @@ interface HeaderProps {
 
 export function Header({ variant = 'dark' }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Body scroll lock - stable cleanup using ref to store original overflow
-  const originalOverflowRef = useRef<string>('');
+  const originalOverflowRef = useRef<string | null>(null);
   useEffect(() => {
     if (!isMounted) return;
 
     if (mobileMenuOpen) {
-      // Store original overflow only on first open
-      if (!originalOverflowRef.current) {
+      // Store original overflow only on very first open (null check, not empty string)
+      if (originalOverflowRef.current === null) {
         originalOverflowRef.current = document.body.style.overflow || '';
       }
       document.body.style.overflow = 'hidden';
     } else {
-      // Restore original overflow on close
-      document.body.style.overflow = originalOverflowRef.current;
-      originalOverflowRef.current = '';
+      // Restore original overflow on close (only if we stored a value)
+      if (originalOverflowRef.current !== null) {
+        document.body.style.overflow = originalOverflowRef.current;
+      }
+      // Do NOT clear the ref - keep it for potential re-opens
     }
 
     // Dispatch custom event for other components (like AssistantBubble) to react
@@ -107,19 +105,10 @@ export function Header({ variant = 'dark' }: HeaderProps) {
     };
   }, [mobileMenuOpen, closeMenu]);
 
-  // Gradient scrim styles using inline values (CSS variables not yet defined in globals.css)
-  // Transparent: subtle deep-forest gradient for text contrast on hero
-  // Scrolled: stronger deep-forest gradient with slight opacity for glassmorphism
-  const getScrimStyle = (isScrolled: boolean) => {
-    if (!isScrolled) {
-      // Very subtle - just enough for white text readability on hero images
-      return 'linear-gradient(180deg, rgba(20, 46, 39, 0.15) 0%, rgba(20, 46, 39, 0.05) 60%, transparent 100%)';
-    }
-    // Stronger gradient for scrolled state - maintains transparency but ensures contrast
-    return 'linear-gradient(180deg, rgba(20, 46, 39, 0.35) 0%, rgba(20, 46, 39, 0.2) 50%, rgba(20, 46, 39, 0.1) 100%)';
-  };
+  // Subtle gradient scrim for text contrast on hero - always the same, no scroll changes
+  const scrimStyle = 'linear-gradient(180deg, rgba(20, 46, 39, 0.15) 0%, rgba(20, 46, 39, 0.05) 60%, transparent 100%)';
 
-  // Text color based on variant and scroll state
+  // Text color based on variant (not scroll state)
   const brandColor = variant === 'light' ? 'text-deep-forest' : 'text-white';
   const navColor = variant === 'light' ? 'text-deep-forest hover:text-champagne' : 'text-white hover:text-champagne';
   const menuIconColor = variant === 'light' ? 'text-deep-forest' : 'text-white';
@@ -128,29 +117,20 @@ export function Header({ variant = 'dark' }: HeaderProps) {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-ease pt-safe-area-inset-top',
-          // Glassmorphism: always transparent with subtle blur, NO background color, NO heavy shadow
+          'fixed top-0 left-0 right-0 z-50 pt-safe-area-inset-top',
+          // Always transparent with subtle blur, NO background color, NO heavy shadow
           // Contrast is provided by the subtle scrim div behind the content
-          scrolled
-            ? 'backdrop-blur-xl border-b border-white/10'
-            : 'bg-transparent border-b border-transparent'
+          'bg-transparent border-b border-transparent backdrop-blur-sm'
         )}
       >
         {/* Subtle contrast layer — very light deep-forest gradient for readability */}
         <div
-          className="absolute inset-0 -z-10 transition-all duration-500"
-          style={{
-            background: getScrimStyle(scrolled),
-          }}
+          className="absolute inset-0 -z-10"
+          style={{ background: scrimStyle }}
           aria-hidden="true"
         />
         <nav className="container-custom" aria-label="Ana navigasyon">
-          <div
-            className={cn(
-              'flex items-center justify-between transition-all duration-500',
-              scrolled ? 'h-16 lg:h-[72px]' : 'h-20 lg:h-24'
-            )}
-          >
+          <div className='flex items-center justify-between h-20 lg:h-24'>
             {/* Typographic brand — managed by variant contrast */}
             <Link
               href="/"
@@ -159,7 +139,7 @@ export function Header({ variant = 'dark' }: HeaderProps) {
               <span
                 className={cn(
                   'font-display font-semibold leading-none tracking-tight transition-colors duration-500',
-                  scrolled ? 'text-lg lg:text-xl' : 'text-xl lg:text-2xl',
+                  'text-xl lg:text-2xl',
                   brandColor
                 )}
               >

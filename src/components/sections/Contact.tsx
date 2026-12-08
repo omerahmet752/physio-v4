@@ -105,10 +105,10 @@ export function Contact() {
           <div
             data-contact-header
             data-reveal
-            className="lg:col-span-5 lg:col-start-1 mb-10 lg:mb-0 text-left relative"
+            className="lg:col-span-5 lg:col-start-1 mb-10 lg:mb-0 text-left"
           >
-            {/* Decorative line - absolute, doesn't push content */}
-            <hr className="divider h-px bg-champagne absolute left-0 top-3 w-16" aria-hidden="true" />
+            {/* Decorative line - in flow for consistent left alignment with address icon */}
+            <hr className="divider h-px bg-champagne w-16 mb-5" aria-hidden="true" />
             <span className="text-xs uppercase tracking-[0.22em] text-champagne font-semibold block mb-5 text-left">
               İletişim
             </span>

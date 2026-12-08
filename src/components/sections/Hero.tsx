@@ -109,7 +109,7 @@ export function Hero() {
     <>
       <section
         id="hero"
-        className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex items-center justify-center w-full pt-16 lg:pt-20 overflow-hidden"
+        className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex flex-col items-center justify-center w-full pt-16 lg:pt-20 pb-8 lg:pb-10 overflow-hidden"
         aria-labelledby="hero-heading"
         ref={contentRef}
         style={{ maxWidth: '100vw' }}
@@ -148,8 +148,8 @@ export function Hero() {
         </div>
 
         {/* Content - centered vertically, below header */}
-        <div className="container-custom relative z-10 px-4 pb-12 lg:pb-16 w-full">
-          <div className="max-w-5xl mx-auto text-center">
+        <div className="container-custom relative z-10 px-4 w-full flex-1 flex flex-col items-center justify-center">
+          <div className="max-w-5xl mx-auto text-center w-full">
             {/* Eyebrow / Category label */}
             <span
               data-stagger
@@ -198,17 +198,14 @@ export function Hero() {
             <p data-stagger className="text-white/70 text-xs uppercase tracking-[0.15em] font-medium">
               Kanıta Dayalı Protokoller · Hasta Odaklı
             </p>
-
-            {/* Spacer to prevent scroll indicator overlap on mobile */}
-            <div className="h-16 lg:h-24" aria-hidden="true" />
           </div>
         </div>
 
-        {/* Scroll indicator - cinematic, perfectly centered and independent */}
+        {/* Scroll indicator - in flow, never overlaps content */}
         <div
           ref={scrollIndicatorRef}
           data-scroll-indicator
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
+          className="relative z-10 mt-8 lg:mt-10 flex flex-col items-center gap-1.5 text-base text-white text-center whitespace-nowrap"
           aria-hidden="true"
         >
           <span className="text-base text-white text-center whitespace-nowrap">Keşfet</span>
