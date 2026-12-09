@@ -17,3 +17,8 @@ export { Separator } from './Separator';
 export type { SeparatorProps } from './Separator';
 
 export { Reveal, Stagger } from './Reveal';
+
+export { NotificationProvider, useNotification, useToast } from './NotificationToast';
+export type { Toast, ToastType } from './NotificationToast';
+
+export { NotificationBell } from './NotificationBell';

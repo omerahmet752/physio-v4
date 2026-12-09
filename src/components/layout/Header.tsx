@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
+import { NotificationBell } from '@/components/ui';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
@@ -209,7 +210,8 @@ export function Header({ variant = 'dark' }: HeaderProps) {
             </div>
 
             {/* Right CTA — Champagne button with DEEP FOREST text (not white) */}
-            <div className="hidden lg:flex lg:items-center">
+            <div className="hidden lg:flex lg:items-center lg:gap-3">
+              <NotificationBell />
               <Link
                 href="/randevu"
                 className={cn(

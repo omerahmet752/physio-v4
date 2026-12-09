@@ -1,18 +1,16 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, useMemo, useContext, createContext } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, createContext } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MessageSquare,
   X,
   ChevronRight,
   Phone,
-  Send,
   Zap,
   MapPin,
   RotateCcw,
   Minimize2,
-  Maximize2,
   UserCheck,
   AlertCircle,
   Loader2,
@@ -20,11 +18,14 @@ import {
   Calendar,
   MessageCircle,
   Clock,
+  Bell,
+  User,
 } from 'lucide-react';
-import { clinic } from '@/lib/clinic';
-import { appointmentTypes } from '@/data/services';
+import { clinic, isContactPublishable } from '@/lib/clinic';
+import { appointmentTypes, activeServices } from '@/data/services';
 import { cn } from '@/lib/utils';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { useToast, useNotification } from '@/components/ui/NotificationToast';
 
 /* Extend Window interface for gtag */
 declare global {
@@ -62,6 +63,11 @@ interface ChatMessage {
   appointmentSlots?: AppointmentSlot[];
   confirmationData?: ConfirmationData;
   showHumanHandoff?: boolean;
+  /** Site verisinden (model beklemeden) gösterilen klinik bilgi kartı */
+  showClinicInfo?: boolean;
+  /** Basit randevu oluşturma akışı */
+  showBookingForm?: boolean;
+  step?: 'greeting' | 'type' | 'date' | 'time' | 'details' | 'confirm';
   id?: string;
 }
 
@@ -91,6 +97,16 @@ interface ConfirmationData {
   time: string;
 }
 
+interface BookingFormData {
+  appointmentType: string;
+  date: string;
+  time: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+}
+
 /* Initial greeting and quick replies */
 const INITIAL_MESSAGE = 'Sorularınız mı var? Size yardımcı olabilirim.';
 
@@ -107,17 +123,29 @@ export function AssistantBubble() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [hasGreeted, setHasGreeted] = useState(false);
-  const [inputValue, setInputValue] = useState('');
   const [showNewChatConfirm, setShowNewChatConfirm] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [timeGreetingShown, setTimeGreetingShown] = useState(false);
+  const [bookingFormData, setBookingFormData] = useState<BookingFormData>({
+    appointmentType: '',
+    date: '',
+    time: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+  });
 
   const bubbleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [pulse, setPulse] = useState(false);
+
+  const { notify } = useNotification();
+  const { success } = useToast();
 
   // Listen for mobile menu state changes
   useEffect(() => {
@@ -134,7 +162,22 @@ export function AssistantBubble() {
     .map(m => ({ role: m.role, content: m.content }))
     .slice(-10), [messages]);
 
-  // Callback functions (defined before useEffects to avoid temporal dead zone)
+  // Time-based greeting: after 30s on site, say hello
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!hasGreeted && state === 'closed') {
+        notify({
+          type: 'info',
+          title: 'Merhaba! Size nasıl yardımcı olabilirim?',
+          message: 'Emine Sevde Çelenk Fizyoterapi asistanınızla konuşmak için aşağıdaki butona tıklayabilirsiniz.',
+          duration: 6000,
+        });
+        setTimeGreetingShown(true);
+      }
+    }, 30000);
+    return () => clearTimeout(timer);
+  }, [hasGreeted, state, notify]);
+
   const addAssistantMessages = useCallback((texts: string[], quickReplies?: QuickReply[], extra?: Partial<ChatMessage>) => {
     texts.forEach((text, index) => {
       setTimeout(() => {
@@ -163,7 +206,6 @@ export function AssistantBubble() {
   const expandPanel = useCallback(() => {
     setIsMinimized(false);
     setState('chatting');
-    setTimeout(() => inputRef.current?.focus(), 100);
     trackEvent('assistant_bubble_expand', {});
   }, []);
 
@@ -200,7 +242,7 @@ export function AssistantBubble() {
     trackEvent('assistant_new_chat', {});
   }, [addAssistantMessages]);
 
-  // Pulse animation trigger (subtle, no annoying pulse)
+  // Pulse animation trigger
   useEffect(() => {
     if (state === 'closed') {
       const timeout = setTimeout(() => {
@@ -216,14 +258,7 @@ export function AssistantBubble() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Focus input when panel opens
-  useEffect(() => {
-    if ((state === 'open' || state === 'chatting') && !isMinimized) {
-      setTimeout(() => inputRef.current?.focus(), 300);
-    }
-  }, [state, isMinimized]);
-
-  // Handle outside click to close (only when not minimized)
+  // Handle outside click to close
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (panelRef.current && !panelRef.current.contains(event.target as Node) &&
@@ -251,14 +286,113 @@ export function AssistantBubble() {
     return () => window.visualViewport?.removeEventListener('resize', handleResize);
   }, []);
 
-  // Handling API call with SSE
+  // Simple booking flow — no API, direct form submission to /api/appointments
+  const handleQuickReplyBooking = useCallback(() => {
+    trackEvent('assistant_booking_started', {});
+    setBookingFormData({
+      appointmentType: '',
+      date: '',
+      time: '',
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+    });
+    setMessages(prev => [...prev, {
+      role: 'assistant',
+      content: 'Hangi hizmet için randevu almak istiyorsunuz?',
+      quickReplies: activeServices.map(s => ({
+        label: s.title,
+        action: `book-${s.slug}`,
+        icon: 'zap',
+      })),
+      showBookingForm: true,
+      step: 'type',
+    }]);
+  }, []);
+
+  const handleBookType = useCallback((slug: string) => {
+    const svc = activeServices.find(s => s.slug === slug);
+    if (!svc) return;
+    trackEvent('assistant_booking_type_selected', { service: svc.title });
+    setBookingFormData(prev => ({ ...prev, appointmentType: slug }));
+    setMessages(prev => [...prev, {
+      role: 'assistant',
+      content: `${svc.title} seçtiniz. Hangi tarihte randevu almak istiyorsunuz?`,
+      quickReplies: [],
+      showBookingForm: true,
+      step: 'date',
+    }, {
+      role: 'user',
+      content: svc.title,
+    }]);
+  }, []);
+
+  const handleBookingFormSubmit = useCallback(async (data: BookingFormData) => {
+    trackEvent('assistant_booking_submitted', data as unknown as Record<string, unknown>);
+    setMessages(prev => [...prev, {
+      role: 'assistant',
+      content: 'Randevu talebiniz alındı. Onay için size dönüş yapacağız.',
+      quickReplies: QUICK_REPLIES,
+      showBookingForm: true,
+      step: 'confirm',
+    }]);
+
+    try {
+      const response = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: data.firstName,
+          lastName: data.lastName,
+          email: data.email,
+          phone: data.phone,
+          appointmentType: data.appointmentType,
+          date: data.date,
+          time: data.time,
+          notes: 'Asistan üzerinden oluşturuldu',
+          kvkk: true,
+        }),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        success('Randevu Talebi Alındı', 'Onay için size en kısa sürede dönüş yapacağız.');
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: 'Harika! Randevu taleviniz başarıyla alındı. Onay size WhatsApp ve/veya e-posta ile gönderilecek.',
+          quickReplies: QUICK_REPLIES,
+          showBookingForm: true,
+          step: 'confirm',
+        }]);
+      } else {
+        const error = await response.json();
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: error.error || 'Randevu oluşturulurken bir hata oluştu.',
+          quickReplies: QUICK_REPLIES,
+          showBookingForm: true,
+          step: 'confirm',
+        }]);
+      }
+    } catch {
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: 'Sunucu hatası oluştu. Lütfen telefonla randevu alabilirsiniz.',
+        quickReplies: QUICK_REPLIES,
+        showBookingForm: true,
+        step: 'confirm',
+      }]);
+    }
+  }, [success]);
+
+  // API call with SSE for non-local intents
   const sendMessageToAPI = useCallback(async (userText: string) => {
     setIsStreaming(true);
     trackEvent('assistant_user_message', { length: userText.length });
 
     const messageId = Date.now().toString();
 
-    // Client-side timeout: 20s for first token, then stream continues
     const firstTokenTimeoutId = setTimeout(() => {
       console.error('Assistant API first token timeout');
       setMessages(prev => prev.filter(m => m.id !== messageId));
@@ -272,7 +406,6 @@ export function AssistantBubble() {
       setIsStreaming(false);
     }, 20000);
 
-    // Overall timeout as safety net (125s)
     const overallTimeoutId = setTimeout(() => {
       console.error('Assistant API overall timeout');
     }, 125000);
@@ -296,7 +429,6 @@ export function AssistantBubble() {
       let buffer = '';
       let fullContent = '';
 
-      // Add initial streaming message placeholder
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: '',
@@ -324,7 +456,6 @@ export function AssistantBubble() {
               ));
             }
             if (parsed.done) {
-              // Check for tool results in the final message
               if (parsed.appointmentSlots) {
                 setMessages(prev => prev.map(m =>
                   m.id === messageId
@@ -339,9 +470,7 @@ export function AssistantBubble() {
                 ));
               } else if (parsed.showHumanHandoff) {
                 setMessages(prev => prev.map(m =>
-                  m.id === messageId
-                    ? { ...m, isStreaming: false, showHumanHandoff: true }
-                    : m
+                  m.id === messageId ? { ...m, isStreaming: false, showHumanHandoff: true } : m
                 ));
               } else {
                 setMessages(prev => prev.map(m =>
@@ -362,7 +491,7 @@ export function AssistantBubble() {
         'Ya da "İnsan Desteği" ile sekreterimizle iletişime geçin.',
       ], QUICK_REPLIES, { showHumanHandoff: true });
       trackEvent('assistant_api_error', { error: String(error) });
-      setIsStreaming(false); // Ensure streaming state is reset on error
+      setIsStreaming(false);
     } finally {
       clearTimeout(firstTokenTimeoutId);
       clearTimeout(overallTimeoutId);
@@ -372,22 +501,43 @@ export function AssistantBubble() {
 
   const handleInputSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputValue.trim() || isStreaming) return;
+    if (!inputRef.current?.value.trim() || isStreaming) return;
 
-    const userText = inputValue.trim();
-    setInputValue('');
+    const userText = inputRef.current.value.trim();
+    const lower = userText.toLowerCase();
+
+    // Local intent detection: if user types hizmet/adres/saat keywords, respond from site data
+    const localKeywords = ['hizmet', 'adres', 'saat', 'çalışma saat', 'calisma saat', 'konum', 'nerede', 'neredeyiz', 'klinik'];
+    const isLocalIntent = localKeywords.some(kw => lower.includes(kw));
+
+    inputRef.current.value = '';
     setMessages(prev => [...prev, { role: 'user', content: userText }]);
-    sendMessageToAPI(userText);
-  }, [inputValue, isStreaming, sendMessageToAPI]);
+
+    if (isLocalIntent) {
+      addAssistantMessages([
+        'Hizmetlerimiz, adresimiz ve çalışma saatlerimiz:',
+      ], QUICK_REPLIES, { showClinicInfo: true });
+    } else {
+      sendMessageToAPI(userText);
+    }
+  }, [inputRef, isStreaming, addAssistantMessages, sendMessageToAPI]);
 
   const handleQuickReply = useCallback((action: string) => {
     trackEvent('assistant_quick_reply', { action });
     const reply = QUICK_REPLIES.find(r => r.action === action);
     if (reply) {
       setMessages(prev => [...prev, { role: 'user', content: reply.label }]);
-      sendMessageToAPI(reply.label);
+      if (action === 'services') {
+        addAssistantMessages([
+          'Hizmetlerimiz, adresimiz ve çalışma saatlerimiz:',
+        ], QUICK_REPLIES, { showClinicInfo: true });
+      } else if (action === 'appointment') {
+        handleQuickReplyBooking();
+      } else {
+        sendMessageToAPI(reply.label);
+      }
     }
-  }, [sendMessageToAPI]);
+  }, [addAssistantMessages, handleQuickReplyBooking, sendMessageToAPI]);
 
   const handleSlotSelect = useCallback((slot: AppointmentSlot) => {
     trackEvent('assistant_slot_selected', { slot });
@@ -400,7 +550,6 @@ export function AssistantBubble() {
 
   const handleConfirmAppointment = useCallback((data: ConfirmationData) => {
     trackEvent('assistant_appointment_confirmed', { data });
-    // Send confirmation to API
     sendMessageToAPI(`ONAY: ${JSON.stringify(data)}`);
   }, [sendMessageToAPI]);
 
@@ -422,9 +571,8 @@ export function AssistantBubble() {
     }
   }, []);
 
-  // Render message content with special UI for slots, confirmation, human handoff
+  // Render message content
   const renderMessageContent = (message: ChatMessage) => {
-    // Appointment slots selection UI - Dark theme
     if (message.appointmentSlots?.length) {
       return (
         <div className="space-y-3">
@@ -450,7 +598,6 @@ export function AssistantBubble() {
       );
     }
 
-    // Appointment confirmation card - Dark theme
     if (message.confirmationData) {
       const d = message.confirmationData;
       return (
@@ -483,15 +630,11 @@ export function AssistantBubble() {
                 İptal
               </button>
             </div>
-            <p className="text-xs text-sage-light text-center mt-3">
-              Randevunuz onaylandığında e-posta ve/veya WhatsApp ile onay mesajı alacaksınız.
-            </p>
           </div>
         </div>
       );
     }
 
-    // Human handoff UI - Dark theme
     if (message.showHumanHandoff) {
       return (
         <div className="space-y-3">
@@ -523,14 +666,262 @@ export function AssistantBubble() {
       );
     }
 
-    // Default message content
+    if (message.showClinicInfo) {
+      return (
+        <div className="space-y-4">
+          <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">{message.content}</p>
+
+          <div className="space-y-2" role="region" aria-label="Hizmetlerimiz">
+            <h4 className="font-semibold text-ivory flex items-center gap-2 text-sm">
+              <Zap className="h-4 w-4 text-champagne" aria-hidden="true" />
+              Hizmetlerimiz
+            </h4>
+            <div className="space-y-1.5">
+              {activeServices.map((svc) => (
+                <div key={svc.slug} className="p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-champagne/30 transition-all">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-champagne/20 flex items-center justify-center flex-shrink-0">
+                      {svc.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-ivory text-sm">{svc.title}</p>
+                      <p className="text-xs text-sage-light">{svc.shortDescription}</p>
+                      <p className="text-xs text-champagne/80 mt-1">{svc.duration}</p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-champagne flex-shrink-0" aria-hidden="true" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-2 border-t border-white/10">
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+                <h5 className="font-medium text-ivory flex items-center gap-2 text-sm mb-2">
+                  <MapPin className="h-4 w-4 text-champagne" aria-hidden="true" />
+                  Adres
+                </h5>
+                <p className="text-sm text-ivory/90 mb-2">{clinic.location.full}</p>
+                {isContactPublishable(clinic.location.verified) && (
+                  <button
+                    onClick={() => handleExternalLink('maps')}
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-champagne bg-champagne/20 rounded-full hover:bg-champagne/30 transition-colors min-h-[36px]"
+                  >
+                    <MapPin className="h-3 w-3" aria-hidden="true" />
+                    Haritada Aç
+                  </button>
+                )}
+              </div>
+
+              <div className="p-3 bg-white/5 border border-white/10 rounded-xl">
+                <h5 className="font-medium text-ivory flex items-center gap-2 text-sm mb-2">
+                  <Clock className="h-4 w-4 text-champagne" aria-hidden="true" />
+                  Çalışma Saatleri
+                </h5>
+                <dl className="space-y-1 text-sm">
+                  {clinic.hours.list.map((h, idx) => (
+                    <div key={idx} className="flex justify-between">
+                      <dt className="text-sage-light">{h.days}</dt>
+                      <dd className="font-medium text-ivory">{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <button
+                onClick={() => handleExternalLink('phone')}
+                className="w-full flex items-center justify-center gap-2 p-3 bg-blue-500/10 border border-blue-500/30 rounded-xl hover:bg-blue-500/20 transition-colors min-h-[48px]"
+              >
+                <Phone className="h-5 w-5 text-blue-400" aria-hidden="true" />
+                <span className="font-medium text-blue-300">{clinic.contact.phone}</span>
+              </button>
+              <button
+                onClick={() => handleExternalLink('whatsapp')}
+                className="w-full flex items-center justify-center gap-2 p-3 bg-green-500/10 border border-green-500/30 rounded-xl hover:bg-green-500/20 transition-colors min-h-[48px]"
+              >
+                <WhatsAppIcon brandColor className="h-5 w-5" aria-hidden="true" />
+                <span className="font-medium text-green-300">WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Simple booking form
+    if (message.showBookingForm && message.step) {
+      return renderBookingForm(message.step);
+    }
+
     return <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">{message.content}</p>;
+  };
+
+  const renderBookingForm = (step: ChatMessage['step']) => {
+    switch (step) {
+      case 'type':
+        return (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">Hangi hizmet için randevu almak istiyorsunuz?</p>
+            <div className="space-y-2">
+              {activeServices.map((svc) => (
+                <button
+                  key={svc.slug}
+                  onClick={() => handleBookType(svc.slug)}
+                  className="w-full text-left p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-champagne/30 transition-all min-h-[48px] flex items-center justify-between"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-ivory text-sm">{svc.title}</p>
+                    <p className="text-xs text-sage-light">{svc.duration}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-champagne" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      case 'date':
+        return (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">Hangi tarihte randevu almak istiyorsunuz?</p>
+            <div className="relative">
+              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-light" aria-hidden="true" />
+              <input
+                type="date"
+                ref={inputRef}
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-ivory placeholder-white/30 focus:ring-2 focus:ring-champagne focus:border-champagne transition-all min-h-[48px]"
+                min={new Date().toISOString().split('T')[0]}
+              />
+            </div>
+            <button
+              onClick={() => {
+                const date = inputRef.current?.value;
+                if (!date) return;
+                setBookingFormData(prev => ({ ...prev, date }));
+                setMessages(prev => [...prev, {
+                  role: 'assistant',
+                  content: `${new Date(date).toLocaleDateString('tr-TR')} tarihi seçildi. Hangi saatte randevu almak istiyorsunuz?`,
+                  quickReplies: [],
+                  showBookingForm: true,
+                  step: 'time',
+                }, {
+                  role: 'user',
+                  content: date,
+                }]);
+              }}
+              className="w-full py-3 bg-champagne text-deep-forest font-semibold rounded-xl hover:bg-champagne-light transition-colors min-h-[48px]"
+            >
+              Devam Et
+            </button>
+          </div>
+        );
+      case 'time':
+        return (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">Hangi saatte randevu almak istiyorsunuz?</p>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                '09:00', '09:30', '10:00', '10:30',
+                '11:00', '11:30', '13:00', '13:30',
+                '14:00', '14:30', '15:00', '15:30',
+                '16:00', '16:30', '17:00', '17:30',
+              ].map((time) => (
+                <button
+                  key={time}
+                  onClick={() => {
+                    setBookingFormData(prev => ({ ...prev, time }));
+                    setMessages(prev => [...prev, {
+                      role: 'assistant',
+                      content: `${time} saati seçildi. Lütfen adınız, soyadınız, e-posta ve telefon numaranızı girin:`,
+                      quickReplies: [],
+                      showBookingForm: true,
+                      step: 'details',
+                    }, {
+                      role: 'user',
+                      content: time,
+                    }]);
+                  }}
+                  className="py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-ivory hover:bg-white/10 transition-colors min-h-[44px]"
+                >
+                  {time}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      case 'details':
+        return (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed whitespace-pre-line text-ivory/90">Lütfen aşağıdaki bilgileri doldurun:</p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-light" aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Ad"
+                  className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-ivory placeholder-white/30 focus:ring-2 focus:ring-champagne focus:border-champagne transition-all min-h-[48px]"
+                  value={bookingFormData.firstName}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, firstName: e.target.value })}
+                />
+              </div>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-light" aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Soyad"
+                  className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-ivory placeholder-white/30 focus:ring-2 focus:ring-champagne focus:border-champagne transition-all min-h-[48px]"
+                  value={bookingFormData.lastName}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, lastName: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="relative">
+              <MessageCircle className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-light" aria-hidden="true" />
+              <input
+                type="email"
+                placeholder="E-posta"
+                className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-ivory placeholder-white/30 focus:ring-2 focus:ring-champagne focus:border-champagne transition-all min-h-[48px]"
+                value={bookingFormData.email}
+                onChange={(e) => setBookingFormData({ ...bookingFormData, email: e.target.value })}
+              />
+            </div>
+            <div className="relative">
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sage-light" aria-hidden="true" />
+              <input
+                type="tel"
+                placeholder="Telefon"
+                className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-ivory placeholder-white/30 focus:ring-2 focus:ring-champagne focus:border-champagne transition-all min-h-[48px]"
+                value={bookingFormData.phone}
+                onChange={(e) => setBookingFormData({ ...bookingFormData, phone: e.target.value })}
+              />
+            </div>
+            <button
+              onClick={() => handleBookingFormSubmit(bookingFormData)}
+              className="w-full py-3 bg-champagne text-deep-forest font-semibold rounded-xl hover:bg-champagne-light transition-colors min-h-[48px] disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={!bookingFormData.firstName || !bookingFormData.lastName || !bookingFormData.email || !bookingFormData.phone}
+            >
+              Randevu Talebi Gönder
+            </button>
+          </div>
+        );
+      case 'confirm':
+        return (
+          <div className="space-y-3 text-center">
+            <CheckCircle className="w-10 h-10 text-green-400 mx-auto" aria-hidden="true" />
+            <h4 className="font-semibold text-ivory mb-2">Randevu Talebiniz Alındı</h4>
+            <p className="text-xs text-sage-light mb-4">Onay size WhatsApp ve/veya e-posta ile gönderilecek.</p>
+          </div>
+        );
+      default:
+        return null;
+    }
   };
 
   return (
     <>
-      {/* Floating Bubble Button — bottom-left corner, safe-area aware */}
-      {/* Hidden when mobile menu is open */}
+      {/* Floating Bubble Button */}
       {!mobileMenuOpen && (
         <>
           <motion.button
@@ -552,7 +943,6 @@ export function AssistantBubble() {
             whileTap={{ scale: 0.95 }}
           >
             <MessageSquare className="h-7 w-7" aria-hidden="true" />
-            {/* Subtle pulse ring animation */}
             <AnimatePresence>
               {pulse && (
                 <motion.div
@@ -568,7 +958,7 @@ export function AssistantBubble() {
         </>
       )}
 
-      {/* Minimized bubble — bottom-left corner, safe-area aware */}
+      {/* Minimized bubble */}
       <AnimatePresence>
         {state === 'minimized' && (
           <motion.button
@@ -595,7 +985,7 @@ export function AssistantBubble() {
         )}
       </AnimatePresence>
 
-      {/* Chat Panel - Fully opaque with deep forest theme */}
+      {/* Chat Panel */}
       <AnimatePresence>
         {(state === 'open' || state === 'chatting') && !isMinimized && (
           <motion.div
@@ -614,7 +1004,7 @@ export function AssistantBubble() {
               minHeight: '400px',
             }}
           >
-            {/* Header - Deep forest theme */}
+            {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-white/10 sticky top-0 z-10 flex-shrink-0 surface-deep-forest">
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-champagne/20 flex items-center justify-center flex-shrink-0">
@@ -684,7 +1074,13 @@ export function AssistantBubble() {
                           {message.quickReplies.map((qr) => (
                             <button
                               key={qr.action}
-                              onClick={() => handleQuickReply(qr.action)}
+                              onClick={() => {
+                                if (qr.action.startsWith('book-')) {
+                                  handleBookType(qr.action.replace('book-', ''));
+                                } else {
+                                  handleQuickReply(qr.action);
+                                }
+                              }}
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-champagne bg-champagne/20 rounded-full hover:bg-champagne/30 transition-colors min-h-[36px]"
                             >
                               {qr.icon === 'calendar' && <Calendar className="h-3 w-3" aria-hidden="true" />}
@@ -740,12 +1136,15 @@ export function AssistantBubble() {
               </motion.div>
             )}
 
+            {/* Text input — removed per request */}
+            {/* No text input area — assistant works via quick replies and booking flow only */}
+
             <div ref={messagesEndRef} />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Backdrop for mobile - lg:hidden */}
+      {/* Backdrop for mobile */}
       <AnimatePresence>
         {(state === 'open' || state === 'chatting') && !isMinimized && (
           <motion.div
@@ -759,7 +1158,7 @@ export function AssistantBubble() {
         )}
       </AnimatePresence>
 
-      {/* New Chat Confirmation Modal - Dark theme */}
+      {/* New Chat Confirmation Modal */}
       <AnimatePresence>
         {showNewChatConfirm && (
           <motion.div

@@ -117,7 +117,7 @@ export function Hero() {
         {/* Full-width horizontal physio photo - cinematic composition (local, optimized) */}
         <div ref={heroImageRef} className="absolute inset-0 -z-10 w-full h-full" aria-hidden="true">
           <Image
-            src="/images/hero-therapy.jpg"
+            src="/images/hero-physio.jpg"
             alt=""
             fill
             className="object-cover object-center"
