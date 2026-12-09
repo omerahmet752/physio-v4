@@ -81,7 +81,7 @@ export default function BlogPage() {
                 >
                   <Link href={`/blog/${post.slug}`} className="block">
                     {/* Use correct aspect ratio per image: fizyoterapi-nedir is portrait (2:3), others landscape (16:9) */}
-                    <div className={`relative overflow-hidden bg-sage-dark ${post.slug === 'fizyoterapi-nedir' ? 'aspect-[2/3]' : 'aspect-video'}`}>
+                    <div className={`relative overflow-hidden bg-sage-dark ${post.slug === 'fizyoterapi-nedir' ? 'aspect-[3/2]' : 'aspect-[3/2]'}`}>
                       {post.image ? (
                         <Image
                           src={post.image}

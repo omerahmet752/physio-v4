@@ -109,7 +109,7 @@ export function Hero() {
     <>
       <section
         id="hero"
-        className="relative min-h-[40svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex flex-col items-center justify-center w-full pt-16 lg:pt-20 pb-8 lg:pb-10 overflow-hidden"
+        className="relative min-h-[50svh] md:min-h-[50svh] lg:min-h-[60svh] xl:min-h-[70svh] flex flex-col items-center justify-center w-full pt-16 lg:pt-20 pb-8 lg:pb-10 overflow-hidden"
         aria-labelledby="hero-heading"
         ref={contentRef}
         style={{ maxWidth: '100vw' }}

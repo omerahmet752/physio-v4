@@ -226,7 +226,7 @@ export function Header({ variant = 'dark' }: HeaderProps) {
             {/* Mobile toggle */}
             <button
               ref={menuButtonRef}
-              className="lg:hidden flex items-center justify-center w-12 h-12 -mr-2 transition-colors min-w-[44px] min-h-[44px]"
+              className="lg:hidden flex items-center justify-center w-12 h-12 transition-colors min-w-[44px] min-h-[44px]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
