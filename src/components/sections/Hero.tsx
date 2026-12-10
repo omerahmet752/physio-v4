@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, ScrollTrigger } from '@/lib/gsap';
+import { HeroCanvas } from '@/components/ui/HeroCanvas';
 
 /**
  * Progressive enhancement: content hidden by default, revealed by GSAP on mount.
@@ -12,7 +12,6 @@ import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, Scroll
  */
 
 export function Hero() {
-  const heroImageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
 
@@ -20,18 +19,6 @@ export function Hero() {
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      // 1. CINEMATIC CAMERA MOVEMENT — subtle zoom + pan on hero image (20s loop) — DESKTOP ONLY
-      if (isDesktopOrTablet() && heroImageRef.current) {
-        gsap.to(heroImageRef.current, {
-          scale: 1.06,
-          xPercent: -1.5,
-          yPercent: -1,
-          duration: 20,
-          ease: 'none',
-          repeat: -1,
-          yoyo: true,
-        });
-      }
 
       // 2. MASK REVEAL for headline — split lines (GSAP fromTo with immediateRender: true — CSS handles initial hidden state)
       const headlineLines = contentRef.current?.querySelectorAll('[data-mask-reveal]');
@@ -114,38 +101,29 @@ export function Hero() {
         ref={contentRef}
         style={{ maxWidth: '100vw' }}
       >
-        {/* Full-width horizontal physio photo - cinematic composition (local, optimized) */}
-        <div ref={heroImageRef} className="absolute inset-0 -z-10 w-full h-full" aria-hidden="true">
-          <Image
-            src="/images/hero-physio.jpg"
-            alt=""
-            fill
-            className="object-cover object-center"
-            priority
-            sizes="100vw"
-          />
+        {/* Full-screen WebGL background animation — cinematic organic 3D forms */}
+        <HeroCanvas />
 
-          {/* Enhanced gradient overlay for text readability - stronger, natural transition */}
-          <div
-            className="absolute inset-0"
-            style={{ background: 'var(--color-gradient-hero-overlay)' }}
-            aria-hidden="true"
-          />
+        {/* Enhanced gradient overlay for text readability - stronger, natural transition */}
+        <div
+          className="absolute inset-0 -z-10"
+          style={{ background: 'var(--color-gradient-hero-overlay)' }}
+          aria-hidden="true"
+        />
 
-          {/* Subtle vignette for depth */}
-          <div
-            className="absolute inset-0"
-            style={{ background: 'var(--color-gradient-hero-vignette)' }}
-            aria-hidden="true"
-          />
+        {/* Subtle vignette for depth */}
+        <div
+          className="absolute inset-0 -z-10"
+          style={{ background: 'var(--color-gradient-hero-vignette)' }}
+          aria-hidden="true"
+        />
 
-          {/* Subtle noise texture overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.015]"
-            style={{ backgroundImage: 'var(--color-gradient-hero-noise)' }}
-            aria-hidden="true"
-          />
-        </div>
+        {/* Subtle noise texture overlay */}
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.015]"
+          style={{ backgroundImage: 'var(--color-gradient-hero-noise)' }}
+          aria-hidden="true"
+        />
 
         {/* Content - centered vertically, below header */}
         <div className="container-custom relative z-10 px-4 w-full flex-1 flex flex-col items-center justify-center">

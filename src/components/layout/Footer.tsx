@@ -34,6 +34,7 @@ const socialIcons: Record<string, React.ComponentType<LucideProps>> = {
   Facebook,
   Instagram,
   Twitter,
+  LinkedIn: Linkedin,
   Linkedin,
 };
 
@@ -203,6 +204,16 @@ export function Footer() {
               </Link>
               <Link href="/cerez-politikasi" className="text-ivory/70 hover:text-champagne transition-colors text-sm whitespace-nowrap">
                 Çerez Politikası
+              </Link>
+              <Link
+                href="https://www.linkedin.com/company/plentytech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ivory/70 hover:text-champagne transition-colors text-sm whitespace-nowrap flex items-center gap-1"
+                aria-label="PlentyTech - Web geliştirme"
+              >
+                <span className="font-semibold text-champagne">PlentyTech</span>
+                tarafından geliştirildi
               </Link>
             </div>
           </div>

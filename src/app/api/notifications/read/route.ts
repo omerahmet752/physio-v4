@@ -19,9 +19,9 @@ export async function PATCH(request: NextRequest) {
       await prisma.notification.updateMany({
         where: {
           userId: session.user.id,
-          read: false,
+          isRead: false,
         },
-        data: { read: true },
+        data: { isRead: true },
       });
       return NextResponse.json({ success: true });
     }
@@ -35,7 +35,7 @@ export async function PATCH(request: NextRequest) {
         id: { in: notificationIds },
         userId: session.user.id,
       },
-      data: { read: true },
+      data: { isRead: true },
     });
 
     return NextResponse.json({ success: true });

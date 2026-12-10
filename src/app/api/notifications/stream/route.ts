@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
                     title: notification.title,
                     message: notification.message,
                     timestamp: notification.createdAt.getTime(),
-                    read: notification.read,
+                    read: notification.isRead,
                     data: notification.data,
                   }
                 })}\n\n`

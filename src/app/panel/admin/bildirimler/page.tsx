@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { formatDate } from '@/lib/utils';
 import { Bell, Check, CheckCircle, Clock, Filter, X, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
+import { SendNotificationClientWrapper } from '@/components/admin/SendNotificationClientWrapper';
 
 export const metadata: Metadata = {
   title: 'Bildirimler - Yönetim Paneli',
@@ -82,11 +83,16 @@ export default async function BildirimlerPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display font-semibold text-h1 text-deep-forest" style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
-          Bildirimler
-        </h1>
-        <p className="text-text-muted mt-1">Sistem bildirimleri ve uyarıları</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="font-display font-semibold text-h1 text-deep-forest" style={{ fontFeatureSettings: '"liga" 1, "calt" 1' }}>
+            Bildirimler
+          </h1>
+          <p className="text-text-muted mt-1">Sistem bildirimleri ve uyarıları</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <SendNotificationClientWrapper />
+        </div>
       </div>
 
       {/* Filters */}

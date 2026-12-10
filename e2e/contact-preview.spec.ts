@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PREVIEW_URL = 'https://physio-v2-286yrbm3s-sanala.vercel.app';
+const PREVIEW_URL = process.env.PREVIEW_URL || 'https://physio-v2-286yrbm3s-sanala.vercel.app';
 
 const MOBILE_VIEWPORTS = [
   { width: 320, height: 568, name: '320px' },
@@ -30,8 +30,8 @@ test.describe('Contact Page Visual Diagnostic - Preview', () => {
         fullPage: true,
       });
 
-      // Check computed styles for contact cards
-      const contactCards = page.locator('.surface-ivory.border.border-border.rounded-2xl');
+      // Check computed styles for contact cards (surface-sage-dark with border-white/10)
+      const contactCards = page.locator('.surface-sage-dark.border.border-white\\/10.rounded-xl');
       const cardCount = await contactCards.count();
 
       console.log(`\n=== ${viewport.name} - Contact Cards Found: ${cardCount} ===`);

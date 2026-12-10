@@ -21,4 +21,9 @@ export { Reveal, Stagger } from './Reveal';
 export { NotificationProvider, useNotification, useToast } from './NotificationToast';
 export type { Toast, ToastType } from './NotificationToast';
 
+export { NotificationProvider as NotificationBellProvider, useNotifications } from './NotificationContext';
+export type { Notification } from './NotificationContext';
+
 export { NotificationBell } from './NotificationBell';
+export { NotificationPermission, useNotificationPermission } from './NotificationPermission';
+export type { PermissionState } from './NotificationPermission';

@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     };
 
     if (unreadOnly) {
-      where.read = false;
+      where.isRead = false;
     }
 
     const [notifications, unreadCount] = await Promise.all([
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
       prisma.notification.count({
         where: {
           userId: session.user.id,
-          read: false,
+          isRead: false,
         },
       }),
     ]);
@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
         title: n.title,
         message: n.message,
         timestamp: n.createdAt.getTime(),
-        read: n.read,
+        read: n.isRead,
         data: n.data,
       })),
       unreadCount,

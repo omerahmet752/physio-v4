@@ -1,49 +1,60 @@
 # Responsive Audit Report
 
-Generated: 2026-12-07T18:24:04.795Z
+Generated: 2026-12-09T18:32:28.663Z
 
 ## home
 
-### 320px - ❌ Image scaling issues (5 images)
+### 320px - ❌ Image scaling issues (5 images), ❌ Navigation issues (1)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (320x592.5625)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (320x740.359375)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (272x204)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (272x204)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (272x204)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (272x204)
 
-### 375px - ❌ Image scaling issues (5 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 375px - ❌ Image scaling issues (5 images), ❌ Navigation issues (1)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (375x545.21875)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (375x693.109375)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (327x245.25)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (327x245.25)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (327x245.25)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (327x245.25)
 
-### 390px - ❌ Image scaling issues (5 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Image scaling issues (4 images), ❌ Navigation issues (1)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (390x526.8125)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (342x256.5)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (342x256.5)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (342x256.5)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (342x256.5)
 
-### 412px - ❌ Image scaling issues (5 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Image scaling issues (4 images), ❌ Navigation issues (1)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (412x528.828125)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (364x273)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (364x273)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (364x273)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (364x273)
 
-### 768px - ❌ Image scaling issues (5 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 768px - ❌ Image scaling issues (6 images)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: overflow (771.9168090820312xundefined)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (771.6864013671875x611.34228515625)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: overflow (771.6864013671875xundefined)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (497.765625x279.984375)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (497.765625x279.984375)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (497.765625x279.984375)
@@ -56,8 +67,8 @@ Generated: 2026-12-07T18:24:04.795Z
 - H3: "Spor Yaralanmalarında Fizyoterapi: Kriter Tabanlı " (383px / 403px)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (1029.017578125x568.5692749023438)
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: overflow (1029.017578125xundefined)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (1028.9151611328125x673.4201049804688)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: overflow (1028.9151611328125xundefined)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
@@ -67,29 +78,28 @@ Generated: 2026-12-07T18:24:04.795Z
 ### 1280px - ❌ Image scaling issues (6 images)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (1289.216064453125x579.1714477539062)
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: overflow (1289.216064453125xundefined)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (1286.015869140625x682.9447631835938)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: overflow (1286.015869140625xundefined)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 
-### 1440px - ❌ Image scaling issues (7 images)
+### 1440px - ❌ Image scaling issues (6 images)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (1447.055908203125x633.0869750976562)
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: overflow (1447.055908203125xundefined)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (1446.9119873046875x683.3267822265625)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: overflow (1446.9119873046875xundefined)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
-- http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-04.jpg&w=3840&q=75: aspect ratio mismatch (432x288)
 
 ### 1920px - ❌ Image scaling issues (7 images)
 
 **Image issues:**
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: aspect ratio mismatch (1929.2158203125x759.6287841796875)
-- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-therapy.jpg&w=3840&q=75: overflow (1929.2158203125xundefined)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: aspect ratio mismatch (1929.2159423828125x759.6287841796875)
+- http://localhost:3000/_next/image?url=%2Fimages%2Fhero-physio.jpg&w=3840&q=75: overflow (1929.2159423828125xundefined)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-01.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-02.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
 - http://localhost:3000/_next/image?url=%2Fimages%2Fapproach-03.jpg&w=3840&q=75: aspect ratio mismatch (385x280)
@@ -98,13 +108,25 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## services
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 
@@ -118,13 +140,25 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## conditions
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 
@@ -138,69 +172,102 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## blog
 
-### 320px - ❌ Image scaling issues (2 images)
+### 320px - ❌ Image scaling issues (3 images), ❌ Navigation issues (1)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (270x151.875)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (270x151.875)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (270x405)
 
-### 375px - ❌ Image scaling issues (2 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 375px - ❌ Image scaling issues (3 images), ❌ Navigation issues (1)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (325x182.8125)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (325x182.8125)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (325x487.5)
 
-### 390px - ❌ Image scaling issues (2 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Image scaling issues (3 images), ❌ Navigation issues (1)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (340x191.25)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (340x191.25)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (340x510)
 
-### 412px - ❌ Image scaling issues (2 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Image scaling issues (3 images), ❌ Navigation issues (1)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (362x203.625)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (362x203.625)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (362x543)
 
-### 768px - ❌ Image scaling issues (2 images)
+**Navigation issues:**
+- mobile menu button not visible
+
+### 768px - ❌ Image scaling issues (3 images)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (346x194.625)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (346x194.625)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (346x519)
 
-### 1024px - ❌ Image scaling issues (2 images)
+### 1024px - ❌ Image scaling issues (3 images)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (302x169.875)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (302x169.875)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (302x453)
 
-### 1280px - ❌ Image scaling issues (2 images)
-
-**Image issues:**
-- http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x193.859375)
-- http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (344.671875x193.875)
-
-### 1440px - ❌ Image scaling issues (2 images)
+### 1280px - ❌ Image scaling issues (3 images)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x193.859375)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (344.671875x193.875)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x516.984375)
 
-### 1920px - ❌ Image scaling issues (2 images)
+### 1440px - ❌ Image scaling issues (3 images)
 
 **Image issues:**
 - http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x193.859375)
 - http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (344.671875x193.875)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x516.984375)
+
+### 1920px - ❌ Image scaling issues (3 images)
+
+**Image issues:**
+- http://localhost:3000/_next/image?url=%2Fblog%2Fspor-yaralanmalari.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x193.859375)
+- http://localhost:3000/_next/image?url=%2Fblog%2Fbel-agrisi-onleme.jpg&w=3840&q=75: aspect ratio mismatch (344.671875x193.875)
+- http://localhost:3000/_next/image?url=%2Fblog%2Ffizyoterapi-nedir.jpg&w=3840&q=75: aspect ratio mismatch (344.65625x516.984375)
 
 ## pricing
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 
@@ -214,13 +281,25 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## testimonials
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 
@@ -234,13 +313,25 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## contact
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 
@@ -254,13 +345,25 @@ Generated: 2026-12-07T18:24:04.795Z
 
 ## booking
 
-### 320px - ✅ PASS
+### 320px - ❌ Navigation issues (1)
 
-### 375px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
 
-### 390px - ✅ PASS
+### 375px - ❌ Navigation issues (1)
 
-### 412px - ✅ PASS
+**Navigation issues:**
+- mobile menu button not visible
+
+### 390px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
+
+### 412px - ❌ Navigation issues (1)
+
+**Navigation issues:**
+- mobile menu button not visible
 
 ### 768px - ✅ PASS
 

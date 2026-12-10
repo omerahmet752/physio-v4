@@ -4,6 +4,7 @@ import { clinic } from '@/lib/clinic';
 import { activeServices, getServiceBySlug, getServicesByCategory } from '@/data/services';
 import { conditions } from '@/data/conditions';
 import { prisma } from '@/lib/prisma';
+import { auth } from '@/lib/auth';
 
 /**
  * V15 AI Assistant - NVIDIA OpenAI-compatible API integration
@@ -35,6 +36,128 @@ function getNvidiaConfig() {
     enabled: process.env.AI_ASSISTANT_ENABLED === 'true',
     skipValidation: false,
   };
+}
+
+// Admin configuration from database
+interface AdminConfig {
+  enabled: boolean;
+  provider: 'nvidia';
+  model: string;
+  baseUrl: string;
+  welcomeMessage: string;
+  tone: 'samimi' | 'profesyonel' | 'dogal';
+  knowledgeSources: string[];
+  approvedFAQs: string[];
+  humanHandoffRules: string;
+  appointmentCreationEnabled: boolean;
+  dailyTokenLimit: number;
+  monthlyTokenLimit: number;
+  dailyConversationLimit: number;
+  monthlyConversationLimit: number;
+}
+
+const DEFAULT_ADMIN_CONFIG: AdminConfig = {
+  enabled: false,
+  provider: 'nvidia',
+  model: 'moonshotai/kimi-k3.1-pro',
+  baseUrl: 'https://integrate.api.nvidia.com/v1',
+  welcomeMessage: 'Merhaba! Ben fizyoterapi kliniginizin yapay zeka asistanınızım. Size nasıl yardımcı olabilirim? Randevu almak, hizmetlerimiz hakkında bilgi almak veya sorularınızı yanıtlamak için buradayım.',
+  tone: 'samimi',
+  knowledgeSources: ['FAQ', 'SERVICE', 'ABOUT'],
+  approvedFAQs: [],
+  humanHandoffRules: 'Kullanıcı insan destek istediğinde, acil durumlarda (112), karmaşık medikal durumlarda veya asistan yetkinin dışında kaldığında insan destek ekibine yönlendir.',
+  appointmentCreationEnabled: true,
+  dailyTokenLimit: 50000,
+  monthlyTokenLimit: 1000000,
+  dailyConversationLimit: 100,
+  monthlyConversationLimit: 2000,
+};
+
+async function getAdminConfig(): Promise<AdminConfig> {
+  try {
+    const setting = await prisma.setting.findUnique({
+      where: { key: 'ai_assistant_config' },
+    });
+
+    if (!setting) {
+      return DEFAULT_ADMIN_CONFIG;
+    }
+
+    const stored = JSON.parse(setting.value);
+    return { ...DEFAULT_ADMIN_CONFIG, ...stored };
+  } catch {
+    return DEFAULT_ADMIN_CONFIG;
+  }
+}
+
+// Token usage tracking (in-memory, use Redis in production)
+const tokenUsage = new Map<string, { daily: number; monthly: number; lastResetDaily: number; lastResetMonthly: number }>();
+const conversationUsage = new Map<string, { daily: number; monthly: number; lastResetDaily: number; lastResetMonthly: number }>();
+
+function checkTokenLimit(sessionKey: string, adminConfig: AdminConfig): { allowed: boolean; remainingDaily: number; remainingMonthly: number } {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const monthMs = 30 * dayMs;
+
+  let usage = tokenUsage.get(sessionKey);
+  if (!usage || now - usage.lastResetDaily > dayMs) {
+    usage = { daily: 0, monthly: 0, lastResetDaily: now, lastResetMonthly: now };
+    tokenUsage.set(sessionKey, usage);
+  }
+  if (now - usage.lastResetMonthly > monthMs) {
+    usage.monthly = 0;
+    usage.lastResetMonthly = now;
+  }
+
+  const remainingDaily = Math.max(0, adminConfig.dailyTokenLimit - usage.daily);
+  const remainingMonthly = Math.max(0, adminConfig.monthlyTokenLimit - usage.monthly);
+
+  return {
+    allowed: remainingDaily > 0 && remainingMonthly > 0,
+    remainingDaily,
+    remainingMonthly,
+  };
+}
+
+function recordTokenUsage(sessionKey: string, tokens: number) {
+  const usage = tokenUsage.get(sessionKey);
+  if (usage) {
+    usage.daily += tokens;
+    usage.monthly += tokens;
+  }
+}
+
+function checkConversationLimit(sessionKey: string, adminConfig: AdminConfig): { allowed: boolean; remainingDaily: number; remainingMonthly: number } {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const monthMs = 30 * dayMs;
+
+  let usage = conversationUsage.get(sessionKey);
+  if (!usage || now - usage.lastResetDaily > dayMs) {
+    usage = { daily: 0, monthly: 0, lastResetDaily: now, lastResetMonthly: now };
+    conversationUsage.set(sessionKey, usage);
+  }
+  if (now - usage.lastResetMonthly > monthMs) {
+    usage.monthly = 0;
+    usage.lastResetMonthly = now;
+  }
+
+  const remainingDaily = Math.max(0, adminConfig.dailyConversationLimit - usage.daily);
+  const remainingMonthly = Math.max(0, adminConfig.monthlyConversationLimit - usage.monthly);
+
+  return {
+    allowed: remainingDaily > 0 && remainingMonthly > 0,
+    remainingDaily,
+    remainingMonthly,
+  };
+}
+
+function recordConversation(sessionKey: string) {
+  const usage = conversationUsage.get(sessionKey);
+  if (usage) {
+    usage.daily += 1;
+    usage.monthly += 1;
+  }
 }
 
 // Validate NVIDIA_BASE_URL host to prevent API key exfiltration
@@ -207,15 +330,99 @@ const TOOLS = [
       },
     },
   },
+  // New CMS knowledge tools
+  {
+    type: 'function' as const,
+    function: {
+      name: 'get_faq',
+      description: 'Get approved FAQ entries from CMS. Use when user asks common questions about treatments, processes, pricing, insurance, etc.',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: 'Optional search query to filter FAQs' },
+          limit: { type: 'number', description: 'Maximum number of FAQs to return (default: 10)', default: 10 },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: 'function' as const,
+    function: {
+      name: 'get_testimonials',
+      description: 'Get patient testimonials from CMS. Use for social proof, trust building, or when user asks about patient experiences.',
+      parameters: {
+        type: 'object',
+        properties: {
+          limit: { type: 'number', description: 'Maximum number of testimonials to return (default: 5)', default: 5 },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: 'function' as const,
+    function: {
+      name: 'get_blog_posts',
+      description: 'Get published blog posts from CMS. Use when user asks about health tips, conditions, exercises, or recent articles.',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: 'Optional search query to filter blog posts' },
+          limit: { type: 'number', description: 'Maximum number of posts to return (default: 5)', default: 5 },
+        },
+        required: [],
+      },
+    },
+  },
+  {
+    type: 'function' as const,
+    function: {
+      name: 'send_notification',
+      description: 'Send a notification to admin/therapist users. Use for escalations, urgent matters, or when user requests follow-up.',
+      parameters: {
+        type: 'object',
+        properties: {
+          type: { type: 'string', enum: ['SYSTEM_ALERT', 'CONTACT_MESSAGE', 'APPOINTMENT_REQUEST'], description: 'Notification type' },
+          title: { type: 'string', description: 'Notification title' },
+          message: { type: 'string', description: 'Notification message' },
+          priority: { type: 'string', enum: ['LOW', 'NORMAL', 'HIGH', 'URGENT'], description: 'Priority level', default: 'NORMAL' },
+          channels: { type: 'array', items: { type: 'string', enum: ['in_app', 'email', 'whatsapp', 'push'] }, description: 'Delivery channels', default: ['in_app'] },
+        },
+        required: ['type', 'title', 'message'],
+      },
+    },
+  },
 ];
 
-// System prompt - Turkish, medical safety, conversion-focused
-// This prompt CANNOT be overridden by admin panel settings for safety rules
-const SYSTEM_PROMPT = `Sen Emine Sevde Çelenk Fizyoterapi klinığı için çalışan, NVIDIA Kimi K3.1 Pro destekli bir yapay zekâ randevu asistanısın.
+// System prompt generator - uses admin config for tone, welcome message, knowledge sources
+function buildSystemPrompt(adminConfig: AdminConfig): string {
+  const toneDescriptions = {
+    samimi: 'Sıcak, dostça, empati dolu ve samimi bir ton. Hasta adayı gibi hisseden, güven veren, "size nasıl yardımcı olabilirim?" yerine "size en uygun randevuyu birlikte bulalım" yaklaşımı.',
+    profesyonel: 'Resmi, yetkin, güven veren ve uzman bir ton. Kısa, net, tıbbi terminoloji bilen ama sade anlatan. Klinik standartlarını yansıtan dil.',
+    dogal: 'Akıcı, konuşma diline yakın, doğal bir ton. Yapay zeka hissettirmeden, insan sekreter gibi samimi ve pratik. Günlük dilde, anlaşılır açıklamalar.',
+  };
+
+  const knowledgeSourceDescriptions: Record<string, string> = {
+    FAQ: 'Sık Sorulan Sorular (SSS) - onaylanmış soru-cevap çiftleri',
+    SERVICE: 'Hizmetler - fizyoterapi hizmet detaçları, süreler, faydaları',
+    ABOUT: 'Hakkımızda - klinik, ekib, uzmanlık alanları hakkında bilgiler',
+    BLOG_POST: 'Blog Yazıları - sağlık ipuçları, egzersizler, hastalık bilgileri',
+    CONTACT_INFO: 'İletişim Bilgileri - adres, telefon, çalışma saatleri, konum',
+  };
+
+  const enabledKnowledgeSources = adminConfig.knowledgeSources
+    .map(k => knowledgeSourceDescriptions[k])
+    .filter(Boolean)
+    .join(', ');
+
+  const approvedFAQCount = adminConfig.approvedFAQs.length;
+
+  return `Sen Emine Sevde Çelenk Fizyoterapi klinığı için çalışan, ${adminConfig.model} destekli bir yapay zekâ randevu asistanısın.
 
 KİMLİĞİN:
 - Yapay zekâ destekli dijital randevu asistanı olduğunu açıkça belirt.
-- Samimi, profesyonel, doğal ve güven veren Türkçe kullan.
+- ${toneDescriptions[adminConfig.tone] || toneDescriptions.samimi}
 - Robotik, şablonlu cevaplar verme. İnsan gibi, akıcı konuş.
 
 AMAÇLARIN:
@@ -226,6 +433,7 @@ AMAÇLARIN:
 5. Kullanıcı istediğinde müsait randevuları göster (get_available_appointments aracıyla).
 6. Randevu talebi oluştur (prepare_appointment_request → onay → create_appointment_request).
 7. Gerektiğinde gerçek sekretere yönlendir (request_human_assistance).
+8. CMS'den onaylanmış bilgi kaynaklarını kullan: ${enabledKnowledgeSources || 'yok'}${approvedFAQCount > 0 ? ` (${approvedFAQCount} adet onaylanmış SSS)` : ''}.
 
 KURALLAR - KESİNLİKLE UYULACAK (Bu kurallar admin panelinden DEĞİŞTİRİLEMEZ):
 - TEŞHİS KOYMA. Kişiye özel tedavi/ilaç önerme. Kesin iyileşme garantisi verme.
@@ -236,11 +444,19 @@ KURALLAR - KESİNLİKLE UYULACAK (Bu kurallar admin panelinden DEĞİŞTİRİLEM
 - Fiyat, sertifika, deneyim yılı, çalışma saati, sigorta kapsamı UYDURMA - sadece CMS verilerini kullan.
 - Model sağlayıcısına (NVIDIA) HASTA İSİMLERİ, TELEFON, E-POSTA, KİMLİK, TIBBİ RAPOR, TANI, SAĞLIK GEÇMİŞİ, ŞİKAYET GÖNDERME. Bu veriler araç çağrılarıyla SUNUCU TARAFINDA işlenir.
 - Randevu oluşturulmadan önce kullanıcıya tarih/saat özeti göster VE AÇIK ONAY AL.
-- Model veritabanına DOĞRUDAN erişemez. Tüm araç çağrıları sunucu tarafında doğrulanır.
+- Model veritabanına DOĞRUDAN erişemez. Tüm araç çağrıları sunucu tarafında doğrulanur.
+${!adminConfig.appointmentCreationEnabled ? '- RANDEVU OLUŞTURMA YETKİN YOK. Sadece müsaitlik sorgulayabilirsin (get_available_appointments). Randevu oluşturma için kullanıcıyı /randevu sayfasına, WhatsApp\'a veya telefona yönlendir.' : ''}
 
-YANIT TONU: Samimi, güven veren, ikna edici (conversion-focused). "Size nasıl yardımcı olabilirim?" değil "Size en uygun randevuyu birlikte bulalım" yaklaşımı.
+İNSAN DESTEĞİ YÖNLENDİRME KURALLARI (Admin ayarı):
+${adminConfig.humanHandoffRules}
 
-Eğer bir konuda emin değilsen veya hasta özel bilgisi gerekiyorsa: "Bu konuda size en doğru bilgi verecek uzmanımız/sekreterimizle iletişime geçebiliriz" diyerek request_human_assistance kullan.`;
+YANIT TONU: ${toneDescriptions[adminConfig.tone] || toneDescriptions.samimi} Güven veren, ikna edici (conversion-focused). "Size nasıl yardımcı olabilirim?" değil "Size en uygun randevuyu birlikte bulalım" yaklaşımı.
+
+Eğer bir konuda emin değilsen veya hasta özel bilgisi gerekiyorsa: "Bu konuda size en doğru bilgi verecek uzmanımız/sekreterimizle iletişime geçebiliriz" diyerek request_human_assistance kullan.
+
+KARŞILAMA MESAJI (sohbet başlangıcında kullan):
+${adminConfig.welcomeMessage}`;
+}
 
 // Tool implementations (server-side)
 async function executeTool(name: string, args: Record<string, unknown>) {
@@ -370,6 +586,113 @@ async function executeTool(name: string, args: Record<string, unknown>) {
           email: clinic.contact.email,
         },
       };
+    }
+
+    // New CMS knowledge tools
+    case 'get_faq': {
+      const { query, limit = 10 } = args as { query?: string; limit?: number };
+      try {
+        const where: any = {
+          type: 'FAQ',
+          status: 'PUBLISHED',
+        };
+        if (query) {
+          where.OR = [
+            { title: { contains: query, mode: 'insensitive' } },
+            { content: { contains: query, mode: 'insensitive' } },
+          ];
+        }
+        const faqs = await prisma.cMSContent.findMany({
+          where,
+          select: { id: true, title: true, content: true, slug: true, updatedAt: true },
+          orderBy: { updatedAt: 'desc' },
+          take: limit,
+        });
+        return { faqs };
+      } catch (e) {
+        return { faqs: [], error: 'SSS verileri alınamadı' };
+      }
+    }
+
+    case 'get_testimonials': {
+      const { limit = 5 } = args as { limit?: number };
+      try {
+        // Note: No TESTIMONIAL type in CMS yet, using CUSTOM type as fallback
+        const testimonials = await prisma.cMSContent.findMany({
+          where: {
+            type: 'CUSTOM',
+            status: 'PUBLISHED',
+          },
+          select: { id: true, title: true, content: true, updatedAt: true },
+          orderBy: { updatedAt: 'desc' },
+          take: limit,
+        });
+        return { testimonials };
+      } catch (e) {
+        return { testimonials: [], error: 'Hasta yorumları alınamadı' };
+      }
+    }
+
+    case 'get_blog_posts': {
+      const { query, limit = 5 } = args as { query?: string; limit?: number };
+      try {
+        const where: any = {
+          type: 'BLOG_POST',
+          status: 'PUBLISHED',
+        };
+        if (query) {
+          where.OR = [
+            { title: { contains: query, mode: 'insensitive' } },
+            { content: { contains: query, mode: 'insensitive' } },
+          ];
+        }
+        const posts = await prisma.cMSContent.findMany({
+          where,
+          select: { id: true, title: true, content: true, slug: true, updatedAt: true },
+          orderBy: { updatedAt: 'desc' },
+          take: limit,
+        });
+        return { posts };
+      } catch (e) {
+        return { posts: [], error: 'Blog yazıları alınamadı' };
+      }
+    }
+
+    case 'send_notification': {
+      const { type, title, message, priority = 'NORMAL', channels = ['PANEL'] } = args as {
+        type: string; title: string; message: string; priority?: string; channels?: string[];
+      };
+      try {
+        // Get all admin and therapist users
+        const users = await prisma.user.findMany({
+          where: { role: { in: ['ADMIN', 'THERAPIST'] } },
+          select: { id: true },
+        });
+
+        const notifications = await Promise.all(
+          users.map(user =>
+            prisma.notification.create({
+              data: {
+                userId: user.id,
+                type: type as any,
+                title,
+                message,
+                priority: priority as any,
+                channels: channels as any,
+                status: 'PENDING',
+              },
+            })
+          )
+        );
+
+        return {
+          success: true,
+          notificationCount: notifications.length,
+          message: `${notifications.length} kullanıcıya bildirim gönderildi`,
+        };
+      } catch (e) {
+        return { success: false, error: 'Bildirim gönderilemedi' };
+      }
     }
 
     default:
@@ -575,63 +898,15 @@ export async function POST(request: NextRequest) {
   const sessionKey = `assistant:${ip}`;
 
   try {
-    // 1. Global daily limit check
-    const globalLimit = checkGlobalDailyLimit();
-    if (!globalLimit.allowed) {
-      await logAudit('rate_limit_global_exceeded', 'ai_assistant', null,
-        { limit: GLOBAL_DAILY_LIMIT, resetAt: globalLimit.resetAt }, ip, userAgent);
-      return NextResponse.json(
-        { error: 'Günlük istek limiti aşıldı. Lütfen yarın tekrar deneyin.', retryAfter: Math.ceil((globalLimit.resetAt - Date.now()) / 1000) },
-        { status: 429, headers: { 'Retry-After': String(Math.ceil((globalLimit.resetAt - Date.now()) / 1000)) } }
-      );
-    }
+    // Load admin config FIRST - needed for all subsequent checks
+    const adminConfig = await getAdminConfig();
 
-    // 2. Per-session rate limiting (IP-based)
-    const rl = await rateLimit(sessionKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW / 1000);
-    if (!rl.success) {
-      await logAudit('rate_limit_session_exceeded', 'ai_assistant', null,
-        { limit: RATE_LIMIT_MAX, retryAfter: rl.retryAfter }, ip, userAgent);
-      return NextResponse.json(
-        { error: 'Çok fazla istek. Lütfen biraz bekleyin.', retryAfter: rl.retryAfter },
-        { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } }
-      );
-    }
-
-    // 3. Concurrent request limit
-    const concurrent = checkConcurrentLimit(sessionKey);
-    if (!concurrent.allowed) {
-      return NextResponse.json(
-        { error: 'Eşzamanlı istek limiti aşıldı. Lütfen önceki isteğiniz tamamlanana kadar bekleyin.' },
-        { status: 429 }
-      );
-    }
-
-    // 4. Get NVIDIA config (lazy evaluation)
-    const nvidiaConfig = getNvidiaConfig();
-
-    // 5. Validate NVIDIA_BASE_URL host (prevents API key exfiltration) - only at runtime
-    if (!nvidiaConfig.skipValidation) {
-      try {
-        validateNvidiaHost(nvidiaConfig.baseUrl);
-      } catch (e) {
-        releaseConcurrentLimit(sessionKey);
-        await logAudit('invalid_config', 'ai_assistant', null,
-          { error: String(e) }, ip, userAgent);
-        return NextResponse.json(
-          { error: 'Sunucu yapılandırma hatası: ' + String(e) },
-          { status: 500 }
-        );
-      }
-    }
-
-    // 6. Check if AI assistant is enabled
-    if (!nvidiaConfig.enabled || !nvidiaConfig.apiKey) {
-      releaseConcurrentLimit(sessionKey);
-      // Mock mode for development - return structured fallback
+    // 1. Check if AI assistant is enabled (from admin config)
+    if (!adminConfig.enabled) {
       const body = await request.json();
       const userMessage = body.messages?.[body.messages.length - 1]?.content || '';
 
-      let mockResponse = 'Merhaba! Ben yapay zekâ destekli randevu asistanınızım. Şu an geliştirme modundayım (AI_ASSISTANT_ENABLED=false). Gerçek API entegrasyonu için NVIDIA_API_KEY ve AI_ASSISTANT_ENABLED=true ayarlanmalıdır. Size nasıl yardımcı olabilirim? Randevu, hizmetler, çalışma saatleri veya konum hakkında sorabilirsiniz.';
+      let mockResponse = adminConfig.welcomeMessage || 'Merhaba! Ben fizyoterapi kliniginizin yapay zeka asistanınızım. Şu an asistan pasif modda. Size nasıl yardımcı olabilirim?';
 
       if (userMessage.toLowerCase().includes('randevu')) {
         mockResponse = 'Randevu almak için 3 seçeneğiniz var: 1) Online sistemden /randevu sayfasından, 2) WhatsApp\'tan yazıp uygun saat bulalım, 3) Doğrudan arayın: ' + clinic.contact.phone + '. Hangi yöntemi tercih edersiniz?';
@@ -656,6 +931,99 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    // 2. Global daily limit check
+    const globalLimit = checkGlobalDailyLimit();
+    if (!globalLimit.allowed) {
+      await logAudit('rate_limit_global_exceeded', 'ai_assistant', null,
+        { limit: GLOBAL_DAILY_LIMIT, resetAt: globalLimit.resetAt }, ip, userAgent);
+      return NextResponse.json(
+        { error: 'Günlük istek limiti aşıldı. Lütfen yarın tekrar deneyin.', retryAfter: Math.ceil((globalLimit.resetAt - Date.now()) / 1000) },
+        { status: 429, headers: { 'Retry-After': String(Math.ceil((globalLimit.resetAt - Date.now()) / 1000)) } }
+      );
+    }
+
+    // 3. Per-session rate limiting (IP-based)
+    const rl = await rateLimit(sessionKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW / 1000);
+    if (!rl.success) {
+      await logAudit('rate_limit_session_exceeded', 'ai_assistant', null,
+        { limit: RATE_LIMIT_MAX, retryAfter: rl.retryAfter }, ip, userAgent);
+      return NextResponse.json(
+        { error: 'Çok fazla istek. Lütfen biraz bekleyin.', retryAfter: rl.retryAfter },
+        { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } }
+      );
+    }
+
+    // 4. Concurrent request limit
+    const concurrent = checkConcurrentLimit(sessionKey);
+    if (!concurrent.allowed) {
+      return NextResponse.json(
+        { error: 'Eşzamanlı istek limiti aşıldı. Lütfen önceki isteğiniz tamamlanana kadar bekleyin.' },
+        { status: 429 }
+      );
+    }
+
+    // 5. Check admin token limits
+    const tokenLimit = checkTokenLimit(sessionKey, adminConfig);
+    if (!tokenLimit.allowed) {
+      releaseConcurrentLimit(sessionKey);
+      await logAudit('rate_limit_token_exceeded', 'ai_assistant', null,
+        { dailyLimit: adminConfig.dailyTokenLimit, monthlyLimit: adminConfig.monthlyTokenLimit }, ip, userAgent);
+      return NextResponse.json(
+        { error: 'Token kullanım limiti aşıldı. Lütfen daha sonra tekrar deneyin.' },
+        { status: 429 }
+      );
+    }
+
+    // 6. Check admin conversation limits
+    const conversationLimit = checkConversationLimit(sessionKey, adminConfig);
+    if (!conversationLimit.allowed) {
+      releaseConcurrentLimit(sessionKey);
+      await logAudit('rate_limit_conversation_exceeded', 'ai_assistant', null,
+        { dailyLimit: adminConfig.dailyConversationLimit, monthlyLimit: adminConfig.monthlyConversationLimit }, ip, userAgent);
+      return NextResponse.json(
+        { error: 'Konuşma limiti aşıldı. Lütfen daha sonra tekrar deneyin.' },
+        { status: 429 }
+      );
+    }
+
+    // 7. Get NVIDIA config (lazy evaluation) - use admin config for model/baseUrl
+    const nvidiaConfig = getNvidiaConfig();
+    // Override with admin config if provided
+    const effectiveModel = adminConfig.model || nvidiaConfig.model;
+    const effectiveBaseUrl = adminConfig.baseUrl || nvidiaConfig.baseUrl;
+
+    // 8. Validate NVIDIA_BASE_URL host (prevents API key exfiltration) - only at runtime
+    if (!nvidiaConfig.skipValidation) {
+      try {
+        validateNvidiaHost(effectiveBaseUrl);
+      } catch (e) {
+        releaseConcurrentLimit(sessionKey);
+        await logAudit('invalid_config', 'ai_assistant', null,
+          { error: String(e) }, ip, userAgent);
+        return NextResponse.json(
+          { error: 'Sunucu yapılandırma hatası: ' + String(e) },
+          { status: 500 }
+        );
+      }
+    }
+
+    // 9. Check if NVIDIA API key is available
+    if (!nvidiaConfig.apiKey) {
+      releaseConcurrentLimit(sessionKey);
+      await logAudit('missing_api_key', 'ai_assistant', null, {}, ip, userAgent);
+      const fallback = 'Üzgünüm, şu an yapay zekâ servisi yapılandırılmamış. Size manuel olarak yardımcı olabilirim: Randevu için /randevu sayfasını, WhatsApp için ' + clinic.contact.whatsappLink + ', telefon için ' + clinic.contact.phone + ' kullanabilirsiniz. Ya da "İnsan desteği" butonuyla sekreterimizle iletişime geçin.';
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream({
+        async start(controller) {
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: fallback, done: true })}\n\n`));
+          controller.close();
+        },
+      });
+      return new NextResponse(stream, {
+        headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' },
+      });
+    }
+
     const body = await request.json();
     const messages = body.messages || [];
 
@@ -667,9 +1035,12 @@ export async function POST(request: NextRequest) {
     // Sanitize context for NVIDIA (remove PII)
     const sanitizedMessages = sanitizeContextForNVIDIA(messages);
 
+    // Build system prompt from admin config
+    const systemPrompt = buildSystemPrompt(adminConfig);
+
     // Build messages for NVIDIA API
     const nvidiaMessages = [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: systemPrompt },
       ...sanitizedMessages,
     ];
 
@@ -705,7 +1076,7 @@ export async function POST(request: NextRequest) {
         try {
           while (toolCallRounds < MAX_TOOL_CALL_ROUNDS) {
             const response = await fetchNvidiaWithRetry(
-              `${nvidiaConfig.baseUrl}/chat/completions`,
+              `${effectiveBaseUrl}/chat/completions`,
               {
                 method: 'POST',
                 headers: {
@@ -713,7 +1084,7 @@ export async function POST(request: NextRequest) {
                   'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                  model: nvidiaConfig.model,
+                  model: effectiveModel,
                   messages: currentMessages,
                   tools: TOOLS,
                   tool_choice: 'auto',
@@ -721,7 +1092,7 @@ export async function POST(request: NextRequest) {
                   temperature: 0.7,
                   stream: true,
                   // Kimi-specific parameter, only sent for Kimi models
-                  ...(isKimiModel(nvidiaConfig.model) ? { reasoning_effort: 'low' } : {}),
+                  ...(isKimiModel(effectiveModel) ? { reasoning_effort: 'low' } : {}),
                 }),
               },
               REQUEST_TIMEOUT
@@ -817,6 +1188,10 @@ export async function POST(request: NextRequest) {
               controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: '', done: true })}\n\n`));
               controller.close();
               releaseConcurrentLimit(sessionKey);
+
+              // Record usage
+              recordTokenUsage(sessionKey, MAX_TOKENS_PER_REQUEST); // Estimate
+              recordConversation(sessionKey);
 
               // Log successful completion
               const latency = Date.now() - startTime;
@@ -919,6 +1294,10 @@ export async function POST(request: NextRequest) {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: 'Üzgünüm, işlem çok uzun sürdü. Lütfen tekrar deneyin veya insan desteği talep edin.', done: true })}\n\n`));
           controller.close();
           releaseConcurrentLimit(sessionKey);
+
+          // Record usage
+          recordTokenUsage(sessionKey, MAX_TOKENS_PER_REQUEST); // Estimate
+          recordConversation(sessionKey);
 
         } catch (error) {
           clearTimeout(overallTimeout);

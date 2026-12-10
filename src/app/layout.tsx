@@ -5,6 +5,8 @@ import { Providers } from './providers';
 import { siteTitle, siteSocialTitle, siteDescription } from '@/lib/clinic';
 import { AssistantBubble } from '@/components/ui/AssistantBubble';
 import { NotificationProvider } from '@/components/ui/NotificationToast';
+import { NotificationProvider as BellNotificationProvider } from '@/components/ui/NotificationContext';
+import { NotificationPermission } from '@/components/ui/NotificationPermission';
 
 // Use local font loading to avoid Google Fonts network issues during build
 const cormorant = Cormorant_Garamond({
@@ -98,9 +100,13 @@ export default function RootLayout({
         </a>
         <Providers>
           <NotificationProvider>
-            {children}
-            {/* Conversion-focused Assistant Bubble - appears on all pages */}
-            <AssistantBubble />
+            <BellNotificationProvider>
+              {children}
+              {/* Conversion-focused Assistant Bubble - appears on all pages */}
+              <AssistantBubble />
+              {/* Notification permission request for visitors */}
+              <NotificationPermission />
+            </BellNotificationProvider>
           </NotificationProvider>
         </Providers>
       </body>

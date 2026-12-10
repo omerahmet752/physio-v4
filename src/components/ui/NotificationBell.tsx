@@ -1,171 +1,16 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, X, Check, Clock, Calendar, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-interface Notification {
-  id: string;
-  type: string;
-  title: string;
-  message: string;
-  timestamp: number;
-  read: boolean;
-  data?: Record<string, unknown>;
-}
-
-const STORAGE_KEY = 'physio_visitor_notifications';
-const MAX_NOTIFICATIONS = 20;
-
-function getStoredNotifications(): Notification[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveNotifications(notifications: Notification[]) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications));
-  } catch {}
-}
+import { useNotifications, Notification } from '@/components/ui/NotificationContext';
 
 export function NotificationBell() {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const bellRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const eventSourceRef = useRef<EventSource | null>(null);
-
-  // Fetch notifications from API (for authenticated users) or localStorage (for visitors)
-  const fetchNotifications = useCallback(async () => {
-    try {
-      // Check if user is authenticated by trying to fetch from API
-      const response = await fetch('/api/notifications?limit=20', {
-        credentials: 'include',
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setNotifications(data.notifications || []);
-        setUnreadCount(data.unreadCount || 0);
-        setIsAuthenticated(true);
-      } else {
-        // Fallback to localStorage for visitors
-        const stored = getStoredNotifications();
-        setNotifications(stored);
-        setUnreadCount(stored.filter(n => !n.read).length);
-        setIsAuthenticated(false);
-      }
-    } catch (error) {
-      console.error('Failed to fetch notifications:', error);
-      // Fallback to localStorage
-      const stored = getStoredNotifications();
-      setNotifications(stored);
-      setUnreadCount(stored.filter(n => !n.read).length);
-      setIsAuthenticated(false);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  // Initial fetch
-  useEffect(() => {
-    fetchNotifications();
-  }, [fetchNotifications]);
-
-  // Listen for storage changes (for visitor notifications across tabs)
-  useEffect(() => {
-    const handleStorage = () => {
-      if (!isAuthenticated) {
-        const stored = getStoredNotifications();
-        setNotifications(stored);
-        setUnreadCount(stored.filter(n => !n.read).length);
-      }
-    };
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, [isAuthenticated]);
-
-  // Set up SSE for real-time notifications (authenticated users only)
-  useEffect(() => {
-    if (!isAuthenticated) return;
-
-    const eventSource = new EventSource('/api/notifications/stream');
-    eventSourceRef.current = eventSource;
-
-    eventSource.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (data.type === 'notification') {
-          // Prepend new notification
-          setNotifications(prev => [data.notification, ...prev].slice(0, MAX_NOTIFICATIONS));
-          setUnreadCount(prev => prev + 1);
-        }
-      } catch (error) {
-        console.error('Failed to parse SSE message:', error);
-      }
-    };
-
-    eventSource.onerror = () => {
-      // Connection will automatically retry
-      console.log('SSE connection error, will retry...');
-    };
-
-    return () => {
-      eventSource.close();
-      eventSourceRef.current = null;
-    };
-  }, [isAuthenticated]);
-
-  const addNotification = useCallback((notification: Omit<Notification, 'id' | 'timestamp' | 'read'>) => {
-    const newNotification: Notification = {
-      ...notification,
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-      timestamp: Date.now(),
-      read: false,
-    };
-    setNotifications(prev => {
-      const updated = [newNotification, ...prev].slice(0, MAX_NOTIFICATIONS);
-      if (!isAuthenticated) {
-        saveNotifications(updated);
-      }
-      return updated;
-    });
-    setUnreadCount(prev => prev + 1);
-  }, [isAuthenticated]);
-
-  const markAsRead = useCallback(async (id: string) => {
-    setNotifications(prev => {
-      const updated = prev.map(n => n.id === id ? { ...n, read: true } : n);
-      if (!isAuthenticated) {
-        saveNotifications(updated);
-      }
-      return updated;
-    });
-    setUnreadCount(prev => Math.max(0, prev - 1));
-
-    if (isAuthenticated) {
-      try {
-        await fetch('/api/notifications/read', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ notificationIds: [id] }),
-        });
-      } catch (error) {
-        console.error('Failed to mark notification as read:', error);
-      }
-    }
-  }, [isAuthenticated]);
+  const { notifications, unreadCount, isLoading, isAuthenticated, markAsRead, markAllAsRead, dismiss } = useNotifications();
 
   // Click outside to close
   useEffect(() => {
@@ -183,41 +28,6 @@ export function NotificationBell() {
       document.removeEventListener('touchstart', handleClickOutside);
     };
   }, [isOpen]);
-
-  const markAllAsRead = useCallback(async () => {
-    setNotifications(prev => {
-      const updated = prev.map(n => ({ ...n, read: true }));
-      if (!isAuthenticated) {
-        saveNotifications(updated);
-      }
-      return updated;
-    });
-    setUnreadCount(0);
-
-    if (isAuthenticated) {
-      try {
-        await fetch('/api/notifications/read', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ markAllAsRead: true }),
-        });
-      } catch (error) {
-        console.error('Failed to mark all notifications as read:', error);
-      }
-    }
-  }, [isAuthenticated]);
-
-  const dismiss = useCallback((id: string) => {
-    setNotifications(prev => {
-      const updated = prev.filter(n => n.id !== id);
-      if (!isAuthenticated) {
-        saveNotifications(updated);
-      }
-      return updated;
-    });
-    setUnreadCount(prev => Math.max(0, prev - 1));
-  }, [isAuthenticated]);
 
   const formatTime = (ts: number) => {
     const diff = Date.now() - ts;
@@ -250,12 +60,6 @@ export function NotificationBell() {
         return <Calendar className="h-4 w-4 text-champagne" />;
     }
   };
-
-  // Expose addNotification globally for other components (visitor fallback)
-  useEffect(() => {
-    (window as any).__addVisitorNotification = addNotification;
-    return () => { delete (window as any).__addVisitorNotification; };
-  }, [addNotification]);
 
   return (
     <>

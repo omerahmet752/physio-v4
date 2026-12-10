@@ -100,8 +100,8 @@ export const clinic = {
   },
 
   social: [
-    { name: 'Instagram', href: 'https://instagram.com/eminesevdecelenk', verified: true },
-    { name: 'LinkedIn', href: 'https://linkedin.com/in/eminesevdecelenk', verified: true },
+    { name: 'Instagram', href: 'https://www.instagram.com/fizyoterapistsevde?lqvp=MTJlZmc0a2ZmNjdoMg==', verified: true },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/emine-sevde-çelenk-3a82942a9?utm_source=share_via&utm_content=profile&utm_medium=member_android', verified: true },
     { name: 'WhatsApp', href: 'https://wa.me/905356842381', verified: true },
   ] as SocialLink[],
 
