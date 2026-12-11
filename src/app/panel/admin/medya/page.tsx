@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
-import { Image, Plus, Search, Eye, Trash2, Download, Upload, FileText } from 'lucide-react';
+import { Image as ImageIcon, Plus, Search, Eye, Trash2, Download, Upload, FileText } from 'lucide-react';
+import NextImage from 'next/image';
 import Link from 'next/link';
 import { formatDate, cn } from '@/lib/utils';
 
@@ -74,13 +75,13 @@ export default async function MediaPage({ searchParams }: { searchParams: Promis
 
       <div className="surface-white border border-border rounded-2xl p-6">
         {media.length === 0 ? (
-          <div className="text-center py-16"><Image className="h-16 w-16 mx-auto mb-4 text-text-muted/50" /><p className="text-text-muted">Henüz medya dosyası yok</p></div>
+          <div className="text-center py-16"><ImageIcon className="h-16 w-16 mx-auto mb-4 text-text-muted/50" /><p className="text-text-muted">Henüz medya dosyası yok</p></div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4">
             {media.map((file) => (
               <div key={file.id} className="relative group surface-muted rounded-xl overflow-hidden border border-border">
                 {file.mimeType.startsWith('image/') ? (
-                  <img src={file.url} alt={file.alt || file.originalName} className="w-full h-32 object-cover" loading="lazy" />
+                  <NextImage src={file.url} alt={file.alt || file.originalName} width={320} height={160} className="w-full h-32 object-cover" />
                 ) : (
                   <div className="w-full h-32 flex items-center justify-center bg-surface-muted">
                     <FileText className="h-12 w-12 text-text-muted" />

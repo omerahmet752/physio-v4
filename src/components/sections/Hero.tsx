@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap, prefersReducedMotion, isDesktopOrTablet, createRevealFrom, ScrollTrigger } from '@/lib/gsap';
-import { HeroCanvas } from '@/components/ui/HeroCanvas';
+import HeroCanvas from '@/components/ui/HeroCanvas';
 
 /**
  * Progressive enhancement: content hidden by default, revealed by GSAP on mount.

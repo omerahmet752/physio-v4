@@ -162,16 +162,16 @@ export function getSiteUrl(): string {
     return window.location.origin;
   }
 
-  // Try VERCEL_URL first (set by Vercel platform)
-  const vercelUrl = process.env.VERCEL_URL;
-  if (vercelUrl && vercelUrl !== '' && !vercelUrl.includes('[SENSITIVE]')) {
-    return `https://${vercelUrl}`;
-  }
-
-  // Use public env var (non-secret, not redacted by Vercel)
+  // 1. Prefer explicit public URL (set in Vercel project settings for production alias)
   const publicUrl = process.env.NEXT_PUBLIC_SITE_URL;
   if (publicUrl && publicUrl !== '' && !publicUrl.includes('[SENSITIVE]')) {
     return publicUrl;
+  }
+
+  // 2. Try VERCEL_URL (unique deployment URL - ok for preview but not canonical)
+  const vercelUrl = process.env.VERCEL_URL;
+  if (vercelUrl && vercelUrl !== '' && !vercelUrl.includes('[SENSITIVE]')) {
+    return `https://${vercelUrl}`;
   }
 
   // Fallback - will only be used locally

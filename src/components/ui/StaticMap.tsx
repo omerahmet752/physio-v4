@@ -1,7 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { clinic } from '@/lib/clinic';
 
 interface StaticMapProps {
   lat: number;
@@ -36,11 +38,12 @@ export function StaticMap({
     <div className={cn('relative overflow-hidden', className)}>
       {/* Static map image */}
       <div className="absolute inset-0 bg-sage-dark/50" aria-hidden="true" />
-      <img
+      <Image
         src={mapImageUrl}
         alt={`${clinicName} konumu haritası`}
-        className="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-500 hover:opacity-100"
-        loading="lazy"
+        fill
+        className="object-cover opacity-90 transition-opacity duration-500 hover:opacity-100"
+        sizes="(max-width: 1024px) 100vw, 50vw"
         onError={(e) => {
           // Fallback to a generated map pattern if image fails
           e.currentTarget.style.display = 'none';
@@ -68,7 +71,7 @@ export function StaticMap({
                 </span>
                 <div>
                   <p className="font-semibold text-forest">{clinicName}</p>
-                  <p className="text-sm text-muted">Tınaztepe Sk. No:24 D:1, Cevizli, Maltepe/İstanbul</p>
+                  <p className="text-sm text-muted">{clinic.location.full}</p>
                 </div>
               </div>
               <a

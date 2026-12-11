@@ -112,7 +112,14 @@ export const mdxComponents = {
   hr: (props: any) => <hr className="my-8 border-border-hairline" {...props} />,
   img: (props: any) => (
     <figure className="my-8">
-      <img className="rounded-xl w-full h-auto" {...props} />
+      <div className="relative w-full">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={props.src}
+          alt={props.alt || ''}
+          className="rounded-xl w-full h-auto"
+        />
+      </div>
       {props.alt && <figcaption className="text-caption text-text-muted text-center mt-2">{props.alt}</figcaption>}
     </figure>
   ),

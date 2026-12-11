@@ -178,13 +178,17 @@ export default async function BlogDetailPage({ params }: PageProps) {
                         ...mdxComponents,
                         img: (props: any) => (
                           <figure className="my-8">
-                            <img
+                            <Image
                               className="rounded-xl w-full h-auto"
                               {...props}
                               onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
                                 e.currentTarget.src = '/blog/placeholder.svg';
                                 e.currentTarget.onerror = null;
                               }}
+                              alt={props.alt || ''}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 80vw"
+                              style={{ objectFit: 'cover' }}
                             />
                             {props.alt && <figcaption className="text-caption text-subtle text-center mt-2">{props.alt}</figcaption>}
                           </figure>

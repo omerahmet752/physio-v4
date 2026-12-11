@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { clinic } from '@/lib/clinic';
-import { activeServices, getServiceBySlug, getServicesByCategory } from '@/data/services';
+import { activeServices, getServiceBySlug, getServicesByCategory, appointmentTypes } from '@/data/services';
 import { conditions } from '@/data/conditions';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
+import { getAppointmentSlotsForAI, getWorkingHoursForAI, isValidSlot, formatDateForDisplay } from '@/lib/scheduling';
 
 /**
  * V15 AI Assistant - NVIDIA OpenAI-compatible API integration
@@ -505,24 +506,29 @@ async function executeTool(name: string, args: Record<string, unknown>) {
     }
 
     case 'get_working_hours': {
-      return { hours: clinic.hours.list };
+      return { hours: getWorkingHoursForAI() };
     }
 
     case 'get_available_appointments': {
       const { date, appointmentType } = args as { date: string; appointmentType?: string };
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/availability`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date, appointmentType }),
+        // Fetch booked times directly from DB (avoid self-fetch)
+        const appointmentDate = new Date(`${date}T00:00:00.000Z`);
+        const existingAppointments = await prisma.appointment.findMany({
+          where: {
+            date: appointmentDate,
+            status: { in: ['PENDING', 'CONFIRMED'] },
+          },
+          select: { startTime: true },
         });
-        if (response.ok) {
-          const data = await response.json();
-          return { availableSlots: data.availableSlots || [], date, appointmentType };
-        }
+        const bookedTimes = new Set(existingAppointments.map((a) => a.startTime));
+
+        // Use shared scheduling logic for proper clinic hours filtering
+        const slots = await getAppointmentSlotsForAI(date, appointmentType, bookedTimes);
+        return { availableSlots: slots, date, appointmentType };
+      } catch (e) {
+        console.error('get_available_appointments error:', e);
         return { availableSlots: [], error: 'Müsaitlik sorgulanamadı', date };
-      } catch {
-        return { availableSlots: [], error: 'Müsaitlik servisine ulaşılamadı', date };
       }
     }
 
@@ -530,9 +536,19 @@ async function executeTool(name: string, args: Record<string, unknown>) {
       const { date, time, appointmentType, firstName, lastName, phone, email } = args as {
         date: string; time: string; appointmentType: string; firstName: string; lastName: string; phone: string; email: string;
       };
+
+      // Slot geçerli mi? (çalışma saati, Pazar, geçmiş tarih)
+      if (!isValidSlot(date, time)) {
+        return {
+          error: 'Seçilen tarih/saat randevu için uygun değil. Lütfen müsait saatlerden birini seçin.',
+          valid: false,
+          date,
+          time,
+        };
+      }
+
       const typeLabel = appointmentTypes.find(t => t.value === appointmentType)?.label || appointmentType;
-      const dateObj = new Date(date);
-      const formattedDate = dateObj.toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const formattedDate = formatDateForDisplay(date);
       return {
         summary: {
           firstName, lastName, email, phone,
@@ -699,17 +715,6 @@ async function executeTool(name: string, args: Record<string, unknown>) {
       return { error: `Bilinmeyen araç: ${name}` };
   }
 }
-
-// Appointment type mapping for user-facing labels
-const appointmentTypes = [
-  { value: 'degerlendirme', label: 'İlk Değerlendirme (45 dk)' },
-  { value: 'ortopedik', label: 'Ortopedik Rehabilitasyon' },
-  { value: 'norolojik', label: 'Nörolojik Rehabilitasyon' },
-  { value: 'spor', label: 'Spor Fizyoterapisi' },
-  { value: 'manuel', label: 'Manuel Terapi' },
-  { value: 'geriatrik', label: 'Geriatrik Rehabilitasyon' },
-  { value: 'evde', label: 'Evde Fizyoterapi' },
-];
 
 function sanitizeContextForNVIDIA(messages: Array<{ role: string; content: string }>) {
   // Remove any potential PII from conversation before sending to NVIDIA

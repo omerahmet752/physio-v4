@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
+import { getAvailableSlotsForDate, isPastDate, getDayOfWeek } from '@/lib/scheduling';
 
 const availabilitySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Geçersiz tarih formatı (YYYY-MM-DD)'),
@@ -37,13 +38,18 @@ export async function POST(request: NextRequest) {
 
     const { date, appointmentType } = result.data;
 
-    // Parse date (assume local/Europe-Istanbul)
-    const appointmentDate = new Date(`${date}T00:00:00`);
-
-    // Sunday check
-    if (appointmentDate.getDay() === 0) {
+    // Validate: past date check
+    if (isPastDate(date)) {
       return NextResponse.json({ availableSlots: [] });
     }
+
+    // Sunday check (UTC-based)
+    if (getDayOfWeek(date) === 0) {
+      return NextResponse.json({ availableSlots: [] });
+    }
+
+    // Parse date for DB query (UTC midnight)
+    const appointmentDate = new Date(`${date}T00:00:00.000Z`);
 
     // Fetch existing appointments for this date
     const existingAppointments = await prisma.appointment.findMany({
@@ -56,8 +62,8 @@ export async function POST(request: NextRequest) {
 
     const bookedTimes = new Set(existingAppointments.map((a) => a.startTime));
 
-    // Return available slots
-    const availableSlots = timeSlots.filter((slot) => !bookedTimes.has(slot));
+    // Return available slots using shared logic (respects clinic hours)
+    const availableSlots = await getAvailableSlotsForDate(date, bookedTimes);
 
     return NextResponse.json({ availableSlots });
   } catch (error) {

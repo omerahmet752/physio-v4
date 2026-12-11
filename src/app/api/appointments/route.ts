@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { AppointmentType, AppointmentSource, Role } from '@prisma/client';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { createNotification, notifyAppointmentConfirmed, notifyAppointmentCancelled } from '@/lib/notifications/service';
+import { isPastDate, getDayOfWeek, isValidSlot, calculateEndTime, getAppointmentDuration } from '@/lib/scheduling';
 
 const appointmentSchema = z.object({
   firstName: z.string().min(2),
@@ -55,16 +56,35 @@ export async function POST(request: NextRequest) {
     // Map appointment type to enum
     const appointmentType = typeMap[data.appointmentType.toLowerCase()] || 'DEGERLENDIRME';
 
-    // Parse date and time
-    const appointmentDate = new Date(data.date);
-    const [hours, minutes] = data.time.split(':').map(Number);
+    // Validate date: not past, not Sunday, within clinic hours
+    if (isPastDate(data.date)) {
+      return NextResponse.json(
+        { error: 'Geçmiş bir tarih için randevu oluşturulamaz.' },
+        { status: 400 }
+      );
+    }
+
+    if (getDayOfWeek(data.date) === 0) {
+      return NextResponse.json(
+        { error: 'Pazar günü klinik kapalıdır.' },
+        { status: 400 }
+      );
+    }
+
+    if (!isValidSlot(data.date, data.time)) {
+      return NextResponse.json(
+        { error: 'Seçilen saat çalışma saatleri dışında. Lütfen müsait saatlerden birini seçin.' },
+        { status: 400 }
+      );
+    }
+
+    // Parse date (UTC midnight for DB consistency)
+    const appointmentDate = new Date(`${data.date}T00:00:00.000Z`);
     const startTime = data.time;
 
-    // Calculate end time (45 minutes default, 60 for some types)
-    const durationMinutes = ['NOROLOJIK', 'ORTOPEDIK', 'SPOR', 'GERIATRIK', 'EVDE'].includes(appointmentType) ? 60 : 45;
-    const endHours = hours + Math.floor((minutes + durationMinutes) / 60);
-    const endMinutes = (minutes + durationMinutes) % 60;
-    const endTime = `${String(endHours).padStart(2, '0')}:${String(endMinutes).padStart(2, '0')}`;
+    // Calculate end time using shared logic
+    const durationMinutes = getAppointmentDuration(appointmentType);
+    const endTime = calculateEndTime(startTime, durationMinutes);
 
     // Check if user exists, if not create a new one
     let user = await prisma.user.findUnique({
